@@ -111,7 +111,7 @@ class CurriculumLesson {
         case LessonType.vocabulary:
           return 'مفردات $sortOrder';
         case LessonType.grammar:
-          return 'قواعد: $titleDe';
+          return 'قواعد: \u2066$titleDe\u2069';
         case LessonType.review:
           return 'مراجعة تثبيت';
         case LessonType.unitTest:
@@ -119,9 +119,9 @@ class CurriculumLesson {
         case LessonType.levelTest:
           return 'اختبار اجتياز المستوى $level';
         case LessonType.text:
-          return 'نص: $titleDe';
+          return 'نص: \u2066$titleDe\u2069';
         case LessonType.story:
-          return 'قصة: $titleDe';
+          return 'قصة: \u2066$titleDe\u2069';
       }
     }
     if (languageCode == 'es') {

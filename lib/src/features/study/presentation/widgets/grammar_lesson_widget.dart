@@ -351,44 +351,49 @@ class _ConjugationTableCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             color: isDark ? Colors.white.withValues(alpha: 0.03) : const Color(0xFFF8FAFC),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    t(context, Str.pronounLabel),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white38 : Colors.black45,
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      t(context, Str.pronounLabel),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? Colors.white38 : Colors.black45,
+                      ),
                     ),
                   ),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    t(context, Str.verbFormLabel),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white38 : Colors.black45,
+                  Expanded(
+                    flex: 4,
+                    child: Text(
+                      t(context, Str.verbFormLabel),
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? Colors.white38 : Colors.black45,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 32), // space for audio button
-                Expanded(
-                  flex: 4,
-                  child: Text(
-                    t(context, Str.translationLabel),
-                    textAlign: isArabic ? TextAlign.right : TextAlign.left,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white38 : Colors.black45,
+                  Expanded(
+                    flex: 4,
+                    child: Directionality(
+                      textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+                      child: Text(
+                        t(context, Str.translationLabel),
+                        textAlign: isArabic ? TextAlign.right : TextAlign.left,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? Colors.white38 : Colors.black45,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
           const Divider(height: 1),
@@ -413,13 +418,13 @@ class _ConjugationTableCard extends StatelessWidget {
                         ? (isDark ? Colors.white.withValues(alpha: 0.015) : Colors.transparent)
                         : Colors.transparent),
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                child: Row(
-                  children: [
-                    // Pronoun
-                    Expanded(
-                      flex: 3,
-                      child: Directionality(
-                        textDirection: TextDirection.ltr,
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Row(
+                    children: [
+                      // Pronoun
+                      Expanded(
+                        flex: 3,
                         child: Text(
                           row.pronoun,
                           style: TextStyle(
@@ -429,22 +434,21 @@ class _ConjugationTableCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
 
-                    // Conjugated Verb form
-                    Expanded(
-                      flex: 3,
-                      child: Directionality(
-                        textDirection: TextDirection.ltr,
+                      // Conjugated Verb form with Audio button
+                      Expanded(
+                        flex: 4,
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text(
-                              row.form,
-                              style: TextStyle(
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w900,
-                                color: isMatching ? AppColors.primary : (isDark ? Colors.white : Colors.black87),
+                            Flexible(
+                              child: Text(
+                                row.form,
+                                style: TextStyle(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w900,
+                                  color: isMatching ? AppColors.primary : (isDark ? Colors.white : Colors.black87),
+                                ),
                               ),
                             ),
                             if (isMatching) ...[
@@ -461,34 +465,36 @@ class _ConjugationTableCard extends StatelessWidget {
                                 ),
                               ),
                             ],
+                            const SizedBox(width: 4),
+                            IconButton(
+                              icon: const Icon(Icons.volume_up_rounded, size: 18, color: AppColors.primary),
+                              visualDensity: VisualDensity.compact,
+                              padding: EdgeInsets.zero,
+                              constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+                              tooltip: '${row.pronoun} ${row.form}',
+                              onPressed: () => onSpeak('${row.pronoun} ${row.form}'),
+                            ),
                           ],
                         ),
                       ),
-                    ),
 
-                    // Audio speaker button
-                    IconButton(
-                      icon: const Icon(Icons.volume_up_rounded, size: 18, color: AppColors.primary),
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                      tooltip: '${row.pronoun} ${row.form}',
-                      onPressed: () => onSpeak('${row.pronoun} ${row.form}'),
-                    ),
-
-                    // Localized Translation
-                    Expanded(
-                      flex: 4,
-                      child: Text(
-                        row.localizedTranslation(languageCode),
-                        textAlign: isArabic ? TextAlign.right : TextAlign.left,
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: isDark ? Colors.white60 : const Color(0xFF475569),
+                      // Localized Translation
+                      Expanded(
+                        flex: 4,
+                        child: Directionality(
+                          textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+                          child: Text(
+                            row.localizedTranslation(languageCode),
+                            textAlign: isArabic ? TextAlign.right : TextAlign.left,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: isDark ? Colors.white60 : const Color(0xFF475569),
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },

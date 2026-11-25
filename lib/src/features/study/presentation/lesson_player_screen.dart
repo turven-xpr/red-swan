@@ -334,22 +334,27 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                   borderRadius: BorderRadius.circular(30),
                   border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.volume_up_rounded, color: AppColors.primary, size: 28),
-                    const SizedBox(width: 10),
-                    Text(
-                      exercise.skill == 'listening' && exercise.exerciseType == 'listen_choose'
-                          ? t(context, Str.tapToListen)
-                          : (promptMap['de'] ?? exercise.audioText!),
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.primary,
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.volume_up_rounded, color: AppColors.primary, size: 28),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: Text(
+                          exercise.skill == 'listening' && exercise.exerciseType == 'listen_choose'
+                              ? t(context, Str.tapToListen)
+                              : (promptMap['de'] ?? exercise.audioText!),
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -415,17 +420,21 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
           }),
 
         // Written exercise (Keyboard input with umlaut strip)
-        if (exercise.exerciseType == 'type_fill_blank') ...[
+        // Only rendered if this is an open fill-in-the-blank WITHOUT multiple-choice options
+        if (exercise.exerciseType == 'type_fill_blank' && (exercise.options == null || exercise.options!.isEmpty)) ...[
           if (promptMap['sentence_de'] != null)
             Padding(
               padding: const EdgeInsets.only(top: 16, bottom: 4),
-              child: Text(
-                promptMap['sentence_de'] as String,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  promptMap['sentence_de'] as String,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.5,
+                  ),
                 ),
               ),
             ),
@@ -524,7 +533,8 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
   }
 
   Widget _buildBottomAction(CurriculumExercise exercise, int totalSteps, bool isDark, bool isArabic, String languageCode) {
-    if (!_answered && exercise.exerciseType == 'type_fill_blank') {
+    final hasOptions = exercise.options != null && exercise.options!.isNotEmpty;
+    if (!_answered && exercise.exerciseType == 'type_fill_blank' && !hasOptions) {
       return ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
