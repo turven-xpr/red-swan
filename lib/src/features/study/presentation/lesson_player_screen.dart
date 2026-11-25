@@ -1335,6 +1335,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                         ...options.map((opt) {
                           final isSelected = userChoice == opt;
                           final isRightChoice = opt == correct;
+                          final displayOpt = ExerciseLocalizer.localizeOption(opt, languageCode);
 
                           Color? btnBg;
                           Color? btnBorder;
@@ -1383,7 +1384,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                                     const SizedBox(width: 10),
                                     Expanded(
                                       child: Text(
-                                        opt,
+                                        displayOpt,
                                         style: TextStyle(
                                           fontSize: 13.5,
                                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
@@ -1697,6 +1698,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                         ...options.map((opt) {
                           final isSelected = userChoice == opt;
                           final isRightChoice = opt == correct;
+                          final displayOpt = ExerciseLocalizer.localizeOption(opt, languageCode);
 
                           Color? btnBg;
                           Color? btnBorder;
@@ -1745,7 +1747,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                                     const SizedBox(width: 10),
                                     Expanded(
                                       child: Text(
-                                        opt,
+                                        displayOpt,
                                         style: TextStyle(
                                           fontSize: 13.5,
                                           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,

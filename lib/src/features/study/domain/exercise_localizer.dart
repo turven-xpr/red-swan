@@ -385,6 +385,17 @@ class ExerciseLocalizer {
     'to work': (ar: 'يعمل', es: 'trabajar'),
     'sound like ch': (ar: 'يُنطق مثل صوت ch', es: 'se pronuncia como ch'),
     'sound like sh': (ar: 'يُنطق مثل صوت sh (شين)', es: 'se pronuncia como sh'),
+    // ── Exam / Forms / Documents ─────────────────────────────────────────────
+    'letter': (ar: 'رسالة', es: 'carta'),
+    'exam': (ar: 'امتحان / اختبار', es: 'examen'),
+    'ticket': (ar: 'تذكرة', es: 'billete / entrada'),
+    'certificate': (ar: 'شهادة / وثيقة', es: 'certificado'),
+    'answer': (ar: 'جواب / إجابة', es: 'respuesta'),
+    'degree': (ar: 'درجة (حرارة / درجة علمية)', es: 'grado'),
+    'deposit': (ar: 'وديعة / تأمين', es: 'depósito / fianza'),
+    'task / exercise': (ar: 'مهمة / تمرين', es: 'tarea / ejercicio'),
+    'date': (ar: 'تاريخ', es: 'fecha'),
+    'best regards / many greetings': (ar: 'أطيب التحيات', es: 'saludos cordiales'),
   };
 
   /// Maps English sentence hints to Spanish

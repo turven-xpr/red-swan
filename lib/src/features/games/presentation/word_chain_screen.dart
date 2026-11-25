@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/providers.dart';
 import '../../../core/widgets/animations/premium_animations.dart';
 import '../../../data/local/app_database.dart';
+import '../../study/domain/exercise_localizer.dart';
 import '../../vocabulary/presentation/streak_provider.dart';
 import '../application/word_chain_engine.dart';
 
@@ -196,6 +197,7 @@ class _WordChainScreenState extends ConsumerState<WordChainScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final q = _current;
+    final languageCode = Localizations.localeOf(context).languageCode;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Word Chain Race'),
@@ -248,7 +250,7 @@ class _WordChainScreenState extends ConsumerState<WordChainScreen>
                         const SizedBox(height: 16),
                         for (var i = 0; i < q.options.length; i++)
                           _OptionButton(
-                            text: q.options[i],
+                            text: ExerciseLocalizer.localizeOption(q.options[i], languageCode),
                             state: _answered
                                 ? (i == q.correctIndex
                                     ? _OptionState.correct
