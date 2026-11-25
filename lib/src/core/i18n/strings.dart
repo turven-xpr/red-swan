@@ -245,4 +245,20 @@ class Str {
   static const String retryButton = 'retryButton';
   static const String learnerFallback = 'learnerFallback';
   static const String profileStatsPlaceholder = 'profileStatsPlaceholder';
+
+  // Grammar Lessons
+  static const String grammarOverview = 'grammarOverview';
+  static const String conjugationTable = 'conjugationTable';
+  static const String sentenceBracketTitle = 'sentenceBracketTitle';
+  static const String goldenRule = 'goldenRule';
+  static const String examplesTitle = 'examplesTitle';
+  static const String startPractice = 'startPractice';
+  static const String startPracticeWithCount = 'startPracticeWithCount';
+  static const String position1 = 'position1';
+  static const String position2 = 'position2';
+  static const String mittelfeld = 'mittelfeld';
+  static const String satzende = 'satzende';
+  static const String matchingForms = 'matchingForms';
+  static const String pronounLabel = 'pronounLabel';
+  static const String verbFormLabel = 'verbFormLabel';
 }

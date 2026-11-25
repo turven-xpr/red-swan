@@ -1217,6 +1217,90 @@ const Map<String, _Group> _table = {
     es: 'Intentar de nuevo',
     ar: 'حاول ثانية',
   ),
+  Str.grammarOverview: (
+    de: 'Grammatik-Übersicht',
+    en: 'Grammar Overview',
+    es: 'Resumen gramatical',
+    ar: '\u2066نظرة عامة على القاعدة\u2069',
+  ),
+  Str.conjugationTable: (
+    de: 'Konjugationstabelle',
+    en: 'Conjugation Table',
+    es: 'Tabla de conjugación',
+    ar: '\u2066جدول تصريف الفعل\u2069',
+  ),
+  Str.sentenceBracketTitle: (
+    de: 'Satzklammer (Satzbau)',
+    en: 'Sentence Bracket (Satzklammer)',
+    es: 'Estructura de corchete (Satzklammer)',
+    ar: '\u2066قاعدة القوس الجملي (Satzklammer)\u2069',
+  ),
+  Str.goldenRule: (
+    de: 'Goldene Regel',
+    en: 'Golden Rule',
+    es: 'Regla de oro',
+    ar: '\u2066قاعدة ذهبية\u2069',
+  ),
+  Str.examplesTitle: (
+    de: 'Beispielsätze',
+    en: 'Example Sentences',
+    es: 'Oraciones de ejemplo',
+    ar: '\u2066أمثلة توضيحية\u2069',
+  ),
+  Str.startPractice: (
+    de: 'Übungen starten',
+    en: 'Start Practice',
+    es: 'Comenzar ejercicios',
+    ar: '\u2066ابدأ التمارين\u2069',
+  ),
+  Str.startPracticeWithCount: (
+    de: 'Übungen starten (%s)',
+    en: 'Start Practice (%s exercises)',
+    es: 'Comenzar práctica (%s ejercicios)',
+    ar: '\u2066ابدأ التمارين (%s أسئلة)\u2069',
+  ),
+  Str.position1: (
+    de: 'Position 1 (Subjekt)',
+    en: 'Position 1 (Subject)',
+    es: 'Posición 1 (Sujeto)',
+    ar: '\u2066الموقع 1 (الفاعل)\u2069',
+  ),
+  Str.position2: (
+    de: 'Position 2 [Verb]',
+    en: 'Position 2 [Verb]',
+    es: 'Posición 2 [Verbo]',
+    ar: '\u2066الموقع 2 [فعل مساعد]\u2069',
+  ),
+  Str.mittelfeld: (
+    de: 'Mittelfeld',
+    en: 'Middle Field',
+    es: 'Campo medio',
+    ar: '\u2066حقل الوسط\u2069',
+  ),
+  Str.satzende: (
+    de: 'Satzende [Infinitiv]',
+    en: 'Sentence End [Infinitive]',
+    es: 'Final de oración [Infinitivo]',
+    ar: '\u2066نهاية الجملة [المصدر]\u2069',
+  ),
+  Str.matchingForms: (
+    de: 'Gleiche Form',
+    en: 'Identical forms',
+    es: 'Formas idénticas',
+    ar: '\u2066صيغتان متطابقتان\u2069',
+  ),
+  Str.pronounLabel: (
+    de: 'Pronomen',
+    en: 'Pronoun',
+    es: 'Pronombre',
+    ar: '\u2066الضمير\u2069',
+  ),
+  Str.verbFormLabel: (
+    de: 'Verbform',
+    en: 'Verb form',
+    es: 'Forma verbal',
+    ar: '\u2066تصريف الفعل\u2069',
+  ),
 };
 
 /// One string lookup. Returns the entry for the active locale, or

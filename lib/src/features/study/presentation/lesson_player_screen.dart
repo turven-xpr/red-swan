@@ -14,6 +14,7 @@ import '../data/content_repository.dart';
 import '../data/lesson_progress_provider.dart';
 import '../domain/curriculum_models.dart';
 import '../domain/exercise_localizer.dart';
+import 'widgets/grammar_lesson_widget.dart';
 import 'widgets/learn_card_widget.dart';
 import 'widgets/pronunciation_coach_widget.dart';
 
@@ -47,6 +48,9 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
   // State for Presentation (Learn Cards) phase
   bool _presentationComplete = false;
   int _learnCardIndex = 0;
+
+  // State for Grammar lessons
+  bool _grammarReadingComplete = false;
 
   @override
   void dispose() {
@@ -138,9 +142,11 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
       type: LessonType.vocabulary,
     );
 
+    final exercises = repo.getExercisesForLesson(widget.lessonId);
+
     // Specialized curriculum lesson views
-    if (lesson.type == LessonType.grammar) {
-      return _buildGrammarView(context, lesson, isDark, isArabic, languageCode);
+    if (lesson.type == LessonType.grammar && !_grammarReadingComplete) {
+      return _buildGrammarView(context, lesson, exercises, isDark, isArabic, languageCode);
     }
     if (lesson.type == LessonType.text) {
       return _buildTextView(context, lesson, isDark, isArabic, languageCode);
@@ -148,8 +154,6 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
     if (lesson.type == LessonType.story) {
       return _buildStoryView(context, lesson, isDark, isArabic, languageCode);
     }
-
-    final exercises = repo.getExercisesForLesson(widget.lessonId);
 
     // ── PPP Presentation Phase: show Learn Cards before exercises ──
     final learnCards = repo.getLearnCardsForLesson(widget.lessonId);
@@ -893,49 +897,103 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
     );
   }
 
-  Widget _buildGrammarView(BuildContext context, CurriculumLesson lesson, bool isDark, bool isArabic, String languageCode) {
+  Widget _buildGrammarView(
+    BuildContext context,
+    CurriculumLesson lesson,
+    List<CurriculumExercise> exercises,
+    bool isDark,
+    bool isArabic,
+    String languageCode,
+  ) {
+    final grammarData = lesson.parsedGrammarData ??
+        GrammarLessonData(
+          titleDe: lesson.titleDe,
+          titleEn: lesson.titleEn,
+          explanationEn: lesson.grammarContent,
+        );
+
     return Scaffold(
-      backgroundColor: isDark ? AppColors.surfaceDark : Colors.white,
+      backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF8FAFC),
       appBar: AppBar(
-        title: Text(lesson.localizedTitle(languageCode)),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
+          icon: Icon(Icons.close_rounded, color: isDark ? Colors.white : Colors.black87),
           onPressed: () => context.pop(),
+        ),
+        title: Text(
+          lesson.localizedTitle(languageCode),
+          style: TextStyle(
+            fontWeight: FontWeight.w800,
+            color: isDark ? Colors.white : Colors.black87,
+          ),
         ),
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                lesson.grammarContent ?? '',
-                style: TextStyle(
-                  fontSize: 16,
-                  height: 1.6,
-                  color: isDark ? Colors.white : Colors.black87,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(18, 8, 18, 20),
+                child: GrammarLessonWidget(
+                  data: grammarData,
+                  languageCode: languageCode,
+                  isDark: isDark,
+                  onSpeak: (t) => _playAudio(t),
                 ),
               ),
-              const SizedBox(height: 32),
-              ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                ),
-                onPressed: () {
-                  ref.read(lessonProgressProvider.notifier).markLessonCompleted(lesson.id);
-                  context.pop();
-                },
-                child: Text(
-                  t(context, Str.finishReading),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF1E1E22) : Colors.white,
+                border: Border(
+                  top: BorderSide(
+                    color: isDark ? Colors.white12 : Colors.black.withValues(alpha: 0.08),
+                  ),
                 ),
               ),
-            ],
-          ),
+              child: SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: Icon(
+                    exercises.isNotEmpty ? Icons.play_arrow_rounded : Icons.check_circle_rounded,
+                    size: 22,
+                  ),
+                  onPressed: () {
+                    if (exercises.isNotEmpty) {
+                      setState(() {
+                        _grammarReadingComplete = true;
+                      });
+                    } else {
+                      ref.read(lessonProgressProvider.notifier).markLessonCompleted(lesson.id);
+                      context.pop();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            '${t(context, Str.lessonCompletedTitle)} 🎉 +15 XP',
+                          ),
+                          backgroundColor: Colors.green,
+                        ),
+                      );
+                    }
+                  },
+                  label: Text(
+                    exercises.isNotEmpty
+                        ? t(context, Str.startPracticeWithCount, args: [exercises.length.toString()])
+                        : t(context, Str.finishReading),
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

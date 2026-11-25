@@ -1,0 +1,191 @@
+[
+  {
+    "id": 10010,
+    "unit_id": 50001,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Artikel & Früher Akkusativ",
+    "title_en": "Grammar: Articles & Early Accusative",
+    "grammar_content": "# أدوات التعريف وحالة النصب المبكرة — Nominativ vs. Akkusativ\n# German Articles & Early Accusative\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nكلّ اسم في الألمانية له **جنس نحوي**: مذكر أو مؤنث أو محايد.\nEvery noun in German has a **grammatical gender**: masculine, feminine, or neuter.\n\n| Article | Gender | Example | Translation |\n|---------|--------|---------|-------------|\n| **der** | مذكر (masculine) | der Vater | الأب |\n| **die** | مؤنث (feminine) | die Mutter | الأم |\n| **das** | محايد (neuter) | das Kind | الطفل |\n| **die** | جمع (plural) | die Eltern | الوالدان |\n\n---\n\n### حالة النصب (Akkusativ) مع فعل الملكية haben والمشاعر\nفي الألمانية، عندما يقع الاسم مفعولاً به مباشراً (مثلاً بعد فعل **haben** أو عند الرغبة مع **möchten**)، يتغير **المذكر فقط**!\nWhen a masculine noun is the direct object (e.g. after **haben** or **möchten**), only the masculine form changes:\n\n$$\\text{der} \\longrightarrow \\textbf{den} \\qquad \\text{ein} \\longrightarrow \\textbf{einen} \\qquad \\text{kein} \\longrightarrow \\textbf{keinen}$$\n\nأما المؤنث والمحايد والجمع **فلا يتغير على الإطلاق**!\nFeminine, neuter, and plural stay completely unchanged!\n\n| الجنس / Case | الفاعل (Nominativ) | المفعول به (Akkusativ) | مثال / Example |\n|---|---|---|---|\n| مذكر (m.) | ein Bruder | **einen** Bruder | Ich habe **einen** Bruder. |\n| مذكر منفي | kein Sohn | **keinen** Sohn | Ich habe **keinen** Sohn. |\n| مؤنث (f.) | eine Schwester | **eine** Schwester | Ich habe **eine** Schwester. |\n| محايد (n.) | ein Kind | **ein** Kind | Ich habe **ein** Kind. |\n| جمع (pl.) | keine Geschwister | **keine** Geschwister | Ich habe **keine** Geschwister. |\n"
+  },
+  {
+    "id": 10315,
+    "unit_id": 4,
+    "level": "Intro",
+    "lesson_type": "grammar",
+    "title_de": "Der Wunsch: möchten & Satzklammer",
+    "title_en": "Polite Requests: möchten & Sentence Bracket",
+    "grammar_content": "# Der Wunsch & Die Höflichkeit — möchten & Die Satzklammer\n# Polite Requests with 'möchten'\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nنستخدم الفعل **möchten** للتعبير عن الرغبة والطلب بأدب شديد، وهو من أهم الأفعال في اختبار Goethe A1 (مثل طلب شيء في مقهى أو التسجيل في دورة).\nWe use **möchten** to express polite requests and wishes (\"would like\"). It is central to the Goethe A1 exam.\n\n### تصريف الفعل / Conjugation\n| ضمير / Pronoun | möchten | Translation |\n|---|---|---|\n| **ich** | **möchte** | I would like |\n| **du** | **möchtest** | you would like |\n| **er / sie / es** | **möchte** | he/she/it would like |\n| **wir** | **möchten** | we would like |\n| **ihr** | **möchtet** | you (pl.) would like |\n| **Sie / sie** | **möchten** | you (formal) / they would like |\n\n> 💡 **قاعدة ذهبية / Golden Rule:**\n> لاحظ أن تصريف **ich** يساوي دائماً تصريف **er / sie** (كلاهما ينتهي بـ -e: *ich möchte / er möchte*)!\n\n---\n\n### قاعدة القوس الجملي / The Sentence Bracket (Satzklammer)\nعندما يأتي فعل آخر في الجملة، يقف الفعل المساعد **möchte** في **الموقع 2**، بينما يذهب الفعل الأساسي إلى **نهاية الجملة في المصدر** (Infinitiv):\n\n$$\\text{Position 2 [möchte]} \\dots \\text{Ende [Infinitiv]}$$\n\n- *Ich **möchte** Deutsch **lernen**.*\n  (أود أن أتعلم الألمانية)\n- *Ich **möchte** bitte ein Formular **ausfüllen**.*\n  (أود من فضلك أن أملأ استمارة)\n- *Ich **möchte** einen Kaffee **trinken**.*\n  (أود أن أشرب قهوة)\n\nإذا لم يوجد فعل ثانٍ، يكتفى بالاسم كهدف للطلب:\n- *Ich **möchte** einen Kaffee, bitte.*\n  (أود قهوة من فضلك)"
+  },
+  {
+    "id": 10603,
+    "unit_id": 50002,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: 'es gibt' + Akkusativ",
+    "title_en": "Grammar: 'es gibt' + Accusative",
+    "grammar_content": "# التعبير عن الوجود — es gibt + Akkusativ\n# Expressing Existence: 'There is / There are'\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nنستخدم التعبير **es gibt** في الألمانية للتعبير عن وجود شيء أو أشخاص (\"يوجد / هناك\" أو بالإنجليزية \"there is / there are\").\nIn German, **es gibt** corresponds to \"there is\" or \"there are\".\n\n### ⚡ أهم قاعدة / The Most Important Rule:\nالاسم الذي يأتي بعد **es gibt** يكون دائماً في **حالة النصب (Akkusativ)**!\nThe noun following **es gibt** is ALWAYS in the **accusative case**!\n\n| جنس الاسم / Gender | أداة النكرة المنصوبة | مثال كامل / Example |\n|---|---|---|\n| **مذكر (masculine)** | **einen** Balkon | Es gibt **einen** Balkon. (يوجد شرفة) |\n| **مؤنث (feminine)** | **eine** Küche | Es gibt **eine** Küche. (يوجد مطبخ) |\n| **محايد (neuter)** | **ein** Bad | Es gibt **ein** Bad. (يوجد حمام) |\n| **جمع (plural)** | **keine** Zimmer | Es gibt **keine** Zimmer frei. (لا توجد غرف شاغرة) |\n\n> 💡 **تذكّر دائماً:**\n> المذكر فقط هو الذي يتحول من *ein* إلى **einen**، أما المؤنث والمحايد والجمع فلا يتغير أبداً!"
+  },
+  {
+    "id": 10604,
+    "unit_id": 50002,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Trennbare Verben im Alltag",
+    "title_en": "Separable Verbs in Daily Life",
+    "grammar_content": "# الأفعال المنفصلة في الحياة اليومية — Trennbare Verben\n# German Separable Verbs\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nتتكون الأفعال المنفصلة من **بادئة (Präfix)** و**فعل أساسي**. في الجملة الخبرية المضارعة، يتم تصريف الفعل الأساسي ووضعه في **الموقع 2**، بينما تطير البادئة إلى **نهاية الجملة تماماً**!\nSeparable verbs split in a present-tense main clause: the base verb sits at **Position 2**, while the prefix moves to the **very end** of the sentence!\n\n$$\\text{Position 2 [Verb]} \\dots \\text{Ende [Präfix]}$$\n\n### أمثلة أساسية / Core Examples:\n1. **aufstehen** (يستيقظ / ينهض):\n   - *Ich **stehe** um 7 Uhr **auf**.*\n2. **aufräumen** (يرتّب الغرفة):\n   - *Karim **räumt** das Zimmer **auf**.*\n3. **fernsehen** (يشاهد التلفاز):\n   - *Wir **sehen** am Abend **fern**.*\n4. **anrufen** (يتصل هاتفياً):\n   - *Er **ruft** seine Mutter **an**.*"
+  },
+  {
+    "id": 10703,
+    "unit_id": 50003,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Verben mit Vokalwechsel",
+    "title_en": "Grammar: Stem-Changing Verbs (essen & nehmen)",
+    "grammar_content": "# الأفعال ذات التغيير الصوتي — Verben mit Vokalwechsel\n# German Stem-Changing Verbs: essen & nehmen\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nبعض الأفعال القوية في الألمانية يتغير حرف العلة في جذرها مع الضميرين **du** و **er / sie / es** في زمن المضارع.\nSome strong German verbs change their root vowel in the present tense for **du** and **er/sie/es**.\n\n### 1. الفعل essen (يأكل) — يتحول e إلى i:\n| الضمير / Pronoun | تصريف الفعل / Conjugation | مثال / Example |\n|---|---|---|\n| **ich** | **esse** | Ich esse einen Apfel. |\n| **du** | **isst** | Was **isst** du gern? |\n| **er / sie / es** | **isst** | Er **isst** Brot mit Käse. |\n| **wir** | **essen** | Wir essen zusammen. |\n| **ihr** | **esst** | Was esst ihr? |\n| **Sie / sie** | **essen** | Essen Sie Fleisch? |\n\n---\n\n### 2. الفعل nehmen (يأخذ / يطلب في المطعم) — يتحول e إلى imm:\n- *ich **nehme** einen Kaffee.*\n- *du **nimmst** den Tee.*\n- *er **nimmt** ein Brötchen.*\n- *wir **nehmen** die Rechnung, bitte.*"
+  },
+  {
+    "id": 10704,
+    "unit_id": 50003,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Vorlieben ausdrücken: gern & lieber",
+    "title_en": "Expressing Preferences: gern & lieber",
+    "grammar_content": "# التعبير عن التفضيل — gern & lieber\n# Expressing Likes and Preferences\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي الألمانية لا نحتاج دائماً لفعل \"يحب\" (lieben)، بل نستخدم الظرف **gern** بعد الفعل للتعبير عن الاستمتاع بعمل الشيء:\nIn German, we express liking an activity by placing **gern** right after the conjugated verb:\n\n- *Ich trinke **gern** Kaffee.* (أحب شرب القهوة)\n- *Ich esse **gern** Fisch.* (أحب أكل السمك)\n\n### المقارنة والتفضيل مع lieber:\nعند الاختيار بين أمرين، نستخدم **lieber** بمعنى \"أُفضّل\":\n- *Ich trinke gern Tee, aber ich trinke **lieber** Kaffee.*\n  (أحب الشاي، ولكنني أُفضّل القهوة)\n- *Was isst du lieber: Fleisch oder Fisch?*\n  (ماذا تفضل أن تأكل: اللحم أم السمك؟)"
+  },
+  {
+    "id": 10803,
+    "unit_id": 50004,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Zeitangaben mit um, am & im",
+    "title_en": "Grammar: Time Prepositions (um, am, im)",
+    "grammar_content": "# حروف الجر الزمنية — Zeitangaben: um, am, im\n# German Time Prepositions\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي الألمانية نستخدم حروف جر محددة بدقة مع الأوقات والأيام والشهور:\nIn German, specific prepositions are used for exact times, days, and months:\n\n### 1. حرف الجر um (مع الساعة المحددة):\n- *Der Kurs beginnt **um 8 Uhr**.* (يبدأ الكورس في تمام الساعة الثامنة)\n- *Um wie viel Uhr?* (في أي ساعة؟)\n\n### 2. حرف الجر am (مع الأيام وأوقات اليوم):\n- *Ich habe **am Montag** frei.* (أنا في عطلة يوم الإثنين)\n- *Wir lernen **am Morgen**.* (نتعلم في الصباح)\n- *Er kommt **am Abend**.* (هو يأتي في المساء)\n*(استثناء: في الليل = in der Nacht)*\n\n### 3. حرف الجر im (مع الشهور وفصول السنة):\n- *Mein Geburtstag ist **im Mai**.* (عيد ميلادي في شهر مايو)\n- *Es ist heiß **im Sommer**.* (الجو حار في الصيف)"
+  },
+  {
+    "id": 10804,
+    "unit_id": 50004,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Modalverben: können, müssen & wollen",
+    "title_en": "Modal Verbs & Sentence Bracket",
+    "grammar_content": "# الأفعال الناقصة وقوس الجملة — Modalverben: können, müssen, wollen\n# German Modal Verbs & Sentence Bracket\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nالأفعال الناقصة (Modalverben) تأتي في المركز الثاني من الجملة وتُصرَّف مع الفاعل، بينما يذهب الفعل الأساسي إلى **نهاية الجملة في صيغة المصدر (Infinitiv)**:\nModal verbs are placed in Position 2 (conjugated), and the main action verb is pushed to the **very end of the sentence in its infinitive form**:\n\n### تصريف الأفعال الثلاثة:\n| الضمير | können (يستطيع) | müssen (يجب) | wollen (يريد) |\n|---|---|---|---|\n| **ich** | **kann** | **muss** | **will** |\n| **du** | **kannst** | **musst** | **willst** |\n| **er / sie / es** | **kann** | **muss** | **will** |\n| **wir** | **können** | **müssen** | **wollen** |\n| **ihr** | **könnt** | **müsst** | **wollt** |\n| **Sie / sie** | **können** | **müssen** | **wollen** |\n\n### أمثلة على قوس الجملة (Satzklammer):\n- *Ich **kann** sehr gut Deutsch **sprechen**.*\n- *Wir **müssen** heute bis 18 Uhr **arbeiten**.*\n- *Er **will** eine neue Sprache **lernen**.*"
+  },
+  {
+    "id": 10805,
+    "unit_id": 50004,
+    "level": "A1",
+    "lesson_type": "text",
+    "title_de": "Briefe & E-Mails: Goethe Schreiben Teil 2",
+    "title_en": "Letters & Emails: Goethe Writing Task 2",
+    "grammar_content": "# نموذج كتابة الرسالة والبريد الإلكتروني — Goethe Schreiben Teil 2\n# Formal and Informal Letter Formulas\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي اختبار جوته A1، يُطلب منك كتابة رسالة قصيرة (~30 كلمة) تحتوي على 3 نقاط أساسية (سبب الكتابة، موعد/مكان، تأكيد/طلب).\nIn the Goethe A1 exam, you write a short ~30-word note addressing 3 bullet points.\n\n### 1. التحية (Anrede):\n- غير رسمي (صديق): *Lieber Thomas,* (لمذكر) / *Liebe Anna,* (لمؤنث)\n- رسمي (جهة عمل / فندق): *Sehr geehrte Damen und Herren,* / *Sehr geehrter Herr Müller,*\n\n### 2. عبارات الدعوة والرد:\n- الدعوة: *Ich lade dich herzlich zu meiner Party ein.* (أدعوك لحفلتي)\n- الشكر: *Vielen Dank für die Einladung.* (شكراً جزيلاً على الدعوة)\n- الاعتذار: *Ich kann leider nicht kommen, weil ich arbeiten muss.* (للأسف لا أستطيع المجيء)\n\n### 3. الخاتمة والتوقيع (Grußformel):\n- غير رسمي: *Viele Grüße / Herzliche Grüße*\n- رسمي: *Mit freundlichen Grüßen*"
+  },
+  {
+    "id": 10903,
+    "unit_id": 50005,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Präteritum von sein & haben (war & hatte)",
+    "title_en": "Grammar: Past of sein & haben (war & hatte)",
+    "grammar_content": "# الماضي البسيط لفعل الكينونة والملكية — Präteritum: sein & haben\n# Simple Past of sein and haben in A1\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي المستوى A1 لا يُطلب منك تصريف جميع الأفعال في الماضي البسيط، بل يقتصر على فعلي **sein** (كان) و **haben** (كان يملك / كان عنده)، وهما الأكثر استخداماً في المحادثة:\nIn A1, the only simple past verbs required are **war** (was) and **hatte** (had):\n\n### 1. تصريف الفعل sein في الماضي (war - كان):\n| الضمير | الماضي البسيط / Präteritum | مثال / Example |\n|---|---|---|\n| **ich** | **war** | Ich war gestern im Büro. (كنت بالأمس في المكتب) |\n| **du** | **warst** | Wo warst du gestern? (أين كنت بالأمس؟) |\n| **er / sie / es** | **war** | Er war sehr müde. (كان متعباً جداً) |\n| **wir** | **waren** | Wir waren in der Schule. (كنا في المدرسة) |\n| **ihr** | **wart** | Wart ihr zu Hause? (هل كنتم في المنزل؟) |\n| **Sie / sie** | **waren** | Sie waren im Urlaub. (كانوا في عطلة) |\n\n---\n\n### 2. تصريف الفعل haben في الماضي (hatte - كان عنده / ملك):\n- *ich **hatte** gestern keine Zeit.* (لم يكن لدي وقت بالأمس)\n- *du **hattest** einen Termin.* (كان لديك موعد)\n- *er **hatte** viel Arbeit.* (كان لديه عمل كثير)\n- *wir **hatten** eine Pause.* (كانت لدينا استراحة)"
+  },
+  {
+    "id": 10904,
+    "unit_id": 50005,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Über den Beruf sprechen: als & bei",
+    "title_en": "Talking About Your Job: als & bei",
+    "grammar_content": "# التحدث عن المهنة والشركة — Präpositionen: als & bei\n# Prepositions for Profession and Company\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nعند الحديث عن مهنتك ومكان عملك في مقابلات التعارف وامتحان A1 Sprechen Teil 1:\n\n### 1. استخدام als مع المسمى الوظيفي:\n- *Ich arbeite **als** Arzt.* (أعمل كطبيب)\n- *Sie arbeitet **als** Lehrerin.* (تعمل كمعلمة)\n\n### 2. استخدام bei مع الشركة أو صاحب العمل:\n- *Ich arbeite **bei** Siemens.* (أعمل لدى شركة سيمنز)\n- *Er macht ein Praktikum **bei** BMW.* (يجري تدريباً عملياً لدى بي إم دبليو)\n\n### 3. السؤال عن المهنة:\n- *Was sind Sie von Beruf?* (ما مهنة حضرتك؟)\n- *Was machst du beruflich?* (ماذا تعمل في مهنتك؟)"
+  },
+  {
+    "id": 11003,
+    "unit_id": 50006,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Demonstrativpronomen (dieser, diese, dieses)",
+    "title_en": "Grammar: Demonstratives (dieser, diese, dieses)",
+    "grammar_content": "# أسماء الإشارة — Demonstrativpronomen: dieser, diese, dieses\n# Demonstrative Pronouns: this / these\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nتأخذ أسماء الإشارة في الألمانية نفس نهايات أداة التعريف المحددة (der, die, das) في حالتي الفاعل والمفعول به:\nIn German, demonstratives (*this / that*) share the exact same case endings as the definite articles:\n\n### 1. في حالة الرفع (Nominativ):\n- مذكر (der): * **Dieser** Pullover ist sehr schön.* (هذه السترة جميلة جداً)\n- محايد (das): * **Dieses** Kleid gefällt mir.* (هذا الفستان يعجبني)\n- مؤنث (die): * **Diese** Hose passt perfekt.* (هذا البنطال يناسب تماماً)\n- جمع (die): * **Diese** Schuhe sind teuer.* (هذه الأحذية غالية)\n\n### 2. في حالة النصب (Akkusativ — المفعول به):\n- مذكر (den): *Ich nehme **diesen** Rock.* (سآخذ هذه التنورة)\n- محايد (das): *Ich kaufe **dieses** Hemd.* (سأشتري هذا القميص)\n- مؤنث (die): *Ich probiere **diese** Jacke an.* (سأقيس هذه السترة)\n\n### 3. أداة الاستفهام welcher / welche / welches:\n- * **Welcher** Mantel gefällt dir?* — * **Dieser** Mantel.*\n- * **Welches** Hemd nehmen Sie?* — * **Dieses** Hemd.*"
+  },
+  {
+    "id": 11004,
+    "unit_id": 50006,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Verkaufsgespräche & Beratung",
+    "title_en": "Shopping Conversations & Advice",
+    "grammar_content": "# حوارات الشراء وطلب المساعدة في المتجر\n# In the Store: Asking for Help and Trying Clothes\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### عبارات أساسية للبائع والمشتري:\n- البائع: *Kann ich Ihnen helfen?* (هل يمكنني مساعدة حضرتك؟)\n- المشتري: *Ich suche eine Jacke in Größe M.* (أبحث عن سترة بمقاس M)\n- القياس: *Kann ich das anprobieren?* (هل يمكنني قياس هذا؟)\n- المقاس: *Die Hose passt mir nicht. Haben Sie Größe 38?* (البنطال لا يناسبني، هل لديكم مقاس 38؟)\n- الدفع: *Kann ich mit Karte zahlen?* (هل يمكنني الدفع بالبطاقة؟)"
+  },
+  {
+    "id": 11103,
+    "unit_id": 50007,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Wehtun & Beschwerden äußern",
+    "title_en": "Grammar: Expressing Ailments (wehtun)",
+    "grammar_content": "# التعبير عن الأوجاع والأعراض — Wehtun & Schmerzen\n# Expressing Pain and Illness\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### 1. الفعل المنفصل wehtun (يؤلم):\n- مفرد: *Mein Kopf **tut weh**.* (رأسي يؤلمني)\n- مفرد: *Mein Bauch **tut weh**.* (بطني يؤلمني)\n- جمع: *Meine Augen **tun weh**.* (عيناي تؤلماني)\n- جمع: *Meine Ohren **tun weh**.* (أذناي تؤلماني)\n\n### 2. التعبير بكلمة Schmerzen مع اسم العضو:\n- *Ich habe **Kopfschmerzen**.* (عندي صداع / ألم بالرأس)\n- *Ich habe **Bauchschmerzen**.* (عندي مغص / ألم بالبطن)\n- *Ich habe **Halsschmerzen**.* (عندي ألم في الحلق)\n- *Ich habe **Fieber**.* (عندي حمى / حرارة)"
+  },
+  {
+    "id": 11104,
+    "unit_id": 50007,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: dürfen & man",
+    "title_en": "Grammar: Modal Verb dürfen & Impersonal man",
+    "grammar_content": "# الفعل dürfen والضمير غير الشخصي man\n# Modal Verb dürfen & The Impersonal Pronoun man\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### 1. الفعل الناقص dürfen (يُسمح له / يجوز):\n| الضمير | تصريف dürfen | مثال |\n|---|---|---|\n| **ich** | **darf** | Ich darf nach Hause gehen. |\n| **du** | **darfst** | Du darfst keine Cola trinken. |\n| **er / sie / es** | **darf** | Der Patient darf aufstehen. |\n| **wir** | **dürfen** | Dürfen wir hier warten? |\n| **ihr** | **dürft** | Ihr dürft nicht laut sein. |\n| **Sie / sie** | **dürfen** | Sie dürfen das Rezept abholen. |\n\n### 2. الضمير man (المرء / الناس عموماً):\nيُصرَّف الفعل مع **man** مثل ضمير الغائب المفرد (er / sie / es):\n- *Hier **darf man nicht** rauchen.* (هنا لا يجوز التدخين / ممنوع التدخين)\n- *Was **kann man** hier machen?* (ماذا يستطيع المرء أن يفعل هنا؟)"
+  },
+  {
+    "id": 11203,
+    "unit_id": 50008,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Unpersönliches 'es' beim Wetter",
+    "title_en": "Grammar: Impersonal 'es' with Weather",
+    "grammar_content": "# التعبير عن الطقس بالضمير المحايد es\n# Impersonal 'es' in German Weather Expressions\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي الألمانية نستخدم الضمير غير الشخصي **es** كفاعل أساسي للتعبير عن ظواهر الطقس ودرجات الحرارة:\nIn German, the impersonal pronoun **es** is always used as the grammatical subject for weather conditions:\n\n### 1. مع أفعال الطقس:\n- *Heute **regnet es** den ganzen Tag.* (اليوم تمطر طوال اليوم)\n- *Im Winter **schneit es** in den Bergen.* (في الشتاء تثلج في الجبال)\n- *Die Sonne **scheint**.* (الشمس تشرق)\n\n### 2. مع الصفات (es ist + Adjektiv):\n- *Es ist sehr **warm** heute.* (الجو دافئ جداً اليوم)\n- *Es ist **kalt** und **windig**.* (الجو بارد وعاصف)\n- *Der Himmel ist **bewölkt**.* (السماء غائمة)\n\n### 3. مع درجات الحرارة:\n- *Wie viel Grad haben wir heute?* (كم درجة الحرارة اليوم؟)\n- *Es sind 22 Grad.* (درجة الحرارة 22 درجة)\n\n### 4. مع فصول السنة (حرف الجر im):\n- * **im Frühling** (في الربيع)* | * **im Sommer** (في الصيف)*\n- * **im Herbst** (في الخريف)* | * **im Winter** (في الشتاء)*"
+  },
+  {
+    "id": 11204,
+    "unit_id": 50008,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Wetterbericht & Vorhersage",
+    "title_en": "Weather Forecast & Planning",
+    "grammar_content": "# نشرة الأحوال الجوية والتخطيط للأنشطة\n# Weather Forecasts and Activity Planning\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### عبارات شائعة في نشرة الطقس:\n- *Morgen wird es sonnig und warm.* (غداً سيكون الطقس مشمساً ودافئاً)\n- *Am Wochenende gibt es Regen.* (في نهاية الأسبوع هناك أمطار)\n- *Vergiss deinen Regenschirm nicht!* (لا تنسَ مظلتك!)\n- *Bei schönem Wetter machen wir ein Picknick.* (عندما يكون الطقس جميلاً نقوم بنزهة)"
+  },
+  {
+    "id": 11303,
+    "unit_id": 50009,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Imperativ (du-Form) & Richtungsangaben",
+    "title_en": "Grammar: Imperative (du-Form) & Directions",
+    "grammar_content": "# صيغة الأمر (du-Form) ووصف الطريق\n# Imperative (du-Form) and Giving Directions\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### 1. صيغة الأمر مع المفرد المخاطب (du):\nلتكوين صيغة الأمر مع (du)، نأخذ جذر الفعل ونحذف النهاية (en/st) والضمير (du):\n- *gehen* -> **Geh!** (اذهب!)\n- *fahren* -> **Fahr!** (قُد / سافر!)\n- *biegen* -> **Bieg ab!** (انعطف!)\n\n### 2. الاتجاهات الشائعة:\n- *Geh **geradeaus**!* (سر إلى الأمام مباشرة!)\n- *Bieg an der Ampel **nach rechts** ab!* (انعطف يميناً عند إشارة المرور!)\n- *Bieg an der nächsten Ecke **nach links** ab!* (انعطف يساراً عند الزاوية القادمة!)\n\n### 3. السؤال عن الطريق بأدب:\n- *Entschuldigung, wie komme ich zum Bahnhof?* (عذراً، كيف أصل إلى محطة القطار؟)\n- *Ist der Flughafen weit von hier?* (هل المطار بعيد من هنا؟)"
+  },
+  {
+    "id": 11304,
+    "unit_id": 50009,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Grammatik: Perfekt mit haben und sein",
+    "title_en": "Grammar: Conversational Past (haben & sein)",
+    "grammar_content": "# الماضي المركب (Perfekt) مع haben و sein\n# The Conversational Past with 'haben' and 'sein'\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي المستوى A1 نستخدم صيغة الماضي المركب (Perfekt) للحديث عن الأحداث الماضية في الحياة اليومية:\nIn Level A1, the Perfekt tense is used for everyday spoken past conversations:\n\n### 1. مع أفعال الحركة والانتقال (sein + Partizip II):\n- *Ich **bin** mit dem Zug nach Berlin **gefahren**.* (سافرت بالقطار إلى برلين)\n- *Der Bus **ist** pünktlich **angekommen**.* (وصلت الحافلة في الموعد المحدد)\n- *Wir **sind** viel **gereist**.* (سافرنا كثيراً)\n\n### 2. مع أغلب الأفعال العادية (haben + Partizip II):\n- *Ich **habe** eine Fahrkarte **gekauft**.* (اشتريت تذكرة سفر)\n- *Er **hat** eine Reise **gemacht**.* (قام برحلة)"
+  },
+  {
+    "id": 11403,
+    "unit_id": 50010,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Schreiben Teil 1: Formulare ausfüllen",
+    "title_en": "Writing Part 1: Filling Out Forms",
+    "grammar_content": "# مهارة الكتابة: تعبئة الاستمارات (Schreiben Teil 1)\n# Writing Part 1: Filling Out Registration Forms\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي الجزء الأول من امتحان الكتابة في معهد جوته (Schreiben Teil 1)، يُطلب منك استخراج 5 معلومات من نص قصير وتعبئتها في استمارة:\nIn Goethe A1 Schreiben Teil 1, you must extract 5 pieces of personal information from a short prompt to fill in a form:\n\n### الحقول الأساسية في الاستمارة:\n1. **Familienname / Name:** اسم العائلة / اللقب\n2. **Vorname:** الاسم الشخصي الأول\n3. **Geburtsdatum / Geburtsort:** تاريخ ومكان الميلاد\n4. **Wohnort / Straße / PLZ:** مكان الإقامة والشارع والرمز البريدي\n5. **Anzahl der Personen:** عدد الأشخاص المسافرين أو الحاجزين\n6. **Zahlungsweise:** طريقة الدفع (bar / Kreditkarte)"
+  },
+  {
+    "id": 11404,
+    "unit_id": 50010,
+    "level": "A1",
+    "lesson_type": "grammar",
+    "title_de": "Schreiben Teil 2: Brief & E-Mail schreiben",
+    "title_en": "Writing Part 2: Letter & Email",
+    "grammar_content": "# كتابة رسالة أو إيميل (Schreiben Teil 2)\n# Writing Part 2: Drafting an Email / Letter (~30 words)\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nيُطلب منك كتابة نص قصير (حوالي 30 كلمة) يغطي **3 نقاط أساسية (Leitpunkte)**:\nYou are asked to write a short message covering **3 bullet points**:\n\n### هيكل الرسالة:\n1. **التحية (Anrede):**\n   - غير رسمية (أصدقاء): *Liebe Anna,* (للأنثى) / *Lieber Thomas,* (للذكر)\n   - رسمية (عمل / فنادق): *Sehr geehrte Damen und Herren,* / *Sehr geehrte Frau Müller,*\n\n2. **صلب الموضوع (3 Leitpunkte):**\n   - سبب الكتابة: *Ich schreibe Ihnen, weil...*\n   - الشكر أو الاعتذار: *Vielen Dank für Ihre Hilfe.* / *Es tut mir leid, aber...*\n   - الموعد أو التأكيد: *Ich komme am Montag um 14 Uhr.*\n\n3. **الخاتمة والتوقيع (Gruß & Unterschrift):**\n   - غير رسمية: *Viele Grüße / Herzliche Grüße* + اسمك الأول\n   - رسمية: *Mit freundlichen Grüßen* + اسمك الكامل"
+  }
+]
