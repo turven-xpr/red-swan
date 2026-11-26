@@ -278,7 +278,7 @@ class CurriculumExercise {
       try {
         final raw = jsonDecode(json['options'] as String);
         if (raw is List) {
-          parsedOptions = raw.map((e) => e.toString()).toList();
+          parsedOptions = raw.map((e) => e.toString()).toList()..shuffle();
         }
       } catch (_) {}
     }

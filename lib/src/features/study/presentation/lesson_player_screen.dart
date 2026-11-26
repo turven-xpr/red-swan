@@ -52,6 +52,11 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
   // State for Grammar lessons
   bool _grammarReadingComplete = false;
 
+  // Caches for shuffled options so positions remain stable during rebuilds in a session
+  final Map<int, List<String>> _shuffledExerciseOptions = {};
+  final Map<int, List<String>> _shuffledTextOptions = {};
+  final Map<int, List<String>> _shuffledStoryOptions = {};
+
   @override
   void dispose() {
     _storyTimer?.cancel();
@@ -364,7 +369,10 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
 
         // Multiple choice options
         if (exercise.options != null && exercise.options!.isNotEmpty)
-          ...exercise.options!.map((opt) {
+          ...(_shuffledExerciseOptions.putIfAbsent(
+            exercise.id,
+            () => List<String>.from(exercise.options!)..shuffle(),
+          )).map((opt) {
             final isSelected = _selectedOption == opt;
             final isCorrectOpt = opt.trim().toLowerCase() == exercise.correctAnswer.trim().toLowerCase();
             final localizedOpt = ExerciseLocalizer.localizeOption(opt, languageCode);
@@ -1306,7 +1314,11 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                       : (isSpanish
                           ? (q['question_es'] ?? q['question_en'] ?? q['question_de'])
                           : (q['question_en'] ?? q['question_de']));
-                  final options = (q['options'] as List?)?.cast<String>() ?? [];
+                  final rawOptions = (q['options'] as List?)?.cast<String>() ?? [];
+                  final options = _shuffledTextOptions.putIfAbsent(
+                    qIdx,
+                    () => List<String>.from(rawOptions)..shuffle(),
+                  );
                   final correct = q['correct'] as String? ?? '';
                   final userChoice = _textAnswers[qIdx];
 
@@ -1669,7 +1681,11 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                       : (isSpanish
                           ? (q['question_es'] ?? q['question_en'] ?? q['question_de'])
                           : (q['question_en'] ?? q['question_de']));
-                  final options = (q['options'] as List?)?.cast<String>() ?? [];
+                  final rawOptions = (q['options'] as List?)?.cast<String>() ?? [];
+                  final options = _shuffledStoryOptions.putIfAbsent(
+                    qIdx,
+                    () => List<String>.from(rawOptions)..shuffle(),
+                  );
                   final correct = q['correct'] as String? ?? '';
                   final userChoice = _storyAnswers[qIdx];
 
