@@ -375,7 +375,10 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
           )).map((opt) {
             final isSelected = _selectedOption == opt;
             final isCorrectOpt = opt.trim().toLowerCase() == exercise.correctAnswer.trim().toLowerCase();
-            final localizedOpt = ExerciseLocalizer.localizeOption(opt, languageCode);
+            final localizeOpts = ExerciseLocalizer.shouldLocalizeOptions(exercise);
+            final localizedOpt = localizeOpts
+                ? ExerciseLocalizer.localizeOption(opt, languageCode)
+                : opt;
 
             Color borderColor = isDark ? Colors.white12 : Colors.black12;
             Color bgColor = Colors.transparent;
@@ -596,7 +599,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                       ),
                       if (!_isCorrect)
                         Text(
-                          '${t(context, Str.correctAnswerLabel)} ${BidiUtils.isolateGerman(ExerciseLocalizer.localizeOption(exercise.correctAnswer, languageCode))}',
+                          '${t(context, Str.correctAnswerLabel)} ${BidiUtils.isolateGerman(ExerciseLocalizer.shouldLocalizeOptions(exercise) ? ExerciseLocalizer.localizeOption(exercise.correctAnswer, languageCode) : exercise.correctAnswer)}',
                           style: TextStyle(
                             fontSize: 14,
                             color: isDark ? Colors.white70 : Colors.black87,
@@ -1347,7 +1350,9 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                         ...options.map((opt) {
                           final isSelected = userChoice == opt;
                           final isRightChoice = opt == correct;
-                          final displayOpt = ExerciseLocalizer.localizeOption(opt, languageCode);
+                          final displayOpt = ExerciseLocalizer.shouldLocalizeOptionList(options)
+                              ? ExerciseLocalizer.localizeOption(opt, languageCode)
+                              : opt;
 
                           Color? btnBg;
                           Color? btnBorder;
@@ -1714,7 +1719,9 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                         ...options.map((opt) {
                           final isSelected = userChoice == opt;
                           final isRightChoice = opt == correct;
-                          final displayOpt = ExerciseLocalizer.localizeOption(opt, languageCode);
+                          final displayOpt = ExerciseLocalizer.shouldLocalizeOptionList(options)
+                              ? ExerciseLocalizer.localizeOption(opt, languageCode)
+                              : opt;
 
                           Color? btnBg;
                           Color? btnBorder;

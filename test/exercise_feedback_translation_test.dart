@@ -106,6 +106,64 @@ void main() {
         expect(en!.translation.trim(), isNotEmpty, reason: 'Exercise ${ex.id} translation is empty in English');
       }
     });
+
+    test('German form and word exercises never mix German and Arabic options', () {
+      const formEx = CurriculumExercise(
+        id: 40344,
+        lessonId: 10316,
+        skill: 'reading',
+        exerciseType: 'match_pairs',
+        prompt: '{"de": "Familienname: Mansour", "question_ar": "في الاسم Karim Mansour ما هي خانة Mansour؟"}',
+        audioText: 'Nachname',
+        correctAnswer: 'Familienname / Nachname',
+        options: ['Familienname / Nachname', 'Beruf', 'Vorname', 'Wohnort'],
+        sortOrder: 1,
+      );
+      expect(ExerciseLocalizer.shouldLocalizeOptions(formEx), isFalse);
+
+      const alphabetEx = CurriculumExercise(
+        id: 40009,
+        lessonId: 10101,
+        skill: 'reading',
+        exerciseType: 'match_pairs',
+        prompt: '{"de": "A wie Apfel", "question_en": "Which word begins with the letter A?"}',
+        correctAnswer: 'Apfel',
+        options: ['Apfel', 'Banane', 'Zitrone', 'Orange'],
+        sortOrder: 1,
+      );
+      expect(ExerciseLocalizer.shouldLocalizeOptions(alphabetEx), isFalse);
+
+      const listenEx = CurriculumExercise(
+        id: 40065,
+        lessonId: 10103,
+        skill: 'listening',
+        exerciseType: 'listen_choose',
+        prompt: '{"de": "Hotel"}',
+        correctAnswer: 'Hotel',
+        options: ['Taxi', 'Hotel', 'Bus', 'Radio'],
+        sortOrder: 1,
+      );
+      expect(ExerciseLocalizer.shouldLocalizeOptions(listenEx), isFalse);
+
+      const translateEx = CurriculumExercise(
+        id: 40341,
+        lessonId: 10316,
+        skill: 'reading',
+        exerciseType: 'match_pairs',
+        prompt: '{"de": "das Formular", "question_ar": "ما معنى das Formular؟"}',
+        correctAnswer: 'form',
+        options: ['form', 'letter', 'exam', 'ticket'],
+        sortOrder: 1,
+      );
+      expect(ExerciseLocalizer.shouldLocalizeOptions(translateEx), isTrue);
+      for (final opt in translateEx.options!) {
+        expect(
+          ExerciseLocalizer.localizeOption(opt, 'ar'),
+          isNot(equals(opt)),
+          reason: 'Option "$opt" must be localized in Arabic',
+        );
+      }
+    });
   });
 }
 
