@@ -18,6 +18,7 @@ import cors from 'cors';
 import morgan from 'morgan';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { z } from 'zod';
+import crypto from 'node:crypto';
 import process from 'node:process';
 
 // ─────────────────────────────────────────────────────────────────────
@@ -52,6 +53,16 @@ const AiBody = z.discriminatedUnion('action', [WritingCorrection, SpeakingContin
 // ─────────────────────────────────────────────────────────────────────
 
 const PORT = Number(process.env.PORT) || 3000;
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 12000;
+const RATE_LIMIT_WINDOW_MS = Number(process.env.RATE_LIMIT_WINDOW_MS) || 60_000;
+const RATE_LIMIT_MAX_PER_WINDOW = Number(process.env.RATE_LIMIT_MAX_PER_WINDOW) || 20;
+const DAILY_LIMIT_PER_USER = Number(process.env.DAILY_LIMIT_PER_USER) || 30;
+const CACHE_TTL_MS = Number(process.env.CACHE_TTL_MS) || 3_600_000;
+const CACHE_MAX_ENTRIES = Number(process.env.CACHE_MAX_ENTRIES) || 500;
+const REQUIRE_AUTH = process.env.REQUIRE_AUTH === 'true';
+const SUPABASE_JWT_SECRET = process.env.SUPABASE_JWT_SECRET || '';
+
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ||
   'http://localhost:8080,http://localhost:3000')
   .split(',')
@@ -66,12 +77,100 @@ if (!apiKey) {
 
 const genAI = new GoogleGenerativeAI(apiKey);
 const model = genAI.getGenerativeModel({
-  model: 'gemini-2.5-flash',
+  model: GEMINI_MODEL,
   generationConfig: {
     responseMimeType: 'application/json',
     temperature: 0.4,
   },
 });
+
+// ─────────────────────────────────────────────────────────────────────
+// JWT verification (Supabase HS256), bounded rate limiting & caching
+// ─────────────────────────────────────────────────────────────────────
+
+function verifySupabaseJwt(authHeader) {
+  if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
+  const token = authHeader.slice(7).trim();
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+
+  const [headerB64, payloadB64, sigB64] = parts;
+  if (SUPABASE_JWT_SECRET) {
+    const expectedSig = crypto
+      .createHmac('sha256', SUPABASE_JWT_SECRET)
+      .update(`${headerB64}.${payloadB64}`)
+      .digest('base64url');
+    const a = Buffer.from(sigB64);
+    const b = Buffer.from(expectedSig);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+      return null;
+    }
+  }
+
+  try {
+    const payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    if (typeof payload.exp === 'number' && payload.exp * 1000 < Date.now()) {
+      return null;
+    }
+    return typeof payload.sub === 'string' && payload.sub.length > 0 ? payload.sub : null;
+  } catch {
+    return null;
+  }
+}
+
+const windowBuckets = new Map(); // key -> { count, resetAt }
+const dailyBuckets = new Map();  // key -> { count, day }
+const MAX_TRACKED_KEYS = 50_000;
+
+function checkRateLimit(identityKey) {
+  const now = Date.now();
+  const today = new Date(now).toISOString().slice(0, 10);
+
+  if (windowBuckets.size > MAX_TRACKED_KEYS) windowBuckets.clear();
+  if (dailyBuckets.size > MAX_TRACKED_KEYS) dailyBuckets.clear();
+
+  let w = windowBuckets.get(identityKey);
+  if (!w || now >= w.resetAt) {
+    w = { count: 0, resetAt: now + RATE_LIMIT_WINDOW_MS };
+    windowBuckets.set(identityKey, w);
+  }
+  if (w.count >= RATE_LIMIT_MAX_PER_WINDOW) {
+    return { allowed: false, retryAfterSec: Math.ceil((w.resetAt - now) / 1000), reason: 'rate_limit' };
+  }
+
+  let d = dailyBuckets.get(identityKey);
+  if (!d || d.day !== today) {
+    d = { count: 0, day: today };
+    dailyBuckets.set(identityKey, d);
+  }
+  if (d.count >= DAILY_LIMIT_PER_USER) {
+    return { allowed: false, retryAfterSec: 3600, reason: 'daily_quota' };
+  }
+
+  w.count += 1;
+  d.count += 1;
+  return { allowed: true };
+}
+
+const responseCache = new Map(); // cacheKey -> { value, expiresAt }
+
+function getCachedResponse(cacheKey) {
+  const entry = responseCache.get(cacheKey);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    responseCache.delete(cacheKey);
+    return null;
+  }
+  return entry.value;
+}
+
+function setCachedResponse(cacheKey, value) {
+  if (responseCache.size >= CACHE_MAX_ENTRIES) {
+    const oldestKey = responseCache.keys().next().value;
+    if (oldestKey !== undefined) responseCache.delete(oldestKey);
+  }
+  responseCache.set(cacheKey, { value, expiresAt: Date.now() + CACHE_TTL_MS });
+}
 
 // ─────────────────────────────────────────────────────────────────────
 // HTTP server
@@ -99,12 +198,26 @@ app.post('/ai', async (req, res) => {
   const ip = req.headers['x-forwarded-for']?.toString().split(',')[0].trim()
     || req.socket.remoteAddress
     || 'unknown';
+  const userId = verifySupabaseJwt(req.headers.authorization);
   const action = req.body?.action;
+
+  if (REQUIRE_AUTH && !userId) {
+    logEvent({ ip, action, ok: false, status: 401, ms: Date.now() - t0, reason: 'unauthorized' });
+    return res.status(401).json({ error: 'unauthorized', message: 'Valid bearer token required.' });
+  }
+
+  const identityKey = userId ? `user:${userId}` : `ip:${ip}`;
+  const quota = checkRateLimit(identityKey);
+  if (!quota.allowed) {
+    res.set('Retry-After', String(quota.retryAfterSec));
+    logEvent({ ip, userId, action, ok: false, status: 429, ms: Date.now() - t0, reason: quota.reason });
+    return res.status(429).json({ error: quota.reason, retryAfterSeconds: quota.retryAfterSec });
+  }
 
   // Validate envelope + per-action payload.
   const parsed = AiBody.safeParse(req.body);
   if (!parsed.success) {
-    logEvent({ ip, action, ok: false, status: 400, ms: Date.now() - t0, reason: 'invalid_input' });
+    logEvent({ ip, userId, action, ok: false, status: 400, ms: Date.now() - t0, reason: 'invalid_input' });
     return res.status(400).json({
       error: 'invalid_input',
       message: parsed.error.issues[0]?.message || 'request body did not match schema',
@@ -115,8 +228,19 @@ app.post('/ai', async (req, res) => {
   try {
     let out;
     if (body.action === 'writing_correction') {
-      const prompt = buildWritingPrompt(body.text, body.level || 'A1');
+      const level = body.level || 'A1';
+      const cacheKey = crypto
+        .createHash('sha256')
+        .update(`${level}:${body.text.trim()}`)
+        .digest('hex');
+      const cached = getCachedResponse(cacheKey);
+      if (cached) {
+        logEvent({ ip, userId, action: body.action, ok: true, status: 200, ms: Date.now() - t0, cached: true });
+        return res.status(200).json(cached);
+      }
+      const prompt = buildWritingPrompt(body.text, level);
       out = await callGemini(prompt, true);
+      setCachedResponse(cacheKey, out);
     } else {
       // speaking_continue
       out = await callSpeakingContinue({
@@ -126,13 +250,14 @@ app.post('/ai', async (req, res) => {
       });
     }
 
-    logEvent({ ip, action: body.action, ok: true, status: 200, ms: Date.now() - t0 });
+    logEvent({ ip, userId, action: body.action, ok: true, status: 200, ms: Date.now() - t0 });
     return res.status(200).json(out);
   } catch (e) {
     const msg = e?.message || String(e);
     console.error('AI upstream error:', msg);
     logEvent({
       ip,
+      userId,
       action: body.action,
       ok: false,
       status: 502,
@@ -247,14 +372,20 @@ Reply now (German only, JSON: {"reply": "<your short German reply>"}).`;
 
 async function callGemini(prompt, expectBigSchema) {
   let r;
+  let timer;
   try {
-    r = await model.generateContent(prompt);
+    const timeoutPromise = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`Upstream timeout after ${GEMINI_TIMEOUT_MS}ms`)), GEMINI_TIMEOUT_MS);
+    });
+    r = await Promise.race([model.generateContent(prompt), timeoutPromise]);
   } catch (e) {
     // Wrap network / quota / 5xx errors with statusCode so the route handler
     // can log context.
     const wrapped = new Error(`Gemini request failed: ${e?.message || e}`);
     wrapped.cause = e;
     throw wrapped;
+  } finally {
+    if (timer) clearTimeout(timer);
   }
 
   const raw = r.response.text();

@@ -18,7 +18,9 @@ create table if not exists public.profiles (
   native_language text default 'en',     -- 'en', 'ar', 'fr' (from Onboarding Step 1)
   reason text default 'study',           -- 'ausbildung', 'study', 'job', 'travel', 'fun' (Step 2)
   start_level text default 'A0',         -- 'A0', 'A1', 'A2', 'B1', 'B2' (Step 3)
-  current_level text default 'A0',       -- Progresses as end-of-level tests are passed
+  current_level text default 'A0',       -- CEFR 'A0'..'B2'; advances when a level gate test is passed
+  studying_level text,                   -- Syllabus code the learner is working on ('Intro','A1'..'B2')
+  passed_level text,                     -- Highest syllabus level whose gate test was passed
   daily_goal_minutes int default 15,     -- 3, 5, 15, 30, 60, 120 (Step 4)
   current_streak int default 0,
   longest_streak int default 0,
@@ -31,6 +33,10 @@ create table if not exists public.profiles (
 -- Index for streak & activity queries
 create index if not exists idx_profiles_last_activity on public.profiles(last_activity_date);
 create index if not exists idx_profiles_current_level on public.profiles(current_level);
+
+-- Level-progression columns (idempotent for existing deployments)
+alter table public.profiles add column if not exists studying_level text;
+alter table public.profiles add column if not exists passed_level text;
 
 -- =====================================================================
 -- AUTOMATIC PROFILE CREATION TRIGGER
@@ -217,4 +223,33 @@ begin
   );
 end;
 $$ language plpgsql security definer;
+
+-- =====================================================================
+-- TABLE: public.user_lesson_progress
+-- Cloud-synced lesson completions so progress survives device changes
+-- =====================================================================
+create table if not exists public.user_lesson_progress (
+  user_id uuid references public.profiles(id) on delete cascade not null,
+  lesson_id int not null,
+  score int default 100,
+  completed_at timestamptz default now(),
+  primary key (user_id, lesson_id)
+);
+
+create index if not exists idx_user_lesson_progress_user
+  on public.user_lesson_progress(user_id);
+
+alter table public.user_lesson_progress enable row level security;
+
+create policy "Users can view their own lesson progress"
+  on public.user_lesson_progress for select
+  using (auth.uid() = user_id);
+
+create policy "Users can upsert their own lesson progress"
+  on public.user_lesson_progress for insert
+  with check (auth.uid() = user_id);
+
+create policy "Users can update their own lesson progress"
+  on public.user_lesson_progress for update
+  using (auth.uid() = user_id);
 

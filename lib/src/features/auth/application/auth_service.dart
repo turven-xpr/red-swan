@@ -114,28 +114,21 @@ class AuthService {
       final client = SupabaseConfig.client;
       var currentSupabaseUser = client.auth.currentUser;
 
-      // Auto-bootstrap guest session if none exists so user always has a valid cloud profile
+      // Keep unauthenticated visitors purely local so casual installs and web
+      // sessions do not flood Supabase auth.users / MAU quotas. Cloud auth is
+      // created only when the user explicitly signs in or taps guest cloud mode.
       if (currentSupabaseUser == null) {
-        try {
-          final res = await client.auth.signInAnonymously();
-          currentSupabaseUser = res.user;
-        } catch (e) {
-          debugPrint('[AuthService] Anonymous bootstrap note: $e');
-          // If anonymous auth is disabled, fall back to a local guest user
-          // so the app still works without requiring sign-in
-          if (_cachedUser == null) {
-            _cachedUser = AuthUser(
-              uid: 'guest_${DateTime.now().millisecondsSinceEpoch % 100000}',
-              displayName: 'Deutschy Learner',
-              email: null,
-              photoUrl: null,
-              provider: AuthProvider.local,
-            );
-            await _persist(_cachedUser!);
-            _dispatch(_cachedUser);
-            return this;
-          }
+        if (_cachedUser == null) {
+          _cachedUser = AuthUser(
+            uid: 'guest_${DateTime.now().millisecondsSinceEpoch % 100000}',
+            displayName: 'Deutschy Learner',
+            email: null,
+            photoUrl: null,
+            provider: AuthProvider.local,
+          );
+          await _persist(_cachedUser!);
         }
+        _dispatch(_cachedUser);
       }
 
       if (currentSupabaseUser != null) {
@@ -443,7 +436,8 @@ class AuthService {
     }
 
     final user = _cachedUser;
-    if (user == null) return;
+    if (user == null || user.provider == AuthProvider.local) return;
+    if (SupabaseConfig.client.auth.currentUser == null) return;
 
     try {
       final updates = <String, dynamic>{
@@ -462,6 +456,47 @@ class AuthService {
       debugPrint('[AuthService] Profile synced to Supabase successfully: $updates');
     } catch (e) {
       debugPrint('[AuthService] Cloud profile sync error: $e');
+    }
+  }
+
+  /// Syncs level-progression fields after a gate test is passed.
+  ///
+  /// [studyingLevel] uses syllabus codes ('Intro', 'A1'..'B2') and is
+  /// stored verbatim in `profiles.studying_level`.
+  /// [passedLevel] is the highest gate passed (same codes); it feeds
+  /// `profiles.passed_level` and advances `profiles.current_level`
+  /// (CEFR 'A0'..'B2', where 'Intro' maps to 'A0').
+  Future<void> syncLevelProgress({
+    String? studyingLevel,
+    String? passedLevel,
+  }) async {
+    if (!SupabaseConfig.isConfigured) {
+      debugPrint('[AuthService] Level sync: Supabase not configured, saved locally.');
+      return;
+    }
+
+    final user = _cachedUser;
+    if (user == null || user.provider == AuthProvider.local) return;
+    if (SupabaseConfig.client.auth.currentUser == null) return;
+
+    try {
+      final updates = <String, dynamic>{
+        'id': user.uid,
+        'updated_at': DateTime.now().toIso8601String(),
+      };
+      if (studyingLevel != null) {
+        updates['studying_level'] = studyingLevel;
+      }
+      if (passedLevel != null) {
+        updates['passed_level'] = passedLevel;
+        updates['current_level'] =
+            passedLevel == 'Intro' ? 'A0' : passedLevel.toUpperCase();
+      }
+
+      await SupabaseConfig.client.from('profiles').upsert(updates);
+      debugPrint('[AuthService] Level progress synced to Supabase: $updates');
+    } catch (e) {
+      debugPrint('[AuthService] Level progress sync error: $e');
     }
   }
 

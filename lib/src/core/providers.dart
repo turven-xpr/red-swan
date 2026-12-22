@@ -11,6 +11,7 @@ import 'audio/tts_service.dart';
 import 'audio/audio_playback_service.dart';
 import 'audio/stt_service.dart';
 import 'config/app_config.dart';
+import 'config/supabase_config.dart';
 import '../features/auth/application/auth_service.dart';
 import '../features/vocabulary/application/srs_scheduler.dart';
 
@@ -152,32 +153,22 @@ final geminiProxyUrlProvider = Provider<Uri>(
 final geminiClientProvider = Provider<GeminiClient>((ref) {
   final primaryProxy = ref.watch(geminiProxyUrlProvider).toString();
 
-  const envKey1 = String.fromEnvironment('NVIDIA_API_KEY_1');
-  const envKey2 = String.fromEnvironment('NVIDIA_API_KEY_2');
-  const envKey3 = String.fromEnvironment('NVIDIA_API_KEY_3');
-
   final endpoints = [
     AiEndpoint(url: primaryProxy),
-    AiEndpoint(
-      url: 'https://integrate.api.nvidia.com/v1/chat/completions',
-      apiKey: envKey1,
-      modelName: 'meta/llama-3.1-70b-instruct',
-    ),
-    AiEndpoint(
-      url: 'https://integrate.api.nvidia.com/v1/chat/completions',
-      apiKey: envKey2,
-      modelName: 'meta/llama-3.1-70b-instruct',
-    ),
-    AiEndpoint(
-      url: 'https://integrate.api.nvidia.com/v1/chat/completions',
-      apiKey: envKey3,
-      modelName: 'meta/llama-3.1-70b-instruct',
-    ),
   ];
 
   return GeminiClient(
     dio: ref.watch(dioProvider),
     endpoints: endpoints.where((e) => e.url.isNotEmpty).toList(),
+    requestTimeout: const Duration(seconds: kAiProxyTimeoutSeconds),
+    authTokenProvider: () async {
+      if (!SupabaseConfig.isConfigured) return null;
+      try {
+        return SupabaseConfig.client.auth.currentSession?.accessToken;
+      } catch (_) {
+        return null;
+      }
+    },
   );
 });
 
@@ -191,7 +182,10 @@ final internalTtsServiceProvider = Provider<TtsService>((ref) {
 /// Primary audio playback service with pre-baked MP3 support and TTS fallback.
 final audioPlaybackServiceProvider = Provider<AudioPlaybackService>((ref) {
   final tts = ref.watch(internalTtsServiceProvider);
-  final svc = AudioPlaybackService(ttsService: tts);
+  final svc = AudioPlaybackService(
+    ttsService: tts,
+    cdnBaseUrl: kAudioCdnBaseUrl,
+  );
   ref.onDispose(svc.dispose);
   return svc;
 });

@@ -1,0 +1,513 @@
+abend
+abfahren
+abholen
+absender
+abwaschen
+acht
+achtzehn
+achtzig
+adresse
+allein
+alt
+alter
+ampel
+anbieten
+anfangen
+angebot
+ankommen
+ankreuzen
+anmachen
+anprobieren
+anrede
+antwort
+apotheke
+arabisch
+arbeit
+arbeiten
+arbeitslos
+arm
+arzt
+auf wiedersehen
+aufgabe
+aufgeregt
+aufhören
+aufräumen
+aufstehen
+aufwachen
+auge
+ausfüllen
+ausgeruht
+ausmachen
+ausschlafen
+aussteigen
+auto
+baby
+bad
+bahnhof
+balkon
+banane
+bauch
+beantworten
+bedanken
+begründen
+bein
+bequem
+beruf
+bestehen
+besuchen
+bett
+bewegen
+bewölkt
+bezahlen
+billig
+bis bald
+bitte
+bitten
+blau
+brauchen
+braun
+brief
+brot
+bruder
+brötchen
+buchen
+buchstabe
+bus
+butter
+bügeln
+büro
+café
+cent
+chef
+cousin
+cousine
+damals
+danach
+danke
+das erlebnis
+das fest
+das gepäck
+das handtuch
+das handy
+das passwort
+das tagebuch
+datum
+dauern
+der abschnitt
+der aufzug
+der ausflug
+der ausflugsort
+der bildschirm
+der feierabend
+der gast
+der grund
+der haushalt
+der kassenbon
+der löffel
+der mietvertrag
+der müll
+der schlüssel
+der spiegel
+der stadtplan
+der traum
+der wecker
+deutsch
+deutschland
+die ansichtskarte
+die anweisung
+die baumwolle
+die besprechung
+die durchsage
+die erkältung
+die ernährung
+die freizeit
+die gewohnheit
+die kantine
+die kaution
+die marmelade
+die meinung
+die mitteilung
+die nachricht
+die nebenkosten
+die rezeption
+die seife
+die serie
+die sprechstunde
+die tasse
+die tradition
+die verspätung
+die wanderung
+die wolle
+die wäsche
+die zahnbürste
+die zutat
+dienstag
+donnerstag
+drei
+dreizehn
+dreißig
+dunkel
+dürfen
+e-mail
+ecke
+ehefrau
+ehemann
+ei
+einladen
+einladung
+einpacken
+eins
+einschlafen
+einsteigen
+einziehen
+elf
+eltern
+empfänger
+englisch
+enkel
+enkelin
+entdecken
+entschuldigung
+ergebnis
+erleben
+erreichen
+erwachsen
+erziehen
+erzählen
+essen
+euro
+fahrkarte
+fahrrad
+familie
+familienname
+familienstand
+farbe
+fenster
+fernsehen
+fieber
+finden
+firma
+fit
+fleisch
+fleißig
+flughafen
+flugzeug
+formular
+fotografieren
+frage
+frau
+freitag
+freund
+freundin
+freundlich
+frühling
+fuß
+fünf
+fünfzehn
+fünfzig
+garten
+geburt
+geburtsdatum
+geburtsort
+geburtstag
+gelb
+geld
+gemeinsam
+gemütlich
+geradeaus
+gern
+geräumig
+geschieden
+gestern
+gesund
+getränk
+glauben
+gleis
+glücklich
+grad
+gratulieren
+grau
+groß
+großmutter
+großvater
+gruß
+größe
+grün
+gute nacht
+guten abend
+guten morgen
+guten tag
+gähnen
+günstig
+hallo
+hals
+haltestelle
+hand
+haus
+hausnummer
+heiraten
+heiß
+helfen
+hell
+hemd
+herbst
+herrlich
+herunterladen
+heute
+himmel
+hochzeit
+hoffen
+hose
+hotel
+hundert
+höflich
+ja
+jahr
+jahreszeit
+jung
+junge
+kaffee
+kalt
+karte
+kasse
+kaufen
+kennen
+kind
+kleid
+klein
+klingeln
+kochen
+kollege
+kollegin
+kopf
+kosten
+krank
+krankenhaus
+kunde
+kundin
+käse
+können
+körper
+küche
+kümmern
+kürzlich
+lampe
+leben
+ledig
+lehrer
+lehrerin
+lernen
+lieb
+lieben
+lieber
+lila
+links
+losgehen
+manchmal
+mann
+markt
+marokko
+medikament
+meistens
+mensch
+miete
+milch
+mitbringen
+mittwoch
+modisch
+monat
+montag
+morgen
+mund
+musik
+mutter
+mädchen
+möchten
+müde
+müssen
+nachbar
+nachbarin
+nachname
+nacht
+nah
+name
+neffe
+nehmen
+nein
+nett
+neun
+neunzehn
+neunzig
+nichte
+nie
+notwendig
+null
+nähe
+nützlich
+ohr
+onkel
+orange
+ordentlich
+passen
+passieren
+pause
+planen
+plötzlich
+postleitzahl
+praktikum
+preis
+prüfung
+pünktlich
+radio
+rechnung
+rechts
+regen
+regenschirm
+regnen
+reisen
+renovieren
+restaurant
+rezept
+rosa
+rot
+rücken
+saft
+salz
+samstag
+scheinen
+schick
+schlafen
+schlecht
+schmecken
+schmerz
+schnee
+schneien
+schrank
+schuh
+schule
+schwanger
+schwarz
+schwester
+schön
+schüler
+sechs
+sechzehn
+sechzig
+selten
+sich anziehen
+sich ausruhen
+sich beeilen
+sich duschen
+sich entspannen
+sich erholen
+sich freuen
+sich kämmen
+sich treffen
+sich waschen
+sich ärgern
+sieben
+siebzehn
+siebzig
+sofa
+sofort
+sohn
+sommer
+sonne
+sonnig
+sonntag
+sorgen
+spanien
+spanisch
+spazieren gehen
+speichern
+spielen
+sprechen
+spät
+staatsangehörigkeit
+staubsaugen
+stelle
+straße
+streiten
+student
+studieren
+stuhl
+stunde
+suchen
+supermarkt
+syrien
+tablette
+tag
+tante
+tasche
+taxi
+tee
+telefon
+termin
+teuer
+thema
+tisch
+tochter
+traurig
+trinken
+tschüss
+täglich
+tür
+uhr
+umsteigen
+umtauschen
+universität
+unterschrift
+untersuchen
+vater
+verbinden
+verdienen
+vergessen
+verheiratet
+verkäufer
+verkäuferin
+verlieren
+vermissen
+verwandt
+vier
+vierzehn
+vierzig
+vorgestern
+vorname
+vorstellen
+warm
+wasser
+wehtun
+weit
+weiß
+wetter
+wichtig
+wind
+windig
+winter
+woche
+wohnen
+wohnort
+wohnung
+wolke
+wollen
+wütend
+zahl
+zahn
+zehn
+zeit
+zimmer
+zubereiten
+zucker
+zufrieden
+zug
+zuhause
+zurückkommen
+zusammen
+zustimmen
+zwanzig
+zwei
+zwölf
+ägypten
+ärztin
+übernachten
+überrascht

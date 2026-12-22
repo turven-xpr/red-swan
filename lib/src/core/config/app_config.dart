@@ -23,6 +23,28 @@ const String kGeminiProxyUrl = String.fromEnvironment(
   defaultValue: 'http://10.0.2.2:3000/ai',
 );
 
+/// Request timeout (in seconds) for calls to the AI proxy.
+const int kAiProxyTimeoutSeconds = int.fromEnvironment(
+  'AI_PROXY_TIMEOUT_SECONDS',
+  defaultValue: 15,
+);
+
+/// Optional remote CDN base URL for audio assets (e.g. Cloudflare R2 or
+/// Supabase Storage bucket) so A1–B2 audio can be streamed/cached on demand
+/// instead of bloating the app binary. Leave empty to use bundled assets only.
+const String kAudioCdnBaseUrl = String.fromEnvironment(
+  'AUDIO_CDN_BASE_URL',
+  defaultValue: '',
+);
+
+/// Base URL of the Cloudflare Worker that lists & streams 1-minute listening
+/// MP3s and their bilingual caption files from R2.
+/// Override per-build via `--dart-define=LISTENING_API_URL=https://...`.
+const String kListeningApiUrl = String.fromEnvironment(
+  'LISTENING_API_URL',
+  defaultValue: 'https://german-r2-audio.nyutraalex.workers.dev',
+);
+
 /// AdMob Android app ID (matches `meta-data` in AndroidManifest.xml).
 /// This is the **real** App ID and is required even for debug builds.
 /// Override per-build via `--dart-define=ADMOB_ANDROID_APP_ID=…`.

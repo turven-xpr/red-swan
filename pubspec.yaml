@@ -61,6 +61,8 @@ flutter:
     - assets/splash/splash_logo.png
     - assets/deutschy_content.db
     - assets/deutschy_content.json
+    - assets/curriculum/level_a2.json
+    - assets/curriculum/level_b1.json
     - assets/audio/
     - assets/audio/manifest.json
     - assets/audio/f1/

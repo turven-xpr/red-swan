@@ -575,6 +575,30 @@ const Map<String, _Group> _table = {
     es: 'Iniciar examen de nivel %s',
     ar: 'ابدأ اختبار المستوى %s',
   ),
+  Str.gateTestComingSoon: (
+    de: 'Der Niveau-Test folgt in Kürze',
+    en: 'Gate test coming soon',
+    es: 'Examen de nivel próximamente',
+    ar: 'اختبار المستوى قريبًا',
+  ),
+  Str.levelCourseCompleted: (
+    de: 'Du hast den %s-Kurs abgeschlossen',
+    en: 'You completed the %s course',
+    es: 'Completaste el curso de %s',
+    ar: 'أكملت دورة مستوى %s',
+  ),
+  Str.gatePassedTitle: (
+    de: 'Niveau-Test bestanden!',
+    en: 'Level gate passed!',
+    es: '¡Examen de nivel aprobado!',
+    ar: 'اجتزت اختبار المستوى!',
+  ),
+  Str.gatePassedCheckpointSub: (
+    de: 'Du kannst den Test jederzeit wiederholen',
+    en: 'You can retake the test anytime',
+    es: 'Puedes repetir el examen cuando quieras',
+    ar: 'يمكنك إعادة الاختبار في أي وقت',
+  ),
 
   // Lesson Player
   Str.chooseCorrectAnswer: (
@@ -1300,6 +1324,96 @@ const Map<String, _Group> _table = {
     en: 'Verb form',
     es: 'Forma verbal',
     ar: '\u2066تصريف الفعل\u2069',
+  ),
+  Str.listeningLevelBasics: (
+    de: 'Grundlagen',
+    en: 'German Basics',
+    es: 'Básico Alemán',
+    ar: 'أساسيات الألمانية',
+  ),
+  Str.listeningLevelA1: (
+    de: 'A1 Hören',
+    en: 'A1 Listening',
+    es: 'A1 Escucha',
+    ar: 'استماع A1',
+  ),
+  Str.listeningLevelA2: (
+    de: 'A2 Hören',
+    en: 'A2 Listening',
+    es: 'A2 Escucha',
+    ar: 'استماع A2',
+  ),
+  Str.listeningLevelB1: (
+    de: 'B1 Hören',
+    en: 'B1 Listening',
+    es: 'B1 Escucha',
+    ar: 'استماع B1',
+  ),
+  Str.listeningLevelB2: (
+    de: 'B2 Hören',
+    en: 'B2 Listening',
+    es: 'B2 Escucha',
+    ar: 'استماع B2',
+  ),
+  Str.listeningLevelStepLabel: (
+    de: 'Stufe %s von %s',
+    en: 'Level %s of %s',
+    es: 'Nivel %s de %s',
+    ar: 'المستوى %s من %s',
+  ),
+  Str.listeningLevelNoTracks: (
+    de: 'Noch keine Audios in %s.',
+    en: 'No %s tracks yet.',
+    es: 'Aún no hay audios en %s.',
+    ar: 'لا توجد ملفات صوتية في %s بعد.',
+  ),
+  Str.listeningLevelSwipeHint: (
+    de: 'Tippe auf einen Punkt oder wische',
+    en: 'Tap a node or swipe the card',
+    es: 'Toca un punto o desliza',
+    ar: 'اضغط على نقطة أو اسحب البطاقة',
+  ),
+  Str.listeningTrackCount: (
+    de: '%s Audios',
+    en: '%s audios',
+    es: '%s audios',
+    ar: '%s ملفات صوتية',
+  ),
+  Str.readingShelfHint: (
+    de: 'Tippen zum Öffnen · Doppeltippen zum Lesen',
+    en: 'Tap a spine to preview · Double-tap to read',
+    es: 'Toca para ver · Doble toque para leer',
+    ar: 'اضغط للمعاينة · اضغط مرتين لفتح الكتاب',
+  ),
+  Str.readingReadAloud: (
+    de: 'Vorlesen',
+    en: 'Read aloud',
+    es: 'Leer en voz alta',
+    ar: 'قراءة بصوت عالٍ',
+  ),
+  Str.readingStopAudio: (
+    de: 'Stopp',
+    en: 'Stop',
+    es: 'Detener',
+    ar: 'إيقاف',
+  ),
+  Str.readingCloseBook: (
+    de: 'Schließen',
+    en: 'Close',
+    es: 'Cerrar',
+    ar: 'إغلاق',
+  ),
+  Str.readingOpenBook: (
+    de: 'Buch öffnen',
+    en: 'Open book',
+    es: 'Abrir libro',
+    ar: 'فتح الكتاب',
+  ),
+  Str.readingPageOf: (
+    de: 'Seite %s von %s',
+    en: 'Page %s of %s',
+    es: 'Página %s de %s',
+    ar: 'صفحة %s من %s',
   ),
 };
 

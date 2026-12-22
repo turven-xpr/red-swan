@@ -54,7 +54,8 @@ enum LessonType {
   unitTest,
   levelTest,
   text,
-  story;
+  story,
+  writing;
 
   static LessonType fromString(String val) {
     switch (val) {
@@ -70,6 +71,8 @@ enum LessonType {
         return LessonType.text;
       case 'story':
         return LessonType.story;
+      case 'writing':
+        return LessonType.writing;
       case 'vocabulary':
       default:
         return LessonType.vocabulary;
@@ -122,6 +125,8 @@ class CurriculumLesson {
           return 'نص: \u2066$titleDe\u2069';
         case LessonType.story:
           return 'قصة: \u2066$titleDe\u2069';
+        case LessonType.writing:
+          return 'مهمة: \u2066$titleDe\u2069';
       }
     }
     if (languageCode == 'es') {
@@ -140,6 +145,8 @@ class CurriculumLesson {
           return 'Texto: $titleDe';
         case LessonType.story:
           return 'Historia: $titleDe';
+        case LessonType.writing:
+          return 'Expresión: $titleDe';
       }
     }
     return titleEn;

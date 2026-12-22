@@ -26,10 +26,14 @@ class GeminiClient {
   GeminiClient({
     required Dio dio,
     required this.endpoints,
+    this.requestTimeout = const Duration(seconds: 15),
+    this.authTokenProvider,
   }) : _dio = dio;
 
   final Dio _dio;
   final List<AiEndpoint> endpoints;
+  final Duration requestTimeout;
+  final Future<String?> Function()? authTokenProvider;
 
   /// Last user-facing error message captured by [write], populated by
   /// [_post] so the UI can surface a friendly message without
@@ -104,13 +108,17 @@ class GeminiClient {
             receiveTimeout: const Duration(seconds: 15),
           );
         } else {
-          // Send standard proxy format
+          // Send standard proxy format with optional user JWT for per-user rate limiting.
           requestData = jsonEncode(proxyBody);
+          final token = authTokenProvider != null ? await authTokenProvider!() : null;
           options = Options(
+            headers: {
+              if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+            },
             contentType: 'application/json',
             responseType: ResponseType.json,
-            sendTimeout: const Duration(seconds: 3),
-            receiveTimeout: const Duration(seconds: 3),
+            sendTimeout: requestTimeout,
+            receiveTimeout: requestTimeout,
           );
         }
 

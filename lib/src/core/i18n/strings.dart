@@ -123,6 +123,10 @@ class Str {
   static const String skillSpeak = 'skillSpeak';
   static const String startIntroCheckpoint = 'startIntroCheckpoint';
   static const String startGateTest = 'startGateTest';
+  static const String gateTestComingSoon = 'gateTestComingSoon';
+  static const String levelCourseCompleted = 'levelCourseCompleted';
+  static const String gatePassedTitle = 'gatePassedTitle';
+  static const String gatePassedCheckpointSub = 'gatePassedCheckpointSub';
 
   // Lesson Player
   static const String chooseCorrectAnswer = 'chooseCorrectAnswer';
@@ -261,4 +265,23 @@ class Str {
   static const String matchingForms = 'matchingForms';
   static const String pronounLabel = 'pronounLabel';
   static const String verbFormLabel = 'verbFormLabel';
+
+  // Listening Library Level Stepper
+  static const String listeningLevelBasics = 'listeningLevelBasics';
+  static const String listeningLevelA1 = 'listeningLevelA1';
+  static const String listeningLevelA2 = 'listeningLevelA2';
+  static const String listeningLevelB1 = 'listeningLevelB1';
+  static const String listeningLevelB2 = 'listeningLevelB2';
+  static const String listeningLevelStepLabel = 'listeningLevelStepLabel';
+  static const String listeningLevelNoTracks = 'listeningLevelNoTracks';
+  static const String listeningLevelSwipeHint = 'listeningLevelSwipeHint';
+  static const String listeningTrackCount = 'listeningTrackCount';
+
+  // Reading Bookshelf
+  static const String readingShelfHint = 'readingShelfHint';
+  static const String readingReadAloud = 'readingReadAloud';
+  static const String readingStopAudio = 'readingStopAudio';
+  static const String readingCloseBook = 'readingCloseBook';
+  static const String readingOpenBook = 'readingOpenBook';
+  static const String readingPageOf = 'readingPageOf';
 }

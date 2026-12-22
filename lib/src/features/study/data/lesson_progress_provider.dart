@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'curriculum_srs_bridge.dart';
+
 /// Tracks which lessons the user has completed/passed.
 /// Persisted in SharedPreferences so progress survives app restarts.
 class LessonProgressNotifier extends Notifier<Set<int>> {
@@ -39,6 +41,12 @@ class LessonProgressNotifier extends Notifier<Set<int>> {
     } catch (_) {
       // Tolerate storage failure
     }
+
+    // Bridge completed vocabulary lessons into the SRS pool.  The
+    // bridge itself gates on lesson type and dedupes on the German
+    // lemma, so replays and non-vocabulary lessons are safe.
+    // ignore: unawaited_futures
+    ref.read(curriculumSrsBridgeProvider).syncLessonToSrs(lessonId);
   }
 
   Future<void> resetProgress() async {

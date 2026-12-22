@@ -27,9 +27,11 @@ class AudioPlaybackService {
     TtsService? ttsService,
     AssetBundle? assetBundle,
     Map<String, dynamic>? initialManifest,
+    String cdnBaseUrl = '',
   })  : _audioPlayer = audioPlayer ?? AudioPlayer(),
         _ttsService = ttsService ?? TtsService(),
         _assetBundle = assetBundle,
+        _cdnBaseUrl = cdnBaseUrl.trim().replaceAll(RegExp(r'/+$'), ''),
         _ownsPlayer = audioPlayer == null,
         _ownsTts = ttsService == null {
     if (initialManifest != null) {
@@ -42,6 +44,7 @@ class AudioPlaybackService {
   final AudioPlayer _audioPlayer;
   final TtsService _ttsService;
   final AssetBundle? _assetBundle;
+  final String _cdnBaseUrl;
   final bool _ownsPlayer;
   final bool _ownsTts;
 
@@ -354,6 +357,18 @@ class AudioPlaybackService {
         } catch (e) {
           debugPrint(
               '[AudioPlaybackService] audioplayers failed for $cleanPath ($e), falling back to TTS');
+          _activeSource = _ActivePlaybackSource.none;
+        }
+      } else if (_cdnBaseUrl.isNotEmpty) {
+        try {
+          _activeSource = _ActivePlaybackSource.audioClip;
+          _state.add(TtsState.playing);
+          await _audioPlayer.setPlaybackRate(_toAudioPlayerRate(_speechRate));
+          await _audioPlayer.play(UrlSource('$_cdnBaseUrl/$cleanPath'));
+          return;
+        } catch (e) {
+          debugPrint(
+              '[AudioPlaybackService] CDN audio failed for $cleanPath ($e), falling back to TTS');
           _activeSource = _ActivePlaybackSource.none;
         }
       }

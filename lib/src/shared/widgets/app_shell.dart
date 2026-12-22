@@ -10,7 +10,7 @@ import '../../core/i18n/translations.dart';
 import '../../core/theme/app_theme.dart';
 import '../../features/monetization/ad_widgets.dart';
 
-/// Persistent shell with top bar (Streak + Level + XP) and bottom navigation (Study, Tests, AI Tutor, Profile).
+/// Persistent shell with top bar (Streak + Level + XP) and bottom navigation (Study, Listening, Tests, Reading, Profile).
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.child});
   final Widget child;
@@ -46,12 +46,12 @@ class _AppShellState extends ConsumerState<AppShell> {
       activeIcon: Icons.assignment_rounded,
     ),
     _TabSpec(
-      route: '/ai-tutor',
-      label: 'AI Tutor',
-      labelAr: 'المعلم الذكي',
-      labelEs: 'Tutor IA',
-      icon: Icons.smart_toy_outlined,
-      activeIcon: Icons.smart_toy_rounded,
+      route: '/reading',
+      label: 'Reading',
+      labelAr: 'قراءة',
+      labelEs: 'Lectura',
+      icon: Icons.menu_book_outlined,
+      activeIcon: Icons.menu_book_rounded,
     ),
     _TabSpec(
       route: '/profile',

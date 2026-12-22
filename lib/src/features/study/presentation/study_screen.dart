@@ -9,6 +9,7 @@ import '../../../core/i18n/translations.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/content_repository.dart';
 import '../data/lesson_progress_provider.dart';
+import '../data/level_progression.dart';
 import '../domain/curriculum_models.dart';
 
 /// Syllabus metadata for the complete A0-B2 Duolingo-style continuous scroll path.
@@ -277,40 +278,22 @@ const List<_SyllabusLevelDef> _syllabusLevels = [
     badgeIcon: Icons.explore_rounded,
     units: [
       _SyllabusUnitDef(
-        unitNumber: 13,
-        level: 'A2',
-        titleDe: 'Reisen & Urlaub',
-        titleEn: 'Travel & Holidays',
-        titleAr: 'السفر والعطلات',
-        titleEs: 'Viajes y vacaciones',
-        icon: Icons.flight_takeoff_rounded,
-      ),
-      _SyllabusUnitDef(
-        unitNumber: 14,
-        level: 'A2',
-        titleDe: 'Hobbys & Freizeit',
-        titleEn: 'Hobbies & Leisure',
-        titleAr: 'الهوايات وأوقات الفراغ',
-        titleEs: 'Aficiones y tiempo libre',
-        icon: Icons.sports_soccer_rounded,
-      ),
-      _SyllabusUnitDef(
         unitNumber: 15,
         level: 'A2',
-        titleDe: 'Kleidung & Mode',
-        titleEn: 'Clothing & Fashion',
-        titleAr: 'الملابس والموضة',
-        titleEs: 'Ropa y moda',
-        icon: Icons.checkroom_rounded,
+        titleDe: 'Alltag & Routine',
+        titleEn: 'Daily Routine & Habits',
+        titleAr: 'الروتين اليومي والعادات',
+        titleEs: 'Rutina diaria y hábitos',
+        icon: Icons.schedule_rounded,
       ),
       _SyllabusUnitDef(
         unitNumber: 16,
         level: 'A2',
-        titleDe: 'Stadt & Land',
-        titleEn: 'City & Countryside',
-        titleAr: 'المدينة والريف',
-        titleEs: 'Ciudad y campo',
-        icon: Icons.location_city_rounded,
+        titleDe: 'Vergangenheit: Das Perfekt',
+        titleEn: 'Talking About the Past',
+        titleAr: 'التحدث عن الماضي (Perfekt)',
+        titleEs: 'Hablar del pasado (Perfekt)',
+        icon: Icons.history_rounded,
       ),
       _SyllabusUnitDef(
         unitNumber: 17,
@@ -325,46 +308,64 @@ const List<_SyllabusLevelDef> _syllabusLevels = [
         unitNumber: 18,
         level: 'A2',
         titleDe: 'Medien & Kommunikation',
-        titleEn: 'Media & Tech',
+        titleEn: 'Media & Communication',
         titleAr: 'الإعلام والتواصل',
-        titleEs: 'Medios y tecnología',
+        titleEs: 'Medios y comunicación',
         icon: Icons.phone_android_rounded,
       ),
       _SyllabusUnitDef(
         unitNumber: 19,
         level: 'A2',
-        titleDe: 'Natur & Tiere',
-        titleEn: 'Nature & Animals',
-        titleAr: 'الطبيعة والحيوانات',
-        titleEs: 'Naturaleza y animales',
-        icon: Icons.pets_rounded,
+        titleDe: 'Reisen & Verkehr',
+        titleEn: 'Travel & Directions',
+        titleAr: 'السفر والمواصلات والاتجاهات',
+        titleEs: 'Viajes y transporte',
+        icon: Icons.flight_takeoff_rounded,
       ),
       _SyllabusUnitDef(
         unitNumber: 20,
         level: 'A2',
-        titleDe: 'Feste & Traditionen',
-        titleEn: 'Celebrations & Culture',
-        titleAr: 'الأعياد والتقاليد',
-        titleEs: 'Fiestas y tradiciones',
-        icon: Icons.celebration_rounded,
+        titleDe: 'Wohnen & Haushalt',
+        titleEn: 'Housing & Moving',
+        titleAr: 'السكن والمنزل',
+        titleEs: 'Vivienda y hogar',
+        icon: Icons.home_work_rounded,
       ),
       _SyllabusUnitDef(
         unitNumber: 21,
         level: 'A2',
-        titleDe: 'Technik & Internet',
-        titleEn: 'Technology & Web',
-        titleAr: 'التكنولوجيا والإنترنت',
-        titleEs: 'Tecnología e internet',
-        icon: Icons.computer_rounded,
+        titleDe: 'Kleidung & Mode',
+        titleEn: 'Clothing & Shopping',
+        titleAr: 'الملابس والتسوق',
+        titleEs: 'Ropa y compras',
+        icon: Icons.checkroom_rounded,
       ),
       _SyllabusUnitDef(
         unitNumber: 22,
         level: 'A2',
-        titleDe: 'Kochen & Rezepte',
-        titleEn: 'Cooking & Recipes',
-        titleAr: 'الطبخ والوصفات',
-        titleEs: 'Cocina y recetas',
-        icon: Icons.soup_kitchen_rounded,
+        titleDe: 'Gesundheit & Fitness',
+        titleEn: 'Health & Fitness',
+        titleAr: 'الصحة واللياقة',
+        titleEs: 'Salud y bienestar',
+        icon: Icons.favorite_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 23,
+        level: 'A2',
+        titleDe: 'Feste, Essen & Kultur',
+        titleEn: 'Celebrations, Food & Culture',
+        titleAr: 'الأعياد والطعام والثقافة',
+        titleEs: 'Fiestas, comida y cultura',
+        icon: Icons.celebration_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 24,
+        level: 'A2',
+        titleDe: 'Goethe-Zertifikat A2 Prüfung',
+        titleEn: 'Goethe A2 Exam Practice',
+        titleAr: 'التدريب على امتحان غوته A2',
+        titleEs: 'Práctica de examen Goethe A2',
+        icon: Icons.school_rounded,
       ),
     ],
   ),
@@ -387,7 +388,7 @@ const List<_SyllabusLevelDef> _syllabusLevels = [
     badgeIcon: Icons.psychology_rounded,
     units: [
       _SyllabusUnitDef(
-        unitNumber: 23,
+        unitNumber: 25,
         level: 'B1',
         titleDe: 'Arbeitswelt & Bewerbung',
         titleEn: 'Work & Job Applications',
@@ -396,22 +397,85 @@ const List<_SyllabusLevelDef> _syllabusLevels = [
         icon: Icons.badge_rounded,
       ),
       _SyllabusUnitDef(
-        unitNumber: 24,
+        unitNumber: 26,
         level: 'B1',
-        titleDe: 'Umwelt & Klima',
-        titleEn: 'Environment & Climate',
-        titleAr: 'البيئة والمناخ',
-        titleEs: 'Medio ambiente y clima',
+        titleDe: 'Ausbildung, Studium & Weiterbildung',
+        titleEn: 'Education, University & Training',
+        titleAr: 'التعليم والتدريب المهني والتطوير',
+        titleEs: 'Formación, universidad y especialización',
+        icon: Icons.school_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 27,
+        level: 'B1',
+        titleDe: 'Gesellschaft, Politik & Medien',
+        titleEn: 'Society, Politics & Media',
+        titleAr: 'المجتمع والسياسة ووسائل الإعلام',
+        titleEs: 'Sociedad, política y medios',
+        icon: Icons.account_balance_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 28,
+        level: 'B1',
+        titleDe: 'Wirtschaft, Finanzen & Verträge',
+        titleEn: 'Economy, Finance & Contracts',
+        titleAr: 'الاقتصاد والمال والعقود',
+        titleEs: 'Economía, finanzas y contratos',
+        icon: Icons.account_balance_wallet_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 29,
+        level: 'B1',
+        titleDe: 'Umwelt, Klima & Nachhaltigkeit',
+        titleEn: 'Environment, Climate & Sustainability',
+        titleAr: 'البيئة والمناخ والاستدامة',
+        titleEs: 'Medio ambiente, clima y sostenibilidad',
         icon: Icons.eco_rounded,
       ),
       _SyllabusUnitDef(
-        unitNumber: 25,
+        unitNumber: 30,
         level: 'B1',
-        titleDe: 'Gesundheitswesen & Medizin',
-        titleEn: 'Healthcare & Medicine',
-        titleAr: 'الرعاية الصحية والطب',
-        titleEs: 'Salud y medicina',
+        titleDe: 'Gesundheit, Medizin & Wohlbefinden',
+        titleEn: 'Health, Medicine & Well-being',
+        titleAr: 'الصحة والطب والرفاهية',
+        titleEs: 'Salud, medicina y bienestar',
         icon: Icons.medical_services_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 31,
+        level: 'B1',
+        titleDe: 'Technik, Internet & Digitale Welt',
+        titleEn: 'Technology, Internet & Digital World',
+        titleAr: 'التكنولوجيا والإنترنت والعالم الرقمي',
+        titleEs: 'Tecnología, internet y mundo digital',
+        icon: Icons.devices_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 32,
+        level: 'B1',
+        titleDe: 'Beziehungen, Gefühle & Kommunikation',
+        titleEn: 'Relationships, Feelings & Communication',
+        titleAr: 'العلاقات والمشاعر والتواصل',
+        titleEs: 'Relaciones, sentimientos y comunicación',
+        icon: Icons.favorite_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 33,
+        level: 'B1',
+        titleDe: 'Kultur, Reisen & Freizeit',
+        titleEn: 'Culture, Travel & Leisure',
+        titleAr: 'الثقافة والسفر ووقت الفراغ',
+        titleEs: 'Cultura, viajes y tiempo libre',
+        icon: Icons.flight_takeoff_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 34,
+        level: 'B1',
+        titleDe: 'Goethe-Zertifikat B1 Prüfung',
+        titleEn: 'Goethe B1 Exam',
+        titleAr: 'امتحان غوته B1',
+        titleEs: 'Examen Goethe B1',
+        icon: Icons.workspace_premium_rounded,
       ),
     ],
   ),
@@ -434,7 +498,7 @@ const List<_SyllabusLevelDef> _syllabusLevels = [
     badgeIcon: Icons.school_rounded,
     units: [
       _SyllabusUnitDef(
-        unitNumber: 26,
+        unitNumber: 35,
         level: 'B2',
         titleDe: 'Wirtschaft & Finanzen',
         titleEn: 'Economy & Finance',
@@ -443,7 +507,7 @@ const List<_SyllabusLevelDef> _syllabusLevels = [
         icon: Icons.account_balance_rounded,
       ),
       _SyllabusUnitDef(
-        unitNumber: 27,
+        unitNumber: 36,
         level: 'B2',
         titleDe: 'Wissenschaft & Forschung',
         titleEn: 'Science & Research',
@@ -536,6 +600,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
 
   /// Compact, sticky quick-jump pill ribbon at the top
   Widget _buildQuickJumpRibbon(bool isDark, bool isArabic) {
+    final studyingLevel = ref.watch(effectiveStudyingLevelProvider);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
@@ -569,6 +634,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
               scrollDirection: Axis.horizontal,
               child: Row(
                 children: ['Intro', 'A1', 'A2', 'B1', 'B2'].map((lvl) {
+                  final isStudying = lvl == studyingLevel;
                   return Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 3),
                     child: InkWell(
@@ -577,12 +643,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: lvl == 'A1'
+                          color: isStudying
                               ? AppColors.primary.withValues(alpha: 0.12)
                               : (isDark ? Colors.white10 : const Color(0xFFF0F2F5)),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: lvl == 'A1'
+                            color: isStudying
                                 ? AppColors.primary
                                 : Colors.transparent,
                             width: 1.2,
@@ -593,7 +659,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
-                            color: lvl == 'A1'
+                            color: isStudying
                                 ? AppColors.primary
                                 : (isDark ? Colors.white70 : Colors.black87),
                           ),
@@ -633,7 +699,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           ],
 
           // End-of-Level Gate Test Checkpoint
-          _buildLevelGateCheckpoint(context, section, isDark, isArabic),
+          _buildLevelGateCheckpoint(context, section, repo, isDark, isArabic),
           const SizedBox(height: 36),
         ],
       ],
@@ -865,7 +931,23 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     String languageCode,
   ) {
     // Check if this unit is live in the database (e.g. Unit 1, 2, 3)
-    final realLessons = repo.getLessonsForUnit(unitDef.unitNumber);
+    // Lessons with no exercises, no learn cards and no dedicated view
+    // (grammar/text/story/tests always render their own content) are
+    // hidden — they would dead-end on the "no exercises" screen.
+    final playableTypes = const {
+      LessonType.grammar,
+      LessonType.text,
+      LessonType.story,
+      LessonType.unitTest,
+      LessonType.levelTest,
+    };
+    final realLessons = repo
+        .getLessonsForUnit(unitDef.unitNumber)
+        .where((l) =>
+            playableTypes.contains(l.type) ||
+            repo.getExercisesForLesson(l.id).isNotEmpty ||
+            repo.getLearnCardsForLesson(l.id).isNotEmpty)
+        .toList();
     final hasRealLessons = realLessons.isNotEmpty;
     final isExpanded = _expandedUnits.contains(unitDef.unitNumber);
     final completedLessonIds = ref.watch(lessonProgressProvider);
@@ -1103,6 +1185,10 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       case LessonType.story:
         icon = Icons.auto_stories_rounded;
         iconColor = Colors.deepOrange;
+        break;
+      case LessonType.writing:
+        icon = Icons.edit_note_rounded;
+        iconColor = Colors.indigo;
         break;
     }
 
@@ -1363,14 +1449,42 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     );
   }
 
-  /// Gate Checkpoint Banner at the end of each CEFR level
+  /// Gate Checkpoint Banner at the end of each CEFR level.
+  ///
+  /// Resolves the level's canonical gate test from the content
+  /// repository — no hardcoded lesson ids.  Three states:
+  ///   * gate passed  → completed badge, retake allowed
+  ///   * gate exists  → start button routes to the gate lesson
+  ///   * no gate yet  → disabled button ("coming soon")
   Widget _buildLevelGateCheckpoint(
     BuildContext context,
     _SyllabusLevelDef section,
+    ContentRepository repo,
     bool isDark,
     bool isArabic,
   ) {
     final isIntro = section.level == 'Intro';
+    final progression = ref.watch(levelProgressionProvider);
+    final passed = progression.isPassed(section.level);
+    final gateLesson = repo.getGateTestForLevel(section.level);
+
+    final title = passed
+        ? t(context, Str.levelCourseCompleted, args: [section.level])
+        : (isIntro
+            ? t(context, Str.checkpointIntro)
+            : t(context, Str.checkpointGate, args: [section.level]));
+    final subtitle = passed
+        ? t(context, Str.gatePassedCheckpointSub)
+        : (gateLesson == null
+            ? t(context, Str.gateTestComingSoon)
+            : (isIntro
+                ? t(context, Str.checkpointIntroSub)
+                : t(context, Str.checkpointGateSub)));
+    final buttonLabel = gateLesson == null
+        ? t(context, Str.gateTestComingSoon)
+        : (isIntro
+            ? t(context, Str.startIntroCheckpoint)
+            : t(context, Str.startGateTest, args: [section.level]));
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -1398,12 +1512,15 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.15),
+                  color: (passed ? const Color(0xFF10B981) : AppColors.primary)
+                      .withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
-                  Icons.workspace_premium_rounded,
-                  color: AppColors.primary,
+                child: Icon(
+                  passed
+                      ? Icons.check_circle_rounded
+                      : Icons.workspace_premium_rounded,
+                  color: passed ? const Color(0xFF10B981) : AppColors.primary,
                   size: 26,
                 ),
               ),
@@ -1413,9 +1530,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isIntro
-                          ? t(context, Str.checkpointIntro)
-                          : t(context, Str.checkpointGate, args: [section.level]),
+                      title,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -1424,9 +1539,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      isIntro
-                          ? t(context, Str.checkpointIntroSub)
-                          : t(context, Str.checkpointGateSub),
+                      subtitle,
                       style: TextStyle(
                         fontSize: 11,
                         color: isDark ? Colors.white60 : Colors.black54,
@@ -1450,19 +1563,24 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           const SizedBox(height: 14),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: passed
+                  ? const Color(0xFF10B981)
+                  : AppColors.primary,
               foregroundColor: Colors.white,
+              disabledBackgroundColor: isDark
+                  ? Colors.white12
+                  : Colors.black.withValues(alpha: 0.08),
+              disabledForegroundColor: isDark
+                  ? Colors.white38
+                  : Colors.black38,
               padding: const EdgeInsets.symmetric(vertical: 12),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
-            onPressed: () {
-              // Opens Gate Test demonstration
-              context.push('/study/lesson/10011');
-            },
+            onPressed: gateLesson == null
+                ? null
+                : () => context.push('/study/lesson/${gateLesson.id}'),
             child: Text(
-              isIntro
-                  ? t(context, Str.startIntroCheckpoint)
-                  : t(context, Str.startGateTest, args: [section.level]),
+              buttonLabel,
               style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
             ),
           ),

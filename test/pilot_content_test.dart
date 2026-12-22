@@ -17,8 +17,8 @@ void main() {
   });
 
   group('Intro & A1 Pilot Content Integration Tests', () {
-    test('content repo loaded 153 learn cards successfully', () {
-      expect(repo.allLearnCards.length, equals(153));
+    test('content repo loaded 252 learn cards successfully', () {
+      expect(repo.allLearnCards.length, equals(252));
     });
 
     test('Unit 1 Lesson 10101 (Deutsch entdecken) has 6 cognate concept cards', () {

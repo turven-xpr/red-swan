@@ -83,6 +83,18 @@ class AppDatabase extends _$AppDatabase {
   Future<int> deleteAllFlashcards() =>
       delete(flashcards).go();
 
+  /// All German terms currently stored, used by the curriculum→SRS
+  /// bridge to avoid inserting duplicate cards.
+  Future<Set<String>> allGermanTerms() async {
+    final rows = await (selectOnly(flashcards)
+          ..addColumns([flashcards.german]))
+        .get();
+    return rows
+        .map((r) => r.read(flashcards.german))
+        .whereType<String>()
+        .toSet();
+  }
+
   // ---------- Writing ----------
 
   Future<int> insertWriting(WritingSubmissionsCompanion s) =>

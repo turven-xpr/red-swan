@@ -491,7 +491,8 @@
       "translation_en": "mother",
       "translation_ar": "أمّ",
       "is_ai_ar": 0,
-      "frequency_rank": 1
+      "frequency_rank": 1,
+      "translation_es": "madre"
     },
     {
       "id": 2,
@@ -505,7 +506,8 @@
       "translation_en": "father",
       "translation_ar": "أب",
       "is_ai_ar": 0,
-      "frequency_rank": 2
+      "frequency_rank": 2,
+      "translation_es": "padre"
     },
     {
       "id": 3,
@@ -519,7 +521,8 @@
       "translation_en": "parents",
       "translation_ar": "والِدان",
       "is_ai_ar": 0,
-      "frequency_rank": 3
+      "frequency_rank": 3,
+      "translation_es": "padres"
     },
     {
       "id": 4,
@@ -533,7 +536,8 @@
       "translation_en": "child",
       "translation_ar": "طفل",
       "is_ai_ar": 0,
-      "frequency_rank": 4
+      "frequency_rank": 4,
+      "translation_es": "niño / hijo"
     },
     {
       "id": 5,
@@ -547,7 +551,8 @@
       "translation_en": "son",
       "translation_ar": "ابن",
       "is_ai_ar": 0,
-      "frequency_rank": 5
+      "frequency_rank": 5,
+      "translation_es": "hijo"
     },
     {
       "id": 6,
@@ -561,7 +566,8 @@
       "translation_en": "daughter",
       "translation_ar": "ابنة",
       "is_ai_ar": 0,
-      "frequency_rank": 6
+      "frequency_rank": 6,
+      "translation_es": "hija"
     },
     {
       "id": 7,
@@ -575,7 +581,8 @@
       "translation_en": "brother",
       "translation_ar": "أخ",
       "is_ai_ar": 0,
-      "frequency_rank": 7
+      "frequency_rank": 7,
+      "translation_es": "hermano"
     },
     {
       "id": 8,
@@ -589,7 +596,8 @@
       "translation_en": "sister",
       "translation_ar": "أخت",
       "is_ai_ar": 0,
-      "frequency_rank": 8
+      "frequency_rank": 8,
+      "translation_es": "hermana"
     },
     {
       "id": 9,
@@ -603,7 +611,8 @@
       "translation_en": "grandmother",
       "translation_ar": "جدّة",
       "is_ai_ar": 0,
-      "frequency_rank": 9
+      "frequency_rank": 9,
+      "translation_es": "abuela"
     },
     {
       "id": 10,
@@ -617,7 +626,8 @@
       "translation_en": "grandfather",
       "translation_ar": "جدّ",
       "is_ai_ar": 0,
-      "frequency_rank": 10
+      "frequency_rank": 10,
+      "translation_es": "abuelo"
     },
     {
       "id": 11,
@@ -631,7 +641,8 @@
       "translation_en": "uncle",
       "translation_ar": "عمّ / خال",
       "is_ai_ar": 0,
-      "frequency_rank": 11
+      "frequency_rank": 11,
+      "translation_es": "tío"
     },
     {
       "id": 12,
@@ -645,7 +656,8 @@
       "translation_en": "aunt",
       "translation_ar": "عمّة / خالة",
       "is_ai_ar": 0,
-      "frequency_rank": 12
+      "frequency_rank": 12,
+      "translation_es": "tía"
     },
     {
       "id": 13,
@@ -659,7 +671,8 @@
       "translation_en": "male cousin",
       "translation_ar": "ابن عمّ / ابن خال",
       "is_ai_ar": 0,
-      "frequency_rank": 13
+      "frequency_rank": 13,
+      "translation_es": "primo"
     },
     {
       "id": 14,
@@ -673,7 +686,8 @@
       "translation_en": "female cousin",
       "translation_ar": "بنت عمّ / بنت خال",
       "is_ai_ar": 0,
-      "frequency_rank": 14
+      "frequency_rank": 14,
+      "translation_es": "prima"
     },
     {
       "id": 15,
@@ -687,7 +701,8 @@
       "translation_en": "grandson",
       "translation_ar": "حفيد",
       "is_ai_ar": 0,
-      "frequency_rank": 15
+      "frequency_rank": 15,
+      "translation_es": "nieto"
     },
     {
       "id": 16,
@@ -701,7 +716,8 @@
       "translation_en": "granddaughter",
       "translation_ar": "حفيدة",
       "is_ai_ar": 0,
-      "frequency_rank": 16
+      "frequency_rank": 16,
+      "translation_es": "nieta"
     },
     {
       "id": 17,
@@ -715,7 +731,8 @@
       "translation_en": "nephew",
       "translation_ar": "ابن الأخ / ابن الأخت",
       "is_ai_ar": 0,
-      "frequency_rank": 17
+      "frequency_rank": 17,
+      "translation_es": "sobrino"
     },
     {
       "id": 18,
@@ -729,7 +746,8 @@
       "translation_en": "niece",
       "translation_ar": "بنت الأخ / بنت الأخت",
       "is_ai_ar": 0,
-      "frequency_rank": 18
+      "frequency_rank": 18,
+      "translation_es": "sobrina"
     },
     {
       "id": 19,
@@ -743,7 +761,8 @@
       "translation_en": "husband",
       "translation_ar": "زوج",
       "is_ai_ar": 0,
-      "frequency_rank": 19
+      "frequency_rank": 19,
+      "translation_es": "esposo / marido"
     },
     {
       "id": 20,
@@ -757,7 +776,8 @@
       "translation_en": "wife",
       "translation_ar": "زوجة",
       "is_ai_ar": 0,
-      "frequency_rank": 20
+      "frequency_rank": 20,
+      "translation_es": "esposa / mujer"
     },
     {
       "id": 21,
@@ -771,7 +791,8 @@
       "translation_en": "baby",
       "translation_ar": "رضيع",
       "is_ai_ar": 0,
-      "frequency_rank": 21
+      "frequency_rank": 21,
+      "translation_es": "bebé"
     },
     {
       "id": 22,
@@ -785,7 +806,8 @@
       "translation_en": "family",
       "translation_ar": "عائلة",
       "is_ai_ar": 0,
-      "frequency_rank": 22
+      "frequency_rank": 22,
+      "translation_es": "familia"
     },
     {
       "id": 23,
@@ -799,7 +821,8 @@
       "translation_en": "person / human",
       "translation_ar": "إنسان",
       "is_ai_ar": 0,
-      "frequency_rank": 23
+      "frequency_rank": 23,
+      "translation_es": "persona / ser humano"
     },
     {
       "id": 24,
@@ -813,7 +836,8 @@
       "translation_en": "woman",
       "translation_ar": "امرأة",
       "is_ai_ar": 0,
-      "frequency_rank": 24
+      "frequency_rank": 24,
+      "translation_es": "mujer"
     },
     {
       "id": 25,
@@ -827,7 +851,8 @@
       "translation_en": "man",
       "translation_ar": "رجل",
       "is_ai_ar": 0,
-      "frequency_rank": 25
+      "frequency_rank": 25,
+      "translation_es": "hombre"
     },
     {
       "id": 26,
@@ -841,7 +866,8 @@
       "translation_en": "girl",
       "translation_ar": "فتاة",
       "is_ai_ar": 0,
-      "frequency_rank": 26
+      "frequency_rank": 26,
+      "translation_es": "chica / niña"
     },
     {
       "id": 27,
@@ -855,7 +881,8 @@
       "translation_en": "boy",
       "translation_ar": "ولد",
       "is_ai_ar": 0,
-      "frequency_rank": 27
+      "frequency_rank": 27,
+      "translation_es": "chico / niño"
     },
     {
       "id": 28,
@@ -869,7 +896,8 @@
       "translation_en": "friend (male)",
       "translation_ar": "صديق",
       "is_ai_ar": 0,
-      "frequency_rank": 28
+      "frequency_rank": 28,
+      "translation_es": "amigo"
     },
     {
       "id": 29,
@@ -883,7 +911,8 @@
       "translation_en": "friend (female)",
       "translation_ar": "صديقة",
       "is_ai_ar": 0,
-      "frequency_rank": 29
+      "frequency_rank": 29,
+      "translation_es": "amiga"
     },
     {
       "id": 30,
@@ -897,7 +926,8 @@
       "translation_en": "neighbor (male)",
       "translation_ar": "جار",
       "is_ai_ar": 0,
-      "frequency_rank": 30
+      "frequency_rank": 30,
+      "translation_es": "vecino"
     },
     {
       "id": 31,
@@ -911,7 +941,8 @@
       "translation_en": "neighbor (female)",
       "translation_ar": "جارة",
       "is_ai_ar": 0,
-      "frequency_rank": 31
+      "frequency_rank": 31,
+      "translation_es": "vecina"
     },
     {
       "id": 32,
@@ -925,7 +956,8 @@
       "translation_en": "wedding",
       "translation_ar": "حفل زفاف",
       "is_ai_ar": 0,
-      "frequency_rank": 32
+      "frequency_rank": 32,
+      "translation_es": "boda"
     },
     {
       "id": 33,
@@ -939,7 +971,8 @@
       "translation_en": "birthday",
       "translation_ar": "عيد ميلاد",
       "is_ai_ar": 0,
-      "frequency_rank": 33
+      "frequency_rank": 33,
+      "translation_es": "cumpleaños"
     },
     {
       "id": 34,
@@ -953,7 +986,8 @@
       "translation_en": "birth",
       "translation_ar": "ولادة",
       "is_ai_ar": 0,
-      "frequency_rank": 34
+      "frequency_rank": 34,
+      "translation_es": "nacimiento"
     },
     {
       "id": 35,
@@ -967,7 +1001,8 @@
       "translation_en": "home",
       "translation_ar": "بيت / منزل",
       "is_ai_ar": 0,
-      "frequency_rank": 35
+      "frequency_rank": 35,
+      "translation_es": "hogar / casa"
     },
     {
       "id": 36,
@@ -981,7 +1016,8 @@
       "translation_en": "name",
       "translation_ar": "اسم",
       "is_ai_ar": 0,
-      "frequency_rank": 36
+      "frequency_rank": 36,
+      "translation_es": "nombre"
     },
     {
       "id": 37,
@@ -995,7 +1031,8 @@
       "translation_en": "age",
       "translation_ar": "عمر / سِنّ",
       "is_ai_ar": 0,
-      "frequency_rank": 37
+      "frequency_rank": 37,
+      "translation_es": "edad"
     },
     {
       "id": 38,
@@ -1009,7 +1046,8 @@
       "translation_en": "to love",
       "translation_ar": "يُحِبّ",
       "is_ai_ar": 0,
-      "frequency_rank": 38
+      "frequency_rank": 38,
+      "translation_es": "amar / querer"
     },
     {
       "id": 39,
@@ -1023,7 +1061,8 @@
       "translation_en": "to marry",
       "translation_ar": "يتزوّج",
       "is_ai_ar": 0,
-      "frequency_rank": 39
+      "frequency_rank": 39,
+      "translation_es": "casarse"
     },
     {
       "id": 40,
@@ -1037,7 +1076,8 @@
       "translation_en": "to know (a person)",
       "translation_ar": "يعرف",
       "is_ai_ar": 0,
-      "frequency_rank": 40
+      "frequency_rank": 40,
+      "translation_es": "conocer"
     },
     {
       "id": 41,
@@ -1051,7 +1091,8 @@
       "translation_en": "to visit",
       "translation_ar": "يزور",
       "is_ai_ar": 0,
-      "frequency_rank": 41
+      "frequency_rank": 41,
+      "translation_es": "visitar"
     },
     {
       "id": 42,
@@ -1065,7 +1106,8 @@
       "translation_en": "to help",
       "translation_ar": "يُساعِد",
       "is_ai_ar": 0,
-      "frequency_rank": 42
+      "frequency_rank": 42,
+      "translation_es": "ayudar"
     },
     {
       "id": 43,
@@ -1079,7 +1121,8 @@
       "translation_en": "to play",
       "translation_ar": "يلعب",
       "is_ai_ar": 0,
-      "frequency_rank": 43
+      "frequency_rank": 43,
+      "translation_es": "jugar"
     },
     {
       "id": 44,
@@ -1093,7 +1136,8 @@
       "translation_en": "to live / reside",
       "translation_ar": "يسكن",
       "is_ai_ar": 0,
-      "frequency_rank": 44
+      "frequency_rank": 44,
+      "translation_es": "vivir / residir"
     },
     {
       "id": 45,
@@ -1107,7 +1151,8 @@
       "translation_en": "to live / be alive",
       "translation_ar": "يعيش",
       "is_ai_ar": 0,
-      "frequency_rank": 45
+      "frequency_rank": 45,
+      "translation_es": "vivir"
     },
     {
       "id": 46,
@@ -1121,7 +1166,8 @@
       "translation_en": "to speak",
       "translation_ar": "يتكلّم",
       "is_ai_ar": 0,
-      "frequency_rank": 46
+      "frequency_rank": 46,
+      "translation_es": "hablar"
     },
     {
       "id": 47,
@@ -1135,7 +1181,8 @@
       "translation_en": "to invite",
       "translation_ar": "يدعو",
       "is_ai_ar": 0,
-      "frequency_rank": 47
+      "frequency_rank": 47,
+      "translation_es": "invitar"
     },
     {
       "id": 48,
@@ -1149,7 +1196,8 @@
       "translation_en": "to introduce",
       "translation_ar": "يُقدِّم",
       "is_ai_ar": 0,
-      "frequency_rank": 48
+      "frequency_rank": 48,
+      "translation_es": "presentar"
     },
     {
       "id": 49,
@@ -1163,7 +1211,8 @@
       "translation_en": "to take care of",
       "translation_ar": "يعتني بِـ",
       "is_ai_ar": 0,
-      "frequency_rank": 49
+      "frequency_rank": 49,
+      "translation_es": "cuidar de"
     },
     {
       "id": 50,
@@ -1177,7 +1226,8 @@
       "translation_en": "to care / worry",
       "translation_ar": "يهتمّ بِـ",
       "is_ai_ar": 0,
-      "frequency_rank": 50
+      "frequency_rank": 50,
+      "translation_es": "preocuparse / cuidar"
     },
     {
       "id": 51,
@@ -1191,7 +1241,8 @@
       "translation_en": "to miss (someone)",
       "translation_ar": "يشتاق إلى",
       "is_ai_ar": 0,
-      "frequency_rank": 51
+      "frequency_rank": 51,
+      "translation_es": "extrañar / echar de menos"
     },
     {
       "id": 52,
@@ -1205,7 +1256,8 @@
       "translation_en": "to raise / bring up",
       "translation_ar": "يُربّي",
       "is_ai_ar": 0,
-      "frequency_rank": 52
+      "frequency_rank": 52,
+      "translation_es": "criar / educar"
     },
     {
       "id": 53,
@@ -1219,7 +1271,8 @@
       "translation_en": "to argue",
       "translation_ar": "يتشاجر",
       "is_ai_ar": 0,
-      "frequency_rank": 53
+      "frequency_rank": 53,
+      "translation_es": "discutir / pelear"
     },
     {
       "id": 54,
@@ -1233,7 +1286,8 @@
       "translation_en": "young",
       "translation_ar": "شابّ",
       "is_ai_ar": 0,
-      "frequency_rank": 54
+      "frequency_rank": 54,
+      "translation_es": "joven"
     },
     {
       "id": 55,
@@ -1247,7 +1301,8 @@
       "translation_en": "old",
       "translation_ar": "كبير في السنّ",
       "is_ai_ar": 0,
-      "frequency_rank": 55
+      "frequency_rank": 55,
+      "translation_es": "mayor / viejo"
     },
     {
       "id": 56,
@@ -1261,7 +1316,8 @@
       "translation_en": "married",
       "translation_ar": "متزوّج",
       "is_ai_ar": 0,
-      "frequency_rank": 56
+      "frequency_rank": 56,
+      "translation_es": "casado/a"
     },
     {
       "id": 57,
@@ -1275,7 +1331,8 @@
       "translation_en": "single / unmarried",
       "translation_ar": "أعزب",
       "is_ai_ar": 0,
-      "frequency_rank": 57
+      "frequency_rank": 57,
+      "translation_es": "soltero/a"
     },
     {
       "id": 58,
@@ -1289,7 +1346,8 @@
       "translation_en": "pregnant",
       "translation_ar": "حامل",
       "is_ai_ar": 0,
-      "frequency_rank": 58
+      "frequency_rank": 58,
+      "translation_es": "embarazada"
     },
     {
       "id": 59,
@@ -1303,7 +1361,8 @@
       "translation_en": "nice / kind",
       "translation_ar": "لطيف",
       "is_ai_ar": 0,
-      "frequency_rank": 59
+      "frequency_rank": 59,
+      "translation_es": "amable / simpático"
     },
     {
       "id": 60,
@@ -1317,7 +1376,8 @@
       "translation_en": "friendly",
       "translation_ar": "ودود",
       "is_ai_ar": 0,
-      "frequency_rank": 60
+      "frequency_rank": 60,
+      "translation_es": "amigable / cordial"
     },
     {
       "id": 61,
@@ -1331,7 +1391,8 @@
       "translation_en": "dear / sweet",
       "translation_ar": "حبيب / عزيز",
       "is_ai_ar": 0,
-      "frequency_rank": 61
+      "frequency_rank": 61,
+      "translation_es": "querido / amable"
     },
     {
       "id": 62,
@@ -1345,7 +1406,8 @@
       "translation_en": "adult / grown-up",
       "translation_ar": "بالِغ",
       "is_ai_ar": 0,
-      "frequency_rank": 62
+      "frequency_rank": 62,
+      "translation_es": "adulto"
     },
     {
       "id": 63,
@@ -1359,7 +1421,8 @@
       "translation_en": "related",
       "translation_ar": "قريب (من العائلة)",
       "is_ai_ar": 0,
-      "frequency_rank": 63
+      "frequency_rank": 63,
+      "translation_es": "emparentado / familiar"
     },
     {
       "id": 64,
@@ -1373,7 +1436,8 @@
       "translation_en": "together",
       "translation_ar": "معاً",
       "is_ai_ar": 0,
-      "frequency_rank": 64
+      "frequency_rank": 64,
+      "translation_es": "juntos"
     },
     {
       "id": 65,
@@ -1387,7 +1451,8 @@
       "translation_en": "alone",
       "translation_ar": "وحيداً",
       "is_ai_ar": 0,
-      "frequency_rank": 65
+      "frequency_rank": 65,
+      "translation_es": "solo/a"
     },
     {
       "id": 1001,
@@ -7739,7 +7804,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# أدوات التعريف وحالة النصب المبكرة — Nominativ vs. Akkusativ\n# German Articles & Early Accusative\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nكلّ اسم في الألمانية له **جنس نحوي**: مذكر أو مؤنث أو محايد.\nEvery noun in German has a **grammatical gender**: masculine, feminine, or neuter.\n\n| Article | Gender | Example | Translation |\n|---------|--------|---------|-------------|\n| **der** | مذكر (masculine) | der Vater | الأب |\n| **die** | مؤنث (feminine) | die Mutter | الأم |\n| **das** | محايد (neuter) | das Kind | الطفل |\n| **die** | جمع (plural) | die Eltern | الوالدان |\n\n---\n\n### حالة النصب (Akkusativ) مع فعل الملكية haben والمشاعر\nفي الألمانية، عندما يقع الاسم مفعولاً به مباشراً (مثلاً بعد فعل **haben** أو عند الرغبة مع **möchten**)، يتغير **المذكر فقط**!\nWhen a masculine noun is the direct object (e.g. after **haben** or **möchten**), only the masculine form changes:\n\n$$\\text{der} \\longrightarrow \\textbf{den} \\qquad \\text{ein} \\longrightarrow \\textbf{einen} \\qquad \\text{kein} \\longrightarrow \\textbf{keinen}$$\n\nأما المؤنث والمحايد والجمع **فلا يتغير على الإطلاق**!\nFeminine, neuter, and plural stay completely unchanged!\n\n| الجنس / Case | الفاعل (Nominativ) | المفعول به (Akkusativ) | مثال / Example |\n|---|---|---|---|\n| مذكر (m.) | ein Bruder | **einen** Bruder | Ich habe **einen** Bruder. |\n| مذكر منفي | kein Sohn | **keinen** Sohn | Ich habe **keinen** Sohn. |\n| مؤنث (f.) | eine Schwester | **eine** Schwester | Ich habe **eine** Schwester. |\n| محايد (n.) | ein Kind | **ein** Kind | Ich habe **ein** Kind. |\n| جمع (pl.) | keine Geschwister | **keine** Geschwister | Ich habe **keine** Geschwister. |\n",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Artikel & Früher Akkusativ\", \"title_en\": \"Articles & Early Accusative\", \"title_ar\": \"أدوات التعريف والنكرة وحالة المفعول به ⁦Akkusativ⁩\", \"title_es\": \"Artículos y acusativo inicial\", \"explanation_de\": \"Im Akkusativ ändert sich nur der maskuline Artikel: der → den, ein → einen, kein → keinen. Feminin, Neutrum und Plural bleiben gleich.\", \"explanation_en\": \"In the Accusative case (direct object), only masculine articles change: der → den, ein → einen, kein → keinen. Feminine (die/eine) and neuter (das/ein) stay unchanged.\", \"explanation_ar\": \"في حالة المفعول به ⁦Akkusativ⁩ يتغيّر فقط المذكّر: ⁦der⁩ → ⁦den⁩ و ⁦ein⁩ → ⁦einen⁩ و ⁦kein⁩ → ⁦keinen⁩، بينما يبقى المؤنث والمحايد والجمع كما هم.\", \"explanation_es\": \"En acusativo (objeto directo), solo cambia el masculino: der → den, ein → einen, kein → keinen. Femenino y neutro no cambian.\", \"tips\": [{\"type\": \"golden_rule\", \"title_en\": \"Golden Rule: Only Masculine Changes!\", \"title_ar\": \"القاعدة الذهبية: المذكر فقط يتغير!\", \"title_es\": \"Regla de oro: ¡solo cambia el masculino!\", \"content_en\": \"After 'haben', 'sehen', 'brauchen', or 'es gibt', masculine 'ein' becomes 'einen' and 'kein' becomes 'keinen'.\", \"content_ar\": \"بعد أفعال مثل ⁦haben⁩ و ⁦sehen⁩ و ⁦brauchen⁩ و ⁦es⁩ ⁦gibt⁩ يتحول المذكر ⁦ein⁩ إلى ⁦einen⁩ و ⁦kein⁩ إلى ⁦keinen.⁩\", \"content_es\": \"Después de 'haben', 'sehen', 'brauchen' o 'es gibt', el masculino 'ein' pasa a 'einen' y 'kein' a 'keinen'.\"}], \"examples\": [{\"german\": \"Ich habe einen Bruder.\", \"highlight_token\": \"einen\", \"translation_en\": \"I have a brother.\", \"translation_ar\": \"لدي أخ.\", \"translation_es\": \"Tengo un hermano.\"}, {\"german\": \"Sie hat eine Schwester.\", \"highlight_token\": \"eine\", \"translation_en\": \"She has a sister.\", \"translation_ar\": \"لديها أخت.\", \"translation_es\": \"Ella tiene una hermana.\"}, {\"german\": \"Wir haben ein Kind.\", \"highlight_token\": \"ein\", \"translation_en\": \"We have a child.\", \"translation_ar\": \"لدينا طفل.\", \"translation_es\": \"Tenemos un hijo.\"}, {\"german\": \"Er hat keinen Onkel.\", \"highlight_token\": \"keinen\", \"translation_en\": \"He has no uncle.\", \"translation_ar\": \"ليس لديه عم.\", \"translation_es\": \"Él no tiene tío.\"}]}"
     },
     {
       "id": 10011,
@@ -7895,7 +7960,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# التعبير عن الوجود — es gibt + Akkusativ\n# Expressing Existence: 'There is / There are'\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nنستخدم التعبير **es gibt** في الألمانية للتعبير عن وجود شيء أو أشخاص (\"يوجد / هناك\" أو بالإنجليزية \"there is / there are\").\nIn German, **es gibt** corresponds to \"there is\" or \"there are\".\n\n### ⚡ أهم قاعدة / The Most Important Rule:\nالاسم الذي يأتي بعد **es gibt** يكون دائماً في **حالة النصب (Akkusativ)**!\nThe noun following **es gibt** is ALWAYS in the **accusative case**!\n\n| جنس الاسم / Gender | أداة النكرة المنصوبة | مثال كامل / Example |\n|---|---|---|\n| **مذكر (masculine)** | **einen** Balkon | Es gibt **einen** Balkon. (يوجد شرفة) |\n| **مؤنث (feminine)** | **eine** Küche | Es gibt **eine** Küche. (يوجد مطبخ) |\n| **محايد (neuter)** | **ein** Bad | Es gibt **ein** Bad. (يوجد حمام) |\n| **جمع (plural)** | **keine** Zimmer | Es gibt **keine** Zimmer frei. (لا توجد غرف شاغرة) |\n\n> 💡 **تذكّر دائماً:**\n> المذكر فقط هو الذي يتحول من *ein* إلى **einen**، أما المؤنث والمحايد والجمع فلا يتغير أبداً!",
-      "content_json": null
+      "content_json": "{\"title_de\": \"es gibt + Akkusativ\", \"title_en\": \"'es gibt' (there is / there are) + Accusative\", \"title_ar\": \"تعبير ⁦es⁩ ⁦gibt⁩ (يوجد) مع المفعول به ⁦Akkusativ⁩\", \"title_es\": \"'es gibt' (hay) + acusativo\", \"explanation_de\": \"'Es gibt' bedeutet 'there is / there are' und verlangt immer den Akkusativ.\", \"explanation_en\": \"'Es gibt' means 'there is' or 'there are' (singular and plural) and always triggers the Accusative case.\", \"explanation_ar\": \"التعبير ⁦es⁩ ⁦gibt⁩ يعني 'يوجد' (للمفرد والجمع) ويتبعه دائماً حالة المفعول به ⁦Akkusativ.⁩\", \"explanation_es\": \"'Es gibt' significa 'hay' (singular y plural) y siempre exige el caso acusativo.\", \"tips\": [{\"type\": \"golden_rule\", \"title_en\": \"Always Accusative after 'es gibt'\", \"title_ar\": \"دائماً ⁦Akkusativ⁩ بعد ⁦es⁩ ⁦gibt⁩\", \"title_es\": \"Siempre acusativo tras 'es gibt'\", \"content_en\": \"Use 'es gibt einen Balkon' (masculine), 'es gibt eine Küche' (feminine), 'es gibt ein Bad' (neuter).\", \"content_ar\": \"استخدم ⁦es⁩ ⁦gibt⁩ ⁦einen⁩ ⁦Balkon⁩ للمذكر و ⁦eine⁩ ⁦Küche⁩ للمؤنث و ⁦ein⁩ ⁦Bad⁩ للمحايد.\", \"content_es\": \"Usa 'es gibt einen Balkon' (masc.), 'eine Küche' (fem.), 'ein Bad' (neutro).\"}], \"examples\": [{\"german\": \"Es gibt einen Garten.\", \"highlight_token\": \"einen\", \"translation_en\": \"There is a garden.\", \"translation_ar\": \"توجد حديقة.\", \"translation_es\": \"Hay un jardín.\"}, {\"german\": \"Es gibt eine große Küche.\", \"highlight_token\": \"eine\", \"translation_en\": \"There is a big kitchen.\", \"translation_ar\": \"يوجد مطبخ كبير.\", \"translation_es\": \"Hay una cocina grande.\"}, {\"german\": \"Es gibt ein Bad und einen Balkon.\", \"highlight_token\": \"einen Balkon\", \"translation_en\": \"There is a bathroom and a balcony.\", \"translation_ar\": \"يوجد حمام وشرفة.\", \"translation_es\": \"Hay un baño y un balcón.\"}]}"
     },
     {
       "id": 10604,
@@ -7907,7 +7972,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# الأفعال المنفصلة في الحياة اليومية — Trennbare Verben\n# German Separable Verbs\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nتتكون الأفعال المنفصلة من **بادئة (Präfix)** و**فعل أساسي**. في الجملة الخبرية المضارعة، يتم تصريف الفعل الأساسي ووضعه في **الموقع 2**، بينما تطير البادئة إلى **نهاية الجملة تماماً**!\nSeparable verbs split in a present-tense main clause: the base verb sits at **Position 2**, while the prefix moves to the **very end** of the sentence!\n\n$$\\text{Position 2 [Verb]} \\dots \\text{Ende [Präfix]}$$\n\n### أمثلة أساسية / Core Examples:\n1. **aufstehen** (يستيقظ / ينهض):\n   - *Ich **stehe** um 7 Uhr **auf**.*\n2. **aufräumen** (يرتّب الغرفة):\n   - *Karim **räumt** das Zimmer **auf**.*\n3. **fernsehen** (يشاهد التلفاز):\n   - *Wir **sehen** am Abend **fern**.*\n4. **anrufen** (يتصل هاتفياً):\n   - *Er **ruft** seine Mutter **an**.*",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Trennbare Verben im Alltag\", \"title_en\": \"Separable Verbs in Daily Life\", \"title_ar\": \"الأفعال المنفصلة ⁦Trennbare⁩ ⁦Verben⁩ في الحياة اليومية\", \"title_es\": \"Verbos separables en la vida diaria\", \"explanation_de\": \"Bei trennbaren Verben (aufstehen, aufräumen, fernsehen, anrufen) steht das konjugierte Verb auf Position 2 und die Vorsilbe am Satzende.\", \"explanation_en\": \"With separable verbs (aufstehen, aufräumen, fernsehen, anrufen), the conjugated stem stays in position 2 while the prefix moves to the very end of the sentence.\", \"explanation_ar\": \"في الأفعال المنفصلة مثل ⁦aufstehen⁩ و ⁦aufräumen⁩ و ⁦fernsehen⁩ يقف الفعل المصرف في المركز الثاني وتنتقل البادئة إلى نهاية الجملة.\", \"explanation_es\": \"En los verbos separables, el verbo conjugado va en posición 2 y el prefijo pasa al final de la oración.\", \"tips\": [{\"type\": \"golden_rule\", \"title_en\": \"Prefix goes to the end!\", \"title_ar\": \"البادئة تذهب لنهاية الجملة!\", \"title_es\": \"¡El prefijo va al final!\", \"content_en\": \"Common A1 prefixes: auf- (aufstehen, aufräumen), an- (anrufen, anfangen), fern- (fernsehen), ein- (einkaufen).\", \"content_ar\": \"أهم البادئات في ⁦A1⁩: ⁦auf-⁩ و ⁦an-⁩ و ⁦fern-⁩ و ⁦ein-.⁩\", \"content_es\": \"Prefijos comunes en A1: auf-, an-, fern-, ein-.\"}], \"examples\": [{\"german\": \"Ich stehe um 7 Uhr auf.\", \"highlight_token\": \"auf\", \"translation_en\": \"I get up at 7 o'clock.\", \"translation_ar\": \"أستيقظ في الساعة السابعة.\", \"translation_es\": \"Me levanto a las 7.\"}, {\"german\": \"Karim räumt sein Zimmer auf.\", \"highlight_token\": \"auf\", \"translation_en\": \"Karim tidies up his room.\", \"translation_ar\": \"كريم يرتب غرفته.\", \"translation_es\": \"Karim ordena su habitación.\"}, {\"german\": \"Wir sehen am Abend fern.\", \"highlight_token\": \"fern\", \"translation_en\": \"We watch TV in the evening.\", \"translation_ar\": \"نشاهد التلفاز في المساء.\", \"translation_es\": \"Vemos la tele por la tarde.\"}, {\"german\": \"Er ruft seine Mutter an.\", \"highlight_token\": \"an\", \"translation_en\": \"He calls his mother.\", \"translation_ar\": \"هو يتصل بوالدته.\", \"translation_es\": \"Él llama a su madre.\"}]}"
     },
     {
       "id": 10605,
@@ -7919,7 +7984,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": null,
-      "content_json": null
+      "content_json": "{\"title_de\": \"Wohnungsanzeige in München\", \"title_en\": \"Apartment Listing in Munich\", \"title_ar\": \"إعلان شقة في ميونخ\", \"title_es\": \"Anuncio de piso en Múnich\", \"sentences\": [{\"de\": \"Schöne 2-Zimmer-Wohnung im Zentrum von München zu vermieten.\", \"en\": \"Nice 2-room apartment in the center of Munich for rent.\", \"ar\": \"شقة جميلة من غرفتين في وسط ميونخ للإيجار.\", \"es\": \"Bonito piso de 2 habitaciones en el centro de Múnich en alquiler.\"}, {\"de\": \"Die Wohnung ist 55 Quadratmeter groß, sehr hell und ruhig.\", \"en\": \"The apartment is 55 square meters, very bright and quiet.\", \"ar\": \"الشقة مساحتها 55 متراً مربعاً، مضيئة جداً وهادئة.\", \"es\": \"El piso mide 55 metros cuadrados, es muy luminoso y tranquilo.\"}, {\"de\": \"Es gibt ein Wohnzimmer, ein Schlafzimmer, eine Küche und ein Bad.\", \"en\": \"There is a living room, a bedroom, a kitchen, and a bathroom.\", \"ar\": \"توجد غرفة معيشة وغرفة نوم ومطبخ وحمام.\", \"es\": \"Hay sala de estar, dormitorio, cocina y baño.\"}, {\"de\": \"Die Wohnung hat auch einen kleinen Balkon.\", \"en\": \"The apartment also has a small balcony.\", \"ar\": \"الشقة تحتوي أيضاً على شرفة صغيرة.\", \"es\": \"El piso también tiene un pequeño balcón.\"}, {\"de\": \"Die Miete kostet 650 Euro pro Monat.\", \"en\": \"The rent costs 650 euros per month.\", \"ar\": \"الإيجار يكلف 650 يورو شهرياً.\", \"es\": \"El alquiler cuesta 650 euros al mes.\"}], \"vocabulary_notes\": [{\"word\": \"die Miete\", \"gender\": \"die\", \"en\": \"rent\", \"ar\": \"الإيجار\", \"es\": \"el alquiler\"}, {\"word\": \"hell\", \"gender\": \"\", \"en\": \"bright\", \"ar\": \"مضيء\", \"es\": \"luminoso\"}, {\"word\": \"ruhig\", \"gender\": \"\", \"en\": \"quiet\", \"ar\": \"هادئ\", \"es\": \"tranquilo\"}, {\"word\": \"der Balkon\", \"gender\": \"der\", \"en\": \"balcony\", \"ar\": \"الشرفة\", \"es\": \"el balcón\"}], \"questions\": [{\"question_de\": \"Wie viele Zimmer hat die Wohnung?\", \"question_en\": \"How many rooms does the apartment have?\", \"question_ar\": \"كم غرفة في الشقة؟\", \"question_es\": \"¿Cuántas habitaciones tiene el piso?\", \"options\": [\"2 Zimmer\", \"3 Zimmer\", \"4 Zimmer\"], \"correct\": \"2 Zimmer\"}, {\"question_de\": \"Wie hoch ist die Miete?\", \"question_en\": \"How much is the rent?\", \"question_ar\": \"كم يبلغ الإيجار؟\", \"question_es\": \"¿Cuánto cuesta el alquiler?\", \"options\": [\"650 Euro\", \"550 Euro\", \"750 Euro\"], \"correct\": \"650 Euro\"}]}"
     },
     {
       "id": 10606,
@@ -7967,7 +8032,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# الأفعال ذات التغيير الصوتي — Verben mit Vokalwechsel\n# German Stem-Changing Verbs: essen & nehmen\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nبعض الأفعال القوية في الألمانية يتغير حرف العلة في جذرها مع الضميرين **du** و **er / sie / es** في زمن المضارع.\nSome strong German verbs change their root vowel in the present tense for **du** and **er/sie/es**.\n\n### 1. الفعل essen (يأكل) — يتحول e إلى i:\n| الضمير / Pronoun | تصريف الفعل / Conjugation | مثال / Example |\n|---|---|---|\n| **ich** | **esse** | Ich esse einen Apfel. |\n| **du** | **isst** | Was **isst** du gern? |\n| **er / sie / es** | **isst** | Er **isst** Brot mit Käse. |\n| **wir** | **essen** | Wir essen zusammen. |\n| **ihr** | **esst** | Was esst ihr? |\n| **Sie / sie** | **essen** | Essen Sie Fleisch? |\n\n---\n\n### 2. الفعل nehmen (يأخذ / يطلب في المطعم) — يتحول e إلى imm:\n- *ich **nehme** einen Kaffee.*\n- *du **nimmst** den Tee.*\n- *er **nimmt** ein Brötchen.*\n- *wir **nehmen** die Rechnung, bitte.*",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Verben mit Vokalwechsel (essen & nehmen)\", \"title_en\": \"Stem-Changing Verbs (essen & nehmen)\", \"title_ar\": \"الأفعال ذات تغيير حرف العلة: ⁦essen⁩ و ⁦nehmen⁩\", \"title_es\": \"Verbos con cambio vocálico (essen y nehmen)\", \"explanation_de\": \"Bei einigen starken Verben ändert sich der Stammvokal in der 2. und 3. Person Singular (du, er/sie/es): e → i (essen → du isst, nehmen → du nimmst).\", \"explanation_en\": \"Some German verbs change their stem vowel (e → i) only in the 'du' and 'er/sie/es' forms. 'ich', 'wir', 'ihr', and 'sie/Sie' keep the regular stem.\", \"explanation_ar\": \"تتغير حركة الجذر (⁦e⁩ → ⁦i⁩) فقط مع الضمائر ⁦du⁩ و ⁦er/sie/es⁩، بينما يبقى الجذر عادياً مع ⁦ich⁩ و ⁦wir⁩ و ⁦ihr⁩ و ⁦sie/Sie.⁩\", \"explanation_es\": \"Algunos verbos cambian su vocal (e → i) solo en 'du' y 'er/sie/es'. Las demás personas mantienen la raíz regular.\", \"conjugation_table\": {\"verb\": \"nehmen\", \"title_en\": \"Conjugation of nehmen\", \"title_ar\": \"تصريف الفعل ⁦nehmen⁩\", \"title_es\": \"Conjugación de nehmen\", \"rows\": [{\"pronoun\": \"ich\", \"form\": \"nehme\", \"stem\": \"nehm\", \"ending\": \"e\", \"translation_en\": \"I take\", \"translation_ar\": \"آخذ\", \"translation_es\": \"yo tomo\"}, {\"pronoun\": \"du\", \"form\": \"nimmst\", \"stem\": \"nimm\", \"ending\": \"st\", \"translation_en\": \"you take\", \"translation_ar\": \"تأخذ\", \"translation_es\": \"tú tomas\"}, {\"pronoun\": \"er / sie / es\", \"form\": \"nimmt\", \"stem\": \"nimm\", \"ending\": \"t\", \"translation_en\": \"he / she takes\", \"translation_ar\": \"يأخذ / تأخذ\", \"translation_es\": \"él / ella toma\"}, {\"pronoun\": \"wir\", \"form\": \"nehmen\", \"stem\": \"nehm\", \"ending\": \"en\", \"translation_en\": \"we take\", \"translation_ar\": \"نأخذ\", \"translation_es\": \"nosotros tomamos\"}, {\"pronoun\": \"ihr\", \"form\": \"nehmt\", \"stem\": \"nehm\", \"ending\": \"t\", \"translation_en\": \"you (pl.) take\", \"translation_ar\": \"تأخذون\", \"translation_es\": \"vosotros tomáis\"}, {\"pronoun\": \"sie / Sie\", \"form\": \"nehmen\", \"stem\": \"nehm\", \"ending\": \"en\", \"translation_en\": \"they / you (formal) take\", \"translation_ar\": \"يأخذون / تأخذون\", \"translation_es\": \"ellos / usted toman\"}]}, \"examples\": [{\"german\": \"Was isst du gern?\", \"highlight_token\": \"isst\", \"translation_en\": \"What do you like to eat?\", \"translation_ar\": \"ماذا تحب أن تأكل؟\", \"translation_es\": \"¿Qué te gusta comer?\"}, {\"german\": \"Er nimmt einen Orangensaft.\", \"highlight_token\": \"nimmt\", \"translation_en\": \"He takes an orange juice.\", \"translation_ar\": \"هو يأخذ عصير برتقال.\", \"translation_es\": \"Él toma un zumo de naranja.\"}, {\"german\": \"Ich nehme einen Kaffee, bitte.\", \"highlight_token\": \"nehme\", \"translation_en\": \"I'll have a coffee, please.\", \"translation_ar\": \"سآخذ قهوة من فضلك.\", \"translation_es\": \"Tomo un café, por favor.\"}]}"
     },
     {
       "id": 10704,
@@ -7979,7 +8044,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# التعبير عن التفضيل — gern & lieber\n# Expressing Likes and Preferences\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي الألمانية لا نحتاج دائماً لفعل \"يحب\" (lieben)، بل نستخدم الظرف **gern** بعد الفعل للتعبير عن الاستمتاع بعمل الشيء:\nIn German, we express liking an activity by placing **gern** right after the conjugated verb:\n\n- *Ich trinke **gern** Kaffee.* (أحب شرب القهوة)\n- *Ich esse **gern** Fisch.* (أحب أكل السمك)\n\n### المقارنة والتفضيل مع lieber:\nعند الاختيار بين أمرين، نستخدم **lieber** بمعنى \"أُفضّل\":\n- *Ich trinke gern Tee, aber ich trinke **lieber** Kaffee.*\n  (أحب الشاي، ولكنني أُفضّل القهوة)\n- *Was isst du lieber: Fleisch oder Fisch?*\n  (ماذا تفضل أن تأكل: اللحم أم السمك؟)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Vorlieben: gern & lieber\", \"title_en\": \"Expressing Preferences: gern & lieber\", \"title_ar\": \"التعبير عن التفضيل: ⁦gern⁩ و ⁦lieber⁩\", \"title_es\": \"Expresar preferencias: gern y lieber\", \"explanation_de\": \"Mit 'gern' drückt man aus, was man mag; mit 'lieber' vergleicht man zwei Dinge (prefer).\", \"explanation_en\": \"Add 'gern' after a verb to say you like doing something. Use 'lieber' (rather/prefer) to compare two choices.\", \"explanation_ar\": \"نضع ⁦gern⁩ بعد الفعل للتعبير عن الإعجاب بفعل شيء، ونستخدم ⁦lieber⁩ للمقارنة بمعنى 'أفضل أن'.\", \"explanation_es\": \"Usa 'gern' tras el verbo para decir que te gusta algo, y 'lieber' para expresar preferencia entre dos opciones.\", \"tips\": [{\"type\": \"golden_rule\", \"title_en\": \"gern → lieber → am liebsten\", \"title_ar\": \"التدرج: ⁦gern⁩ ← ⁦lieber⁩ ← ⁦am⁩ ⁦liebsten⁩\", \"title_es\": \"Escala: gern → lieber → am liebsten\", \"content_en\": \"Ich esse gern Pizza, aber ich esse lieber Pasta.\", \"content_ar\": \"أحب أكل البيتزا (⁦gern⁩)، لكني أفضل المعكرونة (⁦lieber⁩).\", \"content_es\": \"Me gusta comer pizza (gern), pero prefiero la pasta (lieber).\"}], \"examples\": [{\"german\": \"Ich esse sehr gern Fisch.\", \"highlight_token\": \"gern\", \"translation_en\": \"I really like eating fish.\", \"translation_ar\": \"أحب أكل السمك كثيراً.\", \"translation_es\": \"Me gusta mucho comer pescado.\"}, {\"german\": \"Was trinkst du lieber: Tee oder Kaffee?\", \"highlight_token\": \"lieber\", \"translation_en\": \"What do you prefer to drink: tea or coffee?\", \"translation_ar\": \"ماذا تفضل أن تشرب: شاي أم قهوة؟\", \"translation_es\": \"¿Qué prefieres beber: té o café?\"}, {\"german\": \"Die Suppe schmeckt sehr gut.\", \"highlight_token\": \"schmeckt\", \"translation_en\": \"The soup tastes very good.\", \"translation_ar\": \"طعم الحساء لذيذ جداً.\", \"translation_es\": \"La sopa está muy buena.\"}]}"
     },
     {
       "id": 10705,
@@ -7991,7 +8056,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": null,
-      "content_json": null
+      "content_json": "{\"title_de\": \"Im Restaurant bestellen\", \"title_en\": \"Ordering at the Restaurant\", \"title_ar\": \"الطلب في المطعم\", \"title_es\": \"Pedir en el restaurante\", \"sentences\": [{\"de\": \"Kellner: Guten Abend! Was möchten Sie bestellen?\", \"en\": \"Waiter: Good evening! What would you like to order?\", \"ar\": \"النادل: مساء الخير! ماذا تودون أن تطلبوا؟\", \"es\": \"Camarero: ¡Buenas tardes! ¿Qué desean pedir?\"}, {\"de\": \"Sara: Ich möchte bitte eine Gemüsesuppe und ein Wasser.\", \"en\": \"Sara: I would like a vegetable soup and a water, please.\", \"ar\": \"سارة: أود حساء خضار وماءً من فضلك.\", \"es\": \"Sara: Quisiera una sopa de verduras y agua, por favor.\"}, {\"de\": \"Karim: Ich nehme einen Fisch mit Reis und einen Orangensaft.\", \"en\": \"Karim: I'll take fish with rice and an orange juice.\", \"ar\": \"كريم: سآخذ سمكاً مع أرز وعصير برتقال.\", \"es\": \"Karim: Tomo pescado con arroz y un zumo de naranja.\"}, {\"de\": \"Nach dem Essen sagt Karim: Die Rechnung, bitte! Wir möchten bezahlen.\", \"en\": \"After the meal Karim says: The bill, please! We would like to pay.\", \"ar\": \"بعد الأكل يقول كريم: الفاتورة من فضلك! نريد أن ندفع.\", \"es\": \"Después de comer Karim dice: ¡La cuenta, por favor! Queremos pagar.\"}, {\"de\": \"Kellner: Gerne! Zusammen oder getrennt?\", \"en\": \"Waiter: Gladly! Together or separate?\", \"ar\": \"النادل: بكل سرور! معاً أم منفصلين؟\", \"es\": \"Camarero: ¡Con gusto! ¿Juntos o por separado?\"}], \"vocabulary_notes\": [{\"word\": \"bestellen\", \"gender\": \"\", \"en\": \"to order\", \"ar\": \"يطلب\", \"es\": \"pedir\"}, {\"word\": \"die Rechnung\", \"gender\": \"die\", \"en\": \"bill / check\", \"ar\": \"الفاتورة\", \"es\": \"la cuenta\"}, {\"word\": \"bezahlen\", \"gender\": \"\", \"en\": \"to pay\", \"ar\": \"يدفع\", \"es\": \"pagar\"}, {\"word\": \"zusammen / getrennt\", \"gender\": \"\", \"en\": \"together / separate\", \"ar\": \"معاً / منفصلين\", \"es\": \"juntos / por separado\"}], \"questions\": [{\"question_de\": \"Was bestellt Sara?\", \"question_en\": \"What does Sara order?\", \"question_ar\": \"ماذا تطلب سارة؟\", \"question_es\": \"¿Qué pide Sara?\", \"options\": [\"Gemüsesuppe und Wasser\", \"Fisch und Saft\", \"Pizza und Tee\"], \"correct\": \"Gemüsesuppe und Wasser\"}, {\"question_de\": \"Was möchte Karim am Ende?\", \"question_en\": \"What does Karim want at the end?\", \"question_ar\": \"ماذا يريد كريم في النهاية؟\", \"question_es\": \"¿Qué quiere Karim al final?\", \"options\": [\"bezahlen\", \"noch eine Suppe\", \"einen Kaffee\"], \"correct\": \"bezahlen\"}]}"
     },
     {
       "id": 10706,
@@ -8039,7 +8104,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# حروف الجر الزمنية — Zeitangaben: um, am, im\n# German Time Prepositions\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي الألمانية نستخدم حروف جر محددة بدقة مع الأوقات والأيام والشهور:\nIn German, specific prepositions are used for exact times, days, and months:\n\n### 1. حرف الجر um (مع الساعة المحددة):\n- *Der Kurs beginnt **um 8 Uhr**.* (يبدأ الكورس في تمام الساعة الثامنة)\n- *Um wie viel Uhr?* (في أي ساعة؟)\n\n### 2. حرف الجر am (مع الأيام وأوقات اليوم):\n- *Ich habe **am Montag** frei.* (أنا في عطلة يوم الإثنين)\n- *Wir lernen **am Morgen**.* (نتعلم في الصباح)\n- *Er kommt **am Abend**.* (هو يأتي في المساء)\n*(استثناء: في الليل = in der Nacht)*\n\n### 3. حرف الجر im (مع الشهور وفصول السنة):\n- *Mein Geburtstag ist **im Mai**.* (عيد ميلادي في شهر مايو)\n- *Es ist heiß **im Sommer**.* (الجو حار في الصيف)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Zeitangaben mit um, am & im\", \"title_en\": \"Time Prepositions: um, am & im\", \"title_ar\": \"حروف الجر الزمنية: ⁦um⁩ و ⁦am⁩ و ⁦im⁩\", \"title_es\": \"Preposiciones de tiempo: um, am e im\", \"explanation_de\": \"um = Uhrzeiten (um 8 Uhr), am = Tage & Tageszeiten (am Montag, am Abend, am Wochenende), im = Monate & Jahreszeiten (im Juli, im Sommer).\", \"explanation_en\": \"Use 'um' for exact clock times, 'am' for days, parts of the day, and weekends, and 'im' for months and seasons.\", \"explanation_ar\": \"نستخدم ⁦um⁩ للساعات، و ⁦am⁩ للأيام وأوقات اليوم وعطلة نهاية الأسبوع، و ⁦im⁩ للأشهر والفصول.\", \"explanation_es\": \"Usa 'um' para horas exactas, 'am' para días, partes del día y fin de semana, e 'im' para meses y estaciones.\", \"tips\": [{\"type\": \"golden_rule\", \"title_en\": \"Quick Memory Trick\", \"title_ar\": \"قاعدة سريعة للحفظ\", \"title_es\": \"Truco rápido\", \"content_en\": \"um = Clock (um 9 Uhr) | am = Days (am Montag) | im = Months/Seasons (im Mai, im Winter). Exception: in der Nacht.\", \"content_ar\": \"⁦um⁩ للساعة، ⁦am⁩ لليوم، ⁦im⁩ للشهر والفصل. الاستثناء الوحيد: ⁦in⁩ ⁦der⁩ ⁦Nacht⁩ (في الليل).\", \"content_es\": \"um = hora | am = día/parte del día | im = mes/estación. Excepción: in der Nacht.\"}], \"examples\": [{\"german\": \"Der Kurs beginnt um 9 Uhr.\", \"highlight_token\": \"um\", \"translation_en\": \"The course starts at 9 o'clock.\", \"translation_ar\": \"تبدأ الدورة في الساعة التاسعة.\", \"translation_es\": \"El curso empieza a las 9.\"}, {\"german\": \"Wir kochen am Abend zusammen.\", \"highlight_token\": \"am\", \"translation_en\": \"We cook together in the evening.\", \"translation_ar\": \"نطبخ معاً في المساء.\", \"translation_es\": \"Cocinamos juntos por la tarde.\"}, {\"german\": \"Im Sommer fahren wir ans Meer.\", \"highlight_token\": \"Im\", \"translation_en\": \"In summer we go to the sea.\", \"translation_ar\": \"في الصيف نسافر إلى البحر.\", \"translation_es\": \"En verano vamos al mar.\"}]}"
     },
     {
       "id": 10804,
@@ -8051,7 +8116,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# الأفعال الناقصة وقوس الجملة — Modalverben: können, müssen, wollen\n# German Modal Verbs & Sentence Bracket\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nالأفعال الناقصة (Modalverben) تأتي في المركز الثاني من الجملة وتُصرَّف مع الفاعل، بينما يذهب الفعل الأساسي إلى **نهاية الجملة في صيغة المصدر (Infinitiv)**:\nModal verbs are placed in Position 2 (conjugated), and the main action verb is pushed to the **very end of the sentence in its infinitive form**:\n\n### تصريف الأفعال الثلاثة:\n| الضمير | können (يستطيع) | müssen (يجب) | wollen (يريد) |\n|---|---|---|---|\n| **ich** | **kann** | **muss** | **will** |\n| **du** | **kannst** | **musst** | **willst** |\n| **er / sie / es** | **kann** | **muss** | **will** |\n| **wir** | **können** | **müssen** | **wollen** |\n| **ihr** | **könnt** | **müsst** | **wollt** |\n| **Sie / sie** | **können** | **müssen** | **wollen** |\n\n### أمثلة على قوس الجملة (Satzklammer):\n- *Ich **kann** sehr gut Deutsch **sprechen**.*\n- *Wir **müssen** heute bis 18 Uhr **arbeiten**.*\n- *Er **will** eine neue Sprache **lernen**.*",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Modalverben: können, müssen & wollen\", \"title_en\": \"Modal Verbs: können, müssen & wollen\", \"title_ar\": \"الأفعال الناقصة: ⁦können⁩ و ⁦müssen⁩ و ⁦wollen⁩\", \"title_es\": \"Verbos modales: können, müssen y wollen\", \"explanation_de\": \"Modalverben stehen auf Position 2. Der Infinitiv des Vollverbs steht am Satzende (Satzklammer).\", \"explanation_en\": \"Modal verbs express ability (können), necessity (müssen), or intention (wollen). The modal is conjugated in position 2 and the main verb goes to the end in the infinitive.\", \"explanation_ar\": \"يأتي الفعل الناقص مصرفاً في المركز الثاني بينما يذهب المصدر إلى نهاية الجملة (قوس الجملة ⁦Satzklammer⁩).\", \"explanation_es\": \"El verbo modal conjugado va en posición 2 y el verbo principal en infinitivo va al final de la frase.\", \"conjugation_table\": {\"verb\": \"können\", \"title_en\": \"Conjugation of können\", \"title_ar\": \"تصريف الفعل ⁦können⁩\", \"title_es\": \"Conjugación de können\", \"rows\": [{\"pronoun\": \"ich\", \"form\": \"kann\", \"stem\": \"kann\", \"ending\": \"\", \"translation_en\": \"I can\", \"translation_ar\": \"أستطيع\", \"translation_es\": \"yo puedo\"}, {\"pronoun\": \"du\", \"form\": \"kannst\", \"stem\": \"kann\", \"ending\": \"st\", \"translation_en\": \"you can\", \"translation_ar\": \"تستطيع\", \"translation_es\": \"tú puedes\"}, {\"pronoun\": \"er / sie / es\", \"form\": \"kann\", \"stem\": \"kann\", \"ending\": \"\", \"translation_en\": \"he / she can\", \"translation_ar\": \"يستطيع / تستطيع\", \"translation_es\": \"él / ella puede\"}, {\"pronoun\": \"wir\", \"form\": \"können\", \"stem\": \"könn\", \"ending\": \"en\", \"translation_en\": \"we can\", \"translation_ar\": \"نستطيع\", \"translation_es\": \"nosotros podemos\"}, {\"pronoun\": \"ihr\", \"form\": \"könnt\", \"stem\": \"könn\", \"ending\": \"t\", \"translation_en\": \"you (pl.) can\", \"translation_ar\": \"تستطيعون\", \"translation_es\": \"vosotros podéis\"}, {\"pronoun\": \"sie / Sie\", \"form\": \"können\", \"stem\": \"könn\", \"ending\": \"en\", \"translation_en\": \"they / you can\", \"translation_ar\": \"يستطيعون / تستطيعون\", \"translation_es\": \"ellos / usted pueden\"}]}, \"examples\": [{\"german\": \"Ich muss heute lange arbeiten.\", \"highlight_token\": \"muss\", \"translation_en\": \"I have to work late today.\", \"translation_ar\": \"يجب أن أعمل طويلاً اليوم.\", \"translation_es\": \"Tengo que trabajar hasta tarde hoy.\"}, {\"german\": \"Kannst du mir bitte helfen?\", \"highlight_token\": \"Kannst\", \"translation_en\": \"Can you please help me?\", \"translation_ar\": \"هل يمكنك مساعدتي من فضلك؟\", \"translation_es\": \"¿Puedes ayudarme por favor?\"}, {\"german\": \"Wir wollen am Samstag ins Kino gehen.\", \"highlight_token\": \"wollen\", \"translation_en\": \"We want to go to the cinema on Saturday.\", \"translation_ar\": \"نريد أن نذهب إلى السينما يوم السبت.\", \"translation_es\": \"Queremos ir al cine el sábado.\"}]}"
     },
     {
       "id": 10805,
@@ -8063,7 +8128,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": "# نموذج كتابة الرسالة والبريد الإلكتروني — Goethe Schreiben Teil 2\n# Formal and Informal Letter Formulas\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي اختبار جوته A1، يُطلب منك كتابة رسالة قصيرة (~30 كلمة) تحتوي على 3 نقاط أساسية (سبب الكتابة، موعد/مكان، تأكيد/طلب).\nIn the Goethe A1 exam, you write a short ~30-word note addressing 3 bullet points.\n\n### 1. التحية (Anrede):\n- غير رسمي (صديق): *Lieber Thomas,* (لمذكر) / *Liebe Anna,* (لمؤنث)\n- رسمي (جهة عمل / فندق): *Sehr geehrte Damen und Herren,* / *Sehr geehrter Herr Müller,*\n\n### 2. عبارات الدعوة والرد:\n- الدعوة: *Ich lade dich herzlich zu meiner Party ein.* (أدعوك لحفلتي)\n- الشكر: *Vielen Dank für die Einladung.* (شكراً جزيلاً على الدعوة)\n- الاعتذار: *Ich kann leider nicht kommen, weil ich arbeiten muss.* (للأسف لا أستطيع المجيء)\n\n### 3. الخاتمة والتوقيع (Grußformel):\n- غير رسمي: *Viele Grüße / Herzliche Grüße*\n- رسمي: *Mit freundlichen Grüßen*",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Briefe & E-Mails: Einladung zum Geburtstag\", \"title_en\": \"Letters & Emails: Birthday Invitation\", \"title_ar\": \"الرسائل والبريد الإلكتروني: دعوة عيد ميلاد\", \"title_es\": \"Cartas y correos: invitación de cumpleaños\", \"sentences\": [{\"de\": \"Liebe Anna, am Samstag habe ich Geburtstag.\", \"en\": \"Dear Anna, on Saturday it is my birthday.\", \"ar\": \"عزيزتي آنا، يوم السبت عيد ميلادي.\", \"es\": \"Querida Anna, el sábado es mi cumpleaños.\"}, {\"de\": \"Ich mache eine kleine Party bei mir zu Hause.\", \"en\": \"I am having a small party at my home.\", \"ar\": \"سأقيم حفلة صغيرة في منزلي.\", \"es\": \"Hago una pequeña fiesta en mi casa.\"}, {\"de\": \"Die Party beginnt um 19 Uhr.\", \"en\": \"The party starts at 7 PM.\", \"ar\": \"تبدأ الحفلة في الساعة السابعة مساءً.\", \"es\": \"La fiesta empieza a las 19:00.\"}, {\"de\": \"Wir wollen zusammen essen, trinken und Musik hören.\", \"en\": \"We want to eat, drink, and listen to music together.\", \"ar\": \"نريد أن نأكل ونشرب ونستمع للموسيقى معاً.\", \"es\": \"Queremos comer, beber y escuchar música juntos.\"}, {\"de\": \"Kannst du kommen? Bitte schreib mir bald! Viele Grüße, Lukas\", \"en\": \"Can you come? Please write to me soon! Kind regards, Lukas\", \"ar\": \"هل يمكنك الحضور؟ يرجى مراسلتي قريباً! تحياتي، لوكاس\", \"es\": \"¿Puedes venir? ¡Escríbeme pronto! Saludos, Lukas\"}], \"vocabulary_notes\": [{\"word\": \"die Einladung\", \"gender\": \"die\", \"en\": \"invitation\", \"ar\": \"الدعوة\", \"es\": \"la invitación\"}, {\"word\": \"beginnen\", \"gender\": \"\", \"en\": \"to start / begin\", \"ar\": \"يبدأ\", \"es\": \"empezar\"}, {\"word\": \"schreiben\", \"gender\": \"\", \"en\": \"to write\", \"ar\": \"يكتب\", \"es\": \"escribir\"}], \"questions\": [{\"question_de\": \"Wann beginnt die Party?\", \"question_en\": \"When does the party start?\", \"question_ar\": \"متى تبدأ الحفلة؟\", \"question_es\": \"¿Cuándo empieza la fiesta?\", \"options\": [\"um 19 Uhr\", \"um 17 Uhr\", \"am Sonntag\"], \"correct\": \"um 19 Uhr\"}, {\"question_de\": \"Wo ist die Party?\", \"question_en\": \"Where is the party?\", \"question_ar\": \"أين تقام الحفلة؟\", \"question_es\": \"¿Dónde es la fiesta?\", \"options\": [\"bei Lukas zu Hause\", \"im Restaurant\", \"im Kino\"], \"correct\": \"bei Lukas zu Hause\"}]}"
     },
     {
       "id": 10806,
@@ -8111,7 +8176,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# الماضي البسيط لفعل الكينونة والملكية — Präteritum: sein & haben\n# Simple Past of sein and haben in A1\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي المستوى A1 لا يُطلب منك تصريف جميع الأفعال في الماضي البسيط، بل يقتصر على فعلي **sein** (كان) و **haben** (كان يملك / كان عنده)، وهما الأكثر استخداماً في المحادثة:\nIn A1, the only simple past verbs required are **war** (was) and **hatte** (had):\n\n### 1. تصريف الفعل sein في الماضي (war - كان):\n| الضمير | الماضي البسيط / Präteritum | مثال / Example |\n|---|---|---|\n| **ich** | **war** | Ich war gestern im Büro. (كنت بالأمس في المكتب) |\n| **du** | **warst** | Wo warst du gestern? (أين كنت بالأمس؟) |\n| **er / sie / es** | **war** | Er war sehr müde. (كان متعباً جداً) |\n| **wir** | **waren** | Wir waren in der Schule. (كنا في المدرسة) |\n| **ihr** | **wart** | Wart ihr zu Hause? (هل كنتم في المنزل؟) |\n| **Sie / sie** | **waren** | Sie waren im Urlaub. (كانوا في عطلة) |\n\n---\n\n### 2. تصريف الفعل haben في الماضي (hatte - كان عنده / ملك):\n- *ich **hatte** gestern keine Zeit.* (لم يكن لدي وقت بالأمس)\n- *du **hattest** einen Termin.* (كان لديك موعد)\n- *er **hatte** viel Arbeit.* (كان لديه عمل كثير)\n- *wir **hatten** eine Pause.* (كانت لدينا استراحة)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Präteritum von sein & haben (war & hatte)\", \"title_en\": \"Simple Past of sein & haben (war & hatte)\", \"title_ar\": \"الماضي البسيط من ⁦sein⁩ و ⁦haben⁩ (⁦war⁩ و ⁦hatte⁩)\", \"title_es\": \"Pretérito de sein y haben (war y hatte)\", \"explanation_de\": \"Für die Vergangenheit benutzt man bei 'sein' und 'haben' meistens das Präteritum: war (was/were) und hatte (had).\", \"explanation_en\": \"In spoken and written German, 'sein' and 'haben' normally use the simple past forms 'war' (was/were) and 'hatte' (had).\", \"explanation_ar\": \"في الألمانية نستخدم غالباً صيغة الماضي البسيط مع فعلي الكينونة والملكية: ⁦war⁩ (كان) و ⁦hatte⁩ (كان لديه).\", \"explanation_es\": \"En alemán hablado y escrito, 'sein' y 'haben' usan normalmente el pretérito: 'war' (era/estaba) y 'hatte' (tenía).\", \"conjugation_table\": {\"verb\": \"sein (war)\", \"title_en\": \"Conjugation of sein (war)\", \"title_ar\": \"تصريف الفعل ⁦sein⁩ (⁦war⁩)\", \"title_es\": \"Conjugación de sein (war)\", \"rows\": [{\"pronoun\": \"ich\", \"form\": \"war\", \"stem\": \"war\", \"ending\": \"\", \"translation_en\": \"I was\", \"translation_ar\": \"كنت\", \"translation_es\": \"yo era / estaba\"}, {\"pronoun\": \"du\", \"form\": \"warst\", \"stem\": \"war\", \"ending\": \"st\", \"translation_en\": \"you were\", \"translation_ar\": \"كنتَ\", \"translation_es\": \"tú eras / estabas\"}, {\"pronoun\": \"er / sie / es\", \"form\": \"war\", \"stem\": \"war\", \"ending\": \"\", \"translation_en\": \"he / she was\", \"translation_ar\": \"كان / كانت\", \"translation_es\": \"él / ella era\"}, {\"pronoun\": \"wir\", \"form\": \"waren\", \"stem\": \"war\", \"ending\": \"en\", \"translation_en\": \"we were\", \"translation_ar\": \"كنا\", \"translation_es\": \"nosotros éramos\"}, {\"pronoun\": \"ihr\", \"form\": \"wart\", \"stem\": \"war\", \"ending\": \"t\", \"translation_en\": \"you (pl.) were\", \"translation_ar\": \"كنتم\", \"translation_es\": \"vosotros erais\"}, {\"pronoun\": \"sie / Sie\", \"form\": \"waren\", \"stem\": \"war\", \"ending\": \"en\", \"translation_en\": \"they / you were\", \"translation_ar\": \"كانوا / كنتم\", \"translation_es\": \"ellos / usted eran\"}]}, \"examples\": [{\"german\": \"Gestern war ich im Büro.\", \"highlight_token\": \"war\", \"translation_en\": \"Yesterday I was at the office.\", \"translation_ar\": \"أمس كنت في المكتب.\", \"translation_es\": \"Ayer estuve en la oficina.\"}, {\"german\": \"Wir hatten viel Arbeit.\", \"highlight_token\": \"hatten\", \"translation_en\": \"We had a lot of work.\", \"translation_ar\": \"كان لدينا عمل كثير.\", \"translation_es\": \"Teníamos mucho trabajo.\"}, {\"german\": \"Hattest du gestern Zeit?\", \"highlight_token\": \"Hattest\", \"translation_en\": \"Did you have time yesterday?\", \"translation_ar\": \"هل كان لديك وقت أمس؟\", \"translation_es\": \"¿Tuviste tiempo ayer?\"}]}"
     },
     {
       "id": 10904,
@@ -8123,7 +8188,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# التحدث عن المهنة والشركة — Präpositionen: als & bei\n# Prepositions for Profession and Company\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nعند الحديث عن مهنتك ومكان عملك في مقابلات التعارف وامتحان A1 Sprechen Teil 1:\n\n### 1. استخدام als مع المسمى الوظيفي:\n- *Ich arbeite **als** Arzt.* (أعمل كطبيب)\n- *Sie arbeitet **als** Lehrerin.* (تعمل كمعلمة)\n\n### 2. استخدام bei مع الشركة أو صاحب العمل:\n- *Ich arbeite **bei** Siemens.* (أعمل لدى شركة سيمنز)\n- *Er macht ein Praktikum **bei** BMW.* (يجري تدريباً عملياً لدى بي إم دبليو)\n\n### 3. السؤال عن المهنة:\n- *Was sind Sie von Beruf?* (ما مهنة حضرتك؟)\n- *Was machst du beruflich?* (ماذا تعمل في مهنتك؟)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Über den Beruf sprechen: als & bei\", \"title_en\": \"Talking About Work: als & bei\", \"title_ar\": \"التحدث عن المهنة باستخدام ⁦als⁩ و ⁦bei⁩\", \"title_es\": \"Hablar del trabajo: als y bei\", \"explanation_de\": \"Ich arbeite als [Beruf] (ohne Artikel!) — Ich arbeite bei [Firma].\", \"explanation_en\": \"Use 'als' + profession (without an article!) to state your role, and 'bei' + company name to state your employer.\", \"explanation_ar\": \"نستخدم ⁦als⁩ قبل اسم المهنة (بدون أداة تعريف) ونستخدم ⁦bei⁩ قبل اسم الشركة أو جهة العمل.\", \"explanation_es\": \"Usa 'als' + profesión (¡sin artículo!) para el puesto, y 'bei' + empresa para el empleador.\", \"tips\": [{\"type\": \"golden_rule\", \"title_en\": \"No Article after 'als'\", \"title_ar\": \"لا نضع أداة تعريف بعد ⁦als⁩\", \"title_es\": \"Sin artículo tras 'als'\", \"content_en\": \"Say 'Ich arbeite als Lehrer', NOT 'als ein Lehrer'.\", \"content_ar\": \"نقول ⁦Ich⁩ ⁦arbeite⁩ ⁦als⁩ ⁦Lehrer⁩ بدون ⁦ein.⁩\", \"content_es\": \"Di 'Ich arbeite als Lehrer', sin 'ein'.\"}], \"examples\": [{\"german\": \"Mein Bruder arbeitet als Ingenieur.\", \"highlight_token\": \"als\", \"translation_en\": \"My brother works as an engineer.\", \"translation_ar\": \"أخي يعمل كمهندس.\", \"translation_es\": \"Mi hermano trabaja como ingeniero.\"}, {\"german\": \"Sie arbeitet bei Siemens.\", \"highlight_token\": \"bei\", \"translation_en\": \"She works at Siemens.\", \"translation_ar\": \"هي تعمل لدى شركة سيمنز.\", \"translation_es\": \"Ella trabaja en Siemens.\"}]}"
     },
     {
       "id": 10905,
@@ -8135,7 +8200,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": null,
-      "content_json": null
+      "content_json": "{\"title_de\": \"Stellenanzeige: Verkäufer/in gesucht\", \"title_en\": \"Job Ad: Salesperson Wanted\", \"title_ar\": \"إعلان وظيفة: مطلوب بائع/بائعة\", \"title_es\": \"Oferta de empleo: se busca vendedor/a\", \"sentences\": [{\"de\": \"Bäckerei Sonnenschein sucht eine Verkäuferin oder einen Verkäufer.\", \"en\": \"Bakery Sonnenschein is looking for a salesperson.\", \"ar\": \"مخبز زوننشاين يبحث عن بائعة أو بائع.\", \"es\": \"La panadería Sonnenschein busca vendedor o vendedora.\"}, {\"de\": \"Sie arbeiten von Montag bis Freitag von 7 bis 13 Uhr.\", \"en\": \"You work from Monday to Friday from 7 AM to 1 PM.\", \"ar\": \"تعملون من الاثنين إلى الجمعة من الساعة 7 إلى 13.\", \"es\": \"Trabaja de lunes a viernes de 7 a 13 horas.\"}, {\"de\": \"Sie sprechen gut Deutsch und sind freundlich zu den Kunden.\", \"en\": \"You speak good German and are friendly to customers.\", \"ar\": \"تتحدثون الألمانية جيداً وتتعاملون بود مع الزبائن.\", \"es\": \"Habla bien alemán y es amable con los clientes.\"}, {\"de\": \"Der Lohn ist 14 Euro pro Stunde.\", \"en\": \"The wage is 14 euros per hour.\", \"ar\": \"الأجر هو 14 يورو في الساعة.\", \"es\": \"El sueldo es de 14 euros por hora.\"}, {\"de\": \"Bei Interesse rufen Sie uns an oder schreiben Sie eine E-Mail.\", \"en\": \"If interested, call us or write an email.\", \"ar\": \"عند الاهتمام اتصلوا بنا أو اكتبوا بريداً إلكترونياً.\", \"es\": \"Si le interesa, llámenos o escriba un correo.\"}], \"vocabulary_notes\": [{\"word\": \"suchen\", \"gender\": \"\", \"en\": \"to look for\", \"ar\": \"يبحث عن\", \"es\": \"buscar\"}, {\"word\": \"der Kunde\", \"gender\": \"der\", \"en\": \"customer\", \"ar\": \"الزبون\", \"es\": \"el cliente\"}, {\"word\": \"die Stunde\", \"gender\": \"die\", \"en\": \"hour\", \"ar\": \"الساعة\", \"es\": \"la hora\"}], \"questions\": [{\"question_de\": \"Wann arbeitet man?\", \"question_en\": \"When does one work?\", \"question_ar\": \"متى يعمل الموظف؟\", \"question_es\": \"¿Cuándo se trabaja?\", \"options\": [\"Montag bis Freitag, 7–13 Uhr\", \"nur am Wochenende\", \"abends ab 18 Uhr\"], \"correct\": \"Montag bis Freitag, 7–13 Uhr\"}, {\"question_de\": \"Was bekommt man pro Stunde?\", \"question_en\": \"What is the hourly pay?\", \"question_ar\": \"كم الأجر في الساعة؟\", \"question_es\": \"¿Cuánto se paga por hora?\", \"options\": [\"14 Euro\", \"12 Euro\", \"18 Euro\"], \"correct\": \"14 Euro\"}]}"
     },
     {
       "id": 10906,
@@ -8183,7 +8248,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# أسماء الإشارة — Demonstrativpronomen: dieser, diese, dieses\n# Demonstrative Pronouns: this / these\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nتأخذ أسماء الإشارة في الألمانية نفس نهايات أداة التعريف المحددة (der, die, das) في حالتي الفاعل والمفعول به:\nIn German, demonstratives (*this / that*) share the exact same case endings as the definite articles:\n\n### 1. في حالة الرفع (Nominativ):\n- مذكر (der): * **Dieser** Pullover ist sehr schön.* (هذه السترة جميلة جداً)\n- محايد (das): * **Dieses** Kleid gefällt mir.* (هذا الفستان يعجبني)\n- مؤنث (die): * **Diese** Hose passt perfekt.* (هذا البنطال يناسب تماماً)\n- جمع (die): * **Diese** Schuhe sind teuer.* (هذه الأحذية غالية)\n\n### 2. في حالة النصب (Akkusativ — المفعول به):\n- مذكر (den): *Ich nehme **diesen** Rock.* (سآخذ هذه التنورة)\n- محايد (das): *Ich kaufe **dieses** Hemd.* (سأشتري هذا القميص)\n- مؤنث (die): *Ich probiere **diese** Jacke an.* (سأقيس هذه السترة)\n\n### 3. أداة الاستفهام welcher / welche / welches:\n- * **Welcher** Mantel gefällt dir?* — * **Dieser** Mantel.*\n- * **Welches** Hemd nehmen Sie?* — * **Dieses** Hemd.*",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Demonstrativpronomen: dieser, diese, dieses\", \"title_en\": \"Demonstratives: dieser, diese, dieses\", \"title_ar\": \"أسماء الإشارة: ⁦dieser⁩ و ⁦diese⁩ و ⁦dieses⁩\", \"title_es\": \"Demostrativos: dieser, diese, dieses\", \"explanation_de\": \"Mit 'dieser / diese / dieses' zeigt man auf etwas Bestimmtes (this). Im Akkusativ maskulin wird 'dieser' zu 'diesen'.\", \"explanation_en\": \"Use 'dieser' (masc.), 'diese' (fem./pl.), and 'dieses' (neuter) to point to a specific item ('this'). In masculine Accusative, 'dieser' becomes 'diesen'.\", \"explanation_ar\": \"نستخدم ⁦dieser⁩ للمذكر و ⁦diese⁩ للمؤنث والجمع و ⁦dieses⁩ للمحايد بمعنى 'هذا/هذه'، وفي حالة ⁦Akkusativ⁩ المذكر تصبح ⁦diesen.⁩\", \"explanation_es\": \"Usa 'dieser' (masc.), 'diese' (fem./pl.) y 'dieses' (neutro) para señalar ('este/esta'). En acusativo masculino pasa a 'diesen'.\", \"examples\": [{\"german\": \"Dieser Mantel ist sehr warm.\", \"highlight_token\": \"Dieser\", \"translation_en\": \"This coat is very warm.\", \"translation_ar\": \"هذا المعطف دافئ جداً.\", \"translation_es\": \"Este abrigo es muy cálido.\"}, {\"german\": \"Ich nehme diesen Pullover.\", \"highlight_token\": \"diesen\", \"translation_en\": \"I'll take this sweater.\", \"translation_ar\": \"سآخذ هذه السترة.\", \"translation_es\": \"Me llevo este suéter.\"}, {\"german\": \"Diese Jacke gefällt mir gut.\", \"highlight_token\": \"Diese\", \"translation_en\": \"I like this jacket.\", \"translation_ar\": \"هذه السترة تعجبني.\", \"translation_es\": \"Me gusta esta chaqueta.\"}, {\"german\": \"Wie viel kostet dieses Hemd?\", \"highlight_token\": \"dieses\", \"translation_en\": \"How much does this shirt cost?\", \"translation_ar\": \"بكم هذا القميص؟\", \"translation_es\": \"¿Cuánto cuesta esta camisa?\"}]}"
     },
     {
       "id": 11004,
@@ -8195,7 +8260,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# حوارات الشراء وطلب المساعدة في المتجر\n# In the Store: Asking for Help and Trying Clothes\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### عبارات أساسية للبائع والمشتري:\n- البائع: *Kann ich Ihnen helfen?* (هل يمكنني مساعدة حضرتك؟)\n- المشتري: *Ich suche eine Jacke in Größe M.* (أبحث عن سترة بمقاس M)\n- القياس: *Kann ich das anprobieren?* (هل يمكنني قياس هذا؟)\n- المقاس: *Die Hose passt mir nicht. Haben Sie Größe 38?* (البنطال لا يناسبني، هل لديكم مقاس 38؟)\n- الدفع: *Kann ich mit Karte zahlen?* (هل يمكنني الدفع بالبطاقة؟)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Verkaufsgespräche & Beratung\", \"title_en\": \"Shopping Dialogues & Polite Requests\", \"title_ar\": \"حوارات التسوق والطلب بأدب\", \"title_es\": \"Diálogos de compra y atención al cliente\", \"explanation_de\": \"Im Geschäft fragt man höflich nach Größen, Farben und Preisen: 'Haben Sie das auch in M?', 'Kann ich das anprobieren?'\", \"explanation_en\": \"In German shops, use polite questions with 'Haben Sie…?', 'Kann ich…?', and 'Wie viel kostet…?' to ask for sizes, fitting rooms, and prices.\", \"explanation_ar\": \"في المتاجر نستخدم أسئلة مهذبة مثل ⁦Haben⁩ ⁦Sie...⁩? و ⁦Kann⁩ ⁦ich...⁩? للسؤال عن المقاسات وغرفة القياس والأسعار.\", \"explanation_es\": \"En tiendas, usa preguntas corteses como 'Haben Sie...?', 'Kann ich...?' y 'Wie viel kostet...?' para tallas y precios.\", \"examples\": [{\"german\": \"Haben Sie diese Hose auch in Größe L?\", \"highlight_token\": \"in Größe L\", \"translation_en\": \"Do you also have these pants in size L?\", \"translation_ar\": \"هل لديكم هذا البنطال بمقاس ⁦L⁩ أيضاً؟\", \"translation_es\": \"¿Tienen este pantalón también en talla L?\"}, {\"german\": \"Wo ist bitte die Umkleidekabine?\", \"highlight_token\": \"Umkleidekabine\", \"translation_en\": \"Where is the fitting room, please?\", \"translation_ar\": \"أين غرفة القياس من فضلك؟\", \"translation_es\": \"¿Dónde está el probador, por favor?\"}, {\"german\": \"Kann ich mit Karte bezahlen?\", \"highlight_token\": \"mit Karte\", \"translation_en\": \"Can I pay by card?\", \"translation_ar\": \"هل يمكنني الدفع بالبطاقة؟\", \"translation_es\": \"¿Puedo pagar con tarjeta?\"}]}"
     },
     {
       "id": 11005,
@@ -8207,7 +8272,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": null,
-      "content_json": null
+      "content_json": "{\"title_de\": \"Sonderangebote im Kaufhaus\", \"title_en\": \"Special Offers at the Department Store\", \"title_ar\": \"عروض خاصة في المتجر\", \"title_es\": \"Ofertas especiales en los grandes almacenes\", \"sentences\": [{\"de\": \"Heute gibt es im Kaufhaus 20 Prozent Rabatt auf alle Winterjacken!\", \"en\": \"Today there is a 20 percent discount on all winter jackets!\", \"ar\": \"اليوم يوجد خصم 20 بالمئة في المتجر على جميع معاطف الشتاء!\", \"es\": \"¡Hoy hay un 20 % de descuento en todas las chaquetas de invierno!\"}, {\"de\": \"Diese blaue Jacke kostet jetzt nur 49 Euro.\", \"en\": \"This blue jacket now costs only 49 euros.\", \"ar\": \"هذه السترة الزرقاء تكلف الآن 49 يورو فقط.\", \"es\": \"Esta chaqueta azul cuesta ahora solo 49 euros.\"}, {\"de\": \"Sportschuhe sind heute besonders günstig: ein Paar kostet 35 Euro.\", \"en\": \"Sports shoes are especially affordable today: a pair costs 35 euros.\", \"ar\": \"الأحذية الرياضية رخيصة جداً اليوم: الزوج يكلف 35 يورو.\", \"es\": \"Los zapatos deportivos están muy baratos hoy: un par cuesta 35 euros.\"}, {\"de\": \"Sie können bar oder mit Karte an der Kasse bezahlen.\", \"en\": \"You can pay in cash or by card at the checkout.\", \"ar\": \"يمكنكم الدفع نقداً أو بالبطاقة عند الصندوق.\", \"es\": \"Puede pagar en efectivo o con tarjeta en la caja.\"}], \"vocabulary_notes\": [{\"word\": \"der Rabatt\", \"gender\": \"der\", \"en\": \"discount\", \"ar\": \"الخصم\", \"es\": \"el descuento\"}, {\"word\": \"günstig\", \"gender\": \"\", \"en\": \"affordable / cheap\", \"ar\": \"رخيص / مناسب السعر\", \"es\": \"económico\"}, {\"word\": \"die Kasse\", \"gender\": \"die\", \"en\": \"checkout / cash register\", \"ar\": \"الصندوق\", \"es\": \"la caja\"}], \"questions\": [{\"question_de\": \"Wie viel Rabatt gibt es auf Winterjacken?\", \"question_en\": \"How much discount is there on winter jackets?\", \"question_ar\": \"كم نسبة الخصم على معاطف الشتاء؟\", \"question_es\": \"¿Qué descuento hay en chaquetas de invierno?\", \"options\": [\"20 Prozent\", \"10 Prozent\", \"50 Prozent\"], \"correct\": \"20 Prozent\"}, {\"question_de\": \"Wie viel kosten die Sportschuhe?\", \"question_en\": \"How much do the sports shoes cost?\", \"question_ar\": \"كم سعر الأحذية الرياضية؟\", \"question_es\": \"¿Cuánto cuestan los zapatos deportivos?\", \"options\": [\"35 Euro\", \"49 Euro\", \"20 Euro\"], \"correct\": \"35 Euro\"}]}"
     },
     {
       "id": 11006,
@@ -8255,7 +8320,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# التعبير عن الأوجاع والأعراض — Wehtun & Schmerzen\n# Expressing Pain and Illness\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### 1. الفعل المنفصل wehtun (يؤلم):\n- مفرد: *Mein Kopf **tut weh**.* (رأسي يؤلمني)\n- مفرد: *Mein Bauch **tut weh**.* (بطني يؤلمني)\n- جمع: *Meine Augen **tun weh**.* (عيناي تؤلماني)\n- جمع: *Meine Ohren **tun weh**.* (أذناي تؤلماني)\n\n### 2. التعبير بكلمة Schmerzen مع اسم العضو:\n- *Ich habe **Kopfschmerzen**.* (عندي صداع / ألم بالرأس)\n- *Ich habe **Bauchschmerzen**.* (عندي مغص / ألم بالبطن)\n- *Ich habe **Halsschmerzen**.* (عندي ألم في الحلق)\n- *Ich habe **Fieber**.* (عندي حمى / حرارة)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Wehtun & Beschwerden äußern\", \"title_en\": \"Expressing Pain with 'wehtun'\", \"title_ar\": \"التعبير عن الألم باستخدام ⁦wehtun⁩\", \"title_es\": \"Expresar dolor con 'wehtun'\", \"explanation_de\": \"wehtun ist trennbar: Singular → tut weh (Mein Kopf tut weh), Plural → tun weh (Meine Augen tun weh).\", \"explanation_en\": \"'wehtun' (to hurt) is a separable verb. Use 'tut weh' for singular body parts and 'tun weh' for plural body parts.\", \"explanation_ar\": \"الفعل ⁦wehtun⁩ منفصل: نستخدم ⁦tut⁩ ⁦weh⁩ للمفرد (مثل الرأس) و ⁦tun⁩ ⁦weh⁩ للجمع (مثل العينين).\", \"explanation_es\": \"'wehtun' (doler) es separable: usa 'tut weh' para partes del cuerpo en singular y 'tun weh' para plural.\", \"examples\": [{\"german\": \"Mein Kopf tut weh.\", \"highlight_token\": \"tut weh\", \"translation_en\": \"My head hurts.\", \"translation_ar\": \"رأسي يؤلمني.\", \"translation_es\": \"Me duele la cabeza.\"}, {\"german\": \"Meine Beine tun weh.\", \"highlight_token\": \"tun weh\", \"translation_en\": \"My legs hurt.\", \"translation_ar\": \"ساقاي تؤلمانني.\", \"translation_es\": \"Me duelen las piernas.\"}, {\"german\": \"Was fehlt Ihnen denn?\", \"highlight_token\": \"fehlt\", \"translation_en\": \"What is bothering you?\", \"translation_ar\": \"ممّ تشكو؟\", \"translation_es\": \"¿Qué le pasa?\"}]}"
     },
     {
       "id": 11104,
@@ -8267,7 +8332,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# الفعل dürfen والضمير غير الشخصي man\n# Modal Verb dürfen & The Impersonal Pronoun man\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### 1. الفعل الناقص dürfen (يُسمح له / يجوز):\n| الضمير | تصريف dürfen | مثال |\n|---|---|---|\n| **ich** | **darf** | Ich darf nach Hause gehen. |\n| **du** | **darfst** | Du darfst keine Cola trinken. |\n| **er / sie / es** | **darf** | Der Patient darf aufstehen. |\n| **wir** | **dürfen** | Dürfen wir hier warten? |\n| **ihr** | **dürft** | Ihr dürft nicht laut sein. |\n| **Sie / sie** | **dürfen** | Sie dürfen das Rezept abholen. |\n\n### 2. الضمير man (المرء / الناس عموماً):\nيُصرَّف الفعل مع **man** مثل ضمير الغائب المفرد (er / sie / es):\n- *Hier **darf man nicht** rauchen.* (هنا لا يجوز التدخين / ممنوع التدخين)\n- *Was **kann man** hier machen?* (ماذا يستطيع المرء أن يفعل هنا؟)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"dürfen & unpersönliches man\", \"title_en\": \"Permission with 'dürfen' & Impersonal 'man'\", \"title_ar\": \"الإذن والمنع: ⁦dürfen⁩ و ⁦man⁩\", \"title_es\": \"Permiso con 'dürfen' e impersonal 'man'\", \"explanation_de\": \"'dürfen' drückt Erlaubnis oder Verbot aus (darf nicht = must not). 'man' bedeutet 'one / people' und steht immer mit dem Verb in der 3. Person Singular.\", \"explanation_en\": \"'dürfen' means 'to be allowed to' (and 'nicht dürfen' means 'must not'). The impersonal pronoun 'man' always takes the 3rd-person singular verb.\", \"explanation_ar\": \"الفعل ⁦dürfen⁩ يعني 'يُسمح لـ'، و ⁦nicht⁩ ⁦dürfen⁩ يعني 'ممنوع'. أما الضمير العام ⁦man⁩ فيصرف دائماً مثل ⁦er/sie/es.⁩\", \"explanation_es\": \"'dürfen' expresa permiso o prohibición ('nicht dürfen' = no se puede). El pronombre impersonal 'man' siempre lleva el verbo en 3.ª persona singular.\", \"conjugation_table\": {\"verb\": \"dürfen\", \"title_en\": \"Conjugation of dürfen\", \"title_ar\": \"تصريف الفعل ⁦dürfen⁩\", \"title_es\": \"Conjugación de dürfen\", \"rows\": [{\"pronoun\": \"ich\", \"form\": \"darf\", \"stem\": \"darf\", \"ending\": \"\", \"translation_en\": \"I am allowed\", \"translation_ar\": \"يُسمح لي\", \"translation_es\": \"puedo / tengo permiso\"}, {\"pronoun\": \"du\", \"form\": \"darfst\", \"stem\": \"darf\", \"ending\": \"st\", \"translation_en\": \"you are allowed\", \"translation_ar\": \"يُسمح لك\", \"translation_es\": \"puedes\"}, {\"pronoun\": \"er / sie / man\", \"form\": \"darf\", \"stem\": \"darf\", \"ending\": \"\", \"translation_en\": \"one is allowed\", \"translation_ar\": \"يُسمح له / للمرء\", \"translation_es\": \"se puede\"}, {\"pronoun\": \"wir\", \"form\": \"dürfen\", \"stem\": \"dürf\", \"ending\": \"en\", \"translation_en\": \"we are allowed\", \"translation_ar\": \"يُسمح لنا\", \"translation_es\": \"podemos\"}, {\"pronoun\": \"ihr\", \"form\": \"dürft\", \"stem\": \"dürf\", \"ending\": \"t\", \"translation_en\": \"you (pl.) are allowed\", \"translation_ar\": \"يُسمح لكم\", \"translation_es\": \"podéis\"}, {\"pronoun\": \"sie / Sie\", \"form\": \"dürfen\", \"stem\": \"dürf\", \"ending\": \"en\", \"translation_en\": \"they / you are allowed\", \"translation_ar\": \"يُسمح لهم\", \"translation_es\": \"pueden\"}]}, \"examples\": [{\"german\": \"Im Krankenhaus darf man nicht laut sein.\", \"highlight_token\": \"darf\", \"translation_en\": \"In the hospital one must not be loud.\", \"translation_ar\": \"في المستشفى لا يُسمح برفع الصوت.\", \"translation_es\": \"En el hospital no se puede hacer ruido.\"}, {\"german\": \"Darf ich eine Frage stellen?\", \"highlight_token\": \"Darf\", \"translation_en\": \"May I ask a question?\", \"translation_ar\": \"هل لي أن أطرح سؤالاً؟\", \"translation_es\": \"¿Puedo hacer una pregunta?\"}]}"
     },
     {
       "id": 11105,
@@ -8279,7 +8344,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": null,
-      "content_json": null
+      "content_json": "{\"title_de\": \"Krankmeldung & Gesundheitstipps\", \"title_en\": \"Sick Note & Health Tips\", \"title_ar\": \"إشعار المرض ونصائح صحية\", \"title_es\": \"Baja por enfermedad y consejos de salud\", \"sentences\": [{\"de\": \"Sehr geehrter Herr Becker, ich bin leider krank und habe Fieber.\", \"en\": \"Dear Mr. Becker, unfortunately I am sick and have a fever.\", \"ar\": \"السيد بيكر المحترم، للأسف أنا مريض ولدي حمى.\", \"es\": \"Estimado Sr. Becker, lamentablemente estoy enfermo y tengo fiebre.\"}, {\"de\": \"Mein Hals tut weh und ich kann heute nicht zur Arbeit kommen.\", \"en\": \"My throat hurts and I cannot come to work today.\", \"ar\": \"حلقي يؤلمني ولا أستطيع الحضور إلى العمل اليوم.\", \"es\": \"Me duele la garganta y hoy no puedo ir a trabajar.\"}, {\"de\": \"Um 10 Uhr habe ich einen Termin beim Arzt.\", \"en\": \"At 10 o'clock I have a doctor's appointment.\", \"ar\": \"في الساعة العاشرة لدي موعد عند الطبيب.\", \"es\": \"A las 10 tengo cita con el médico.\"}, {\"de\": \"Der Arzt sagt: Bleiben Sie im Bett und trinken Sie viel Tee!\", \"en\": \"The doctor says: Stay in bed and drink lots of tea!\", \"ar\": \"يقول الطبيب: ابقَ في السرير واشرب الكثير من الشاي!\", \"es\": \"El médico dice: ¡Quédese en la cama y beba mucho té!\"}], \"vocabulary_notes\": [{\"word\": \"das Fieber\", \"gender\": \"das\", \"en\": \"fever\", \"ar\": \"الحمى\", \"es\": \"la fiebre\"}, {\"word\": \"der Termin\", \"gender\": \"der\", \"en\": \"appointment\", \"ar\": \"الموعد\", \"es\": \"la cita\"}, {\"word\": \"die Tablette\", \"gender\": \"die\", \"en\": \"tablet / pill\", \"ar\": \"الحبة الدوائية\", \"es\": \"la pastilla\"}], \"questions\": [{\"question_de\": \"Warum kommt der Mitarbeiter nicht?\", \"question_en\": \"Why is the employee not coming?\", \"question_ar\": \"لماذا لا يحضر الموظف؟\", \"question_es\": \"¿Por qué no viene el empleado?\", \"options\": [\"Er ist krank und hat Fieber.\", \"Er hat Urlaub.\", \"Er fährt nach Berlin.\"], \"correct\": \"Er ist krank und hat Fieber.\"}, {\"question_de\": \"Was empfiehlt der Arzt?\", \"question_en\": \"What does the doctor recommend?\", \"question_ar\": \"بماذا ينصح الطبيب؟\", \"question_es\": \"¿Qué recomienda el médico?\", \"options\": [\"Im Bett bleiben und Tee trinken.\", \"Sport machen.\", \"Kaltes Wasser trinken.\"], \"correct\": \"Im Bett bleiben und Tee trinken.\"}]}"
     },
     {
       "id": 11106,
@@ -8327,7 +8392,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# التعبير عن الطقس بالضمير المحايد es\n# Impersonal 'es' in German Weather Expressions\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي الألمانية نستخدم الضمير غير الشخصي **es** كفاعل أساسي للتعبير عن ظواهر الطقس ودرجات الحرارة:\nIn German, the impersonal pronoun **es** is always used as the grammatical subject for weather conditions:\n\n### 1. مع أفعال الطقس:\n- *Heute **regnet es** den ganzen Tag.* (اليوم تمطر طوال اليوم)\n- *Im Winter **schneit es** in den Bergen.* (في الشتاء تثلج في الجبال)\n- *Die Sonne **scheint**.* (الشمس تشرق)\n\n### 2. مع الصفات (es ist + Adjektiv):\n- *Es ist sehr **warm** heute.* (الجو دافئ جداً اليوم)\n- *Es ist **kalt** und **windig**.* (الجو بارد وعاصف)\n- *Der Himmel ist **bewölkt**.* (السماء غائمة)\n\n### 3. مع درجات الحرارة:\n- *Wie viel Grad haben wir heute?* (كم درجة الحرارة اليوم؟)\n- *Es sind 22 Grad.* (درجة الحرارة 22 درجة)\n\n### 4. مع فصول السنة (حرف الجر im):\n- * **im Frühling** (في الربيع)* | * **im Sommer** (في الصيف)*\n- * **im Herbst** (في الخريف)* | * **im Winter** (في الشتاء)*",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Unpersönliches 'es' beim Wetter\", \"title_en\": \"Impersonal 'es' for Weather\", \"title_ar\": \"الضمير غير الشخصي ⁦es⁩ لوصف الطقس\", \"title_es\": \"El 'es' impersonal para el tiempo\", \"explanation_de\": \"Beim Wetter ist 'es' das Subjekt: Es regnet, es schneit, es ist kalt, morgen wird es sonnig.\", \"explanation_en\": \"Weather expressions in German require the impersonal subject 'es': Es regnet (it's raining), es schneit (it's snowing), es ist warm (it's warm).\", \"explanation_ar\": \"عند وصف الطقس نستخدم الفاعل غير الشخصي ⁦es⁩: مثل ⁦Es⁩ ⁦regnet⁩ (تمطر) و ⁦Es⁩ ⁦schneit⁩ (تثلج) و ⁦Es⁩ ⁦ist⁩ ⁦kalt⁩ (الجو بارد).\", \"explanation_es\": \"Para hablar del tiempo se usa el sujeto impersonal 'es': Es regnet (llueve), es schneit (nieva), es ist kalt (hace frío).\", \"examples\": [{\"german\": \"Heute regnet es den ganzen Tag.\", \"highlight_token\": \"es\", \"translation_en\": \"Today it is raining all day.\", \"translation_ar\": \"اليوم تمطر طوال اليوم.\", \"translation_es\": \"Hoy llueve todo el día.\"}, {\"german\": \"Es ist heute sehr heiß.\", \"highlight_token\": \"Es\", \"translation_en\": \"It is very hot today.\", \"translation_ar\": \"الجو حار جداً اليوم.\", \"translation_es\": \"Hoy hace mucho calor.\"}, {\"german\": \"Morgen wird es windig und regnerisch.\", \"highlight_token\": \"wird es\", \"translation_en\": \"Tomorrow it will be windy and rainy.\", \"translation_ar\": \"غداً سيكون الجو عاصفاً وممطراً.\", \"translation_es\": \"Mañana hará viento y lluvia.\"}]}"
     },
     {
       "id": 11204,
@@ -8339,7 +8404,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# نشرة الأحوال الجوية والتخطيط للأنشطة\n# Weather Forecasts and Activity Planning\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### عبارات شائعة في نشرة الطقس:\n- *Morgen wird es sonnig und warm.* (غداً سيكون الطقس مشمساً ودافئاً)\n- *Am Wochenende gibt es Regen.* (في نهاية الأسبوع هناك أمطار)\n- *Vergiss deinen Regenschirm nicht!* (لا تنسَ مظلتك!)\n- *Bei schönem Wetter machen wir ein Picknick.* (عندما يكون الطقس جميلاً نقوم بنزهة)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Wetterbericht & Vorhersage\", \"title_en\": \"Weather Forecast & Predictions\", \"title_ar\": \"النشرة الجوية وتوقعات الطقس\", \"title_es\": \"El pronóstico del tiempo\", \"explanation_de\": \"Für Vorhersagen benutzt man oft 'wird' (werden) + Adjektiv oder 'gibt es': Morgen wird es schön. Im Süden gibt es viel Sonne.\", \"explanation_en\": \"To talk about upcoming weather, use 'Es wird + adjective' (It will become...) or 'Im Norden/Süden gibt es...'.\", \"explanation_ar\": \"لتوقعات الطقس نستخدم ⁦Es⁩ ⁦wird⁩ مع الصفة أو ⁦Im⁩ ⁦Süden⁩ ⁦gibt⁩ ⁦es⁩ للتعبير عن حالة الطقس في المناطق.\", \"explanation_es\": \"Para el pronóstico usa 'Es wird + adjetivo' o 'Im Norden/Süden gibt es...'.\", \"examples\": [{\"german\": \"Im Süden gibt es heute viel Sonne.\", \"highlight_token\": \"gibt es\", \"translation_en\": \"In the south there is a lot of sun today.\", \"translation_ar\": \"في الجنوب توجد شمس ساطعة اليوم.\", \"translation_es\": \"En el sur hay mucho sol hoy.\"}, {\"german\": \"Morgen wird es wieder schön.\", \"highlight_token\": \"wird\", \"translation_en\": \"Tomorrow it will be nice again.\", \"translation_ar\": \"غداً سيصبح الطقس جميلاً مرة أخرى.\", \"translation_es\": \"Mañana volverá a hacer buen tiempo.\"}]}"
     },
     {
       "id": 11205,
@@ -8351,7 +8416,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": null,
-      "content_json": null
+      "content_json": "{\"title_de\": \"Urlaub & Reisewetter\", \"title_en\": \"Vacation & Travel Weather\", \"title_ar\": \"العطلة وطقس السفر\", \"title_es\": \"Vacaciones y el tiempo de viaje\", \"sentences\": [{\"de\": \"Im Sommer fahren viele Menschen in den Urlaub.\", \"en\": \"In summer many people go on vacation.\", \"ar\": \"في الصيف يسافر كثير من الناس في عطلة.\", \"es\": \"En verano mucha gente se va de vacaciones.\"}, {\"de\": \"In Spanien ist es im Juli sehr heiß, oft über 30 Grad.\", \"en\": \"In Spain it is very hot in July, often over 30 degrees.\", \"ar\": \"في إسبانيا يكون الجو حاراً جداً في يوليو، غالباً فوق 30 درجة.\", \"es\": \"En España hace mucho calor en julio, a menudo más de 30 grados.\"}, {\"de\": \"In Deutschland ist das Wetter manchmal wechselhaft: heute Sonne, morgen Regen.\", \"en\": \"In Germany the weather is sometimes changeable: sun today, rain tomorrow.\", \"ar\": \"في ألمانيا يكون الطقس متقلباً أحياناً: اليوم شمس وغداً مطر.\", \"es\": \"En Alemania el tiempo es a veces variable: hoy sol, mañana lluvia.\"}, {\"de\": \"Im Winter schneit es in den Bergen und wir können Ski fahren.\", \"en\": \"In winter it snows in the mountains and we can go skiing.\", \"ar\": \"في الشتاء تثلج في الجبال ويمكننا التزلج.\", \"es\": \"En invierno nieva en las montañas y podemos esquiar.\"}], \"vocabulary_notes\": [{\"word\": \"der Urlaub\", \"gender\": \"der\", \"en\": \"vacation\", \"ar\": \"العطلة\", \"es\": \"las vacaciones\"}, {\"word\": \"der Grad\", \"gender\": \"der\", \"en\": \"degree\", \"ar\": \"الدرجة\", \"es\": \"el grado\"}, {\"word\": \"die Sonne\", \"gender\": \"die\", \"en\": \"sun\", \"ar\": \"الشمس\", \"es\": \"el sol\"}], \"questions\": [{\"question_de\": \"Wie ist es im Juli in Spanien?\", \"question_en\": \"What is it like in Spain in July?\", \"question_ar\": \"كيف يكون الجو في إسبانيا في يوليو؟\", \"question_es\": \"¿Cómo es el tiempo en España en julio?\", \"options\": [\"sehr heiß, über 30 Grad\", \"sehr kalt mit Schnee\", \"immer neblig\"], \"correct\": \"sehr heiß, über 30 Grad\"}, {\"question_de\": \"Wann schneit es in den Bergen?\", \"question_en\": \"When does it snow in the mountains?\", \"question_ar\": \"متى تثلج في الجبال؟\", \"question_es\": \"¿Cuándo nieva en las montañas?\", \"options\": [\"im Winter\", \"im Juli\", \"im August\"], \"correct\": \"im Winter\"}]}"
     },
     {
       "id": 11206,
@@ -8399,7 +8464,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# صيغة الأمر (du-Form) ووصف الطريق\n# Imperative (du-Form) and Giving Directions\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\n### 1. صيغة الأمر مع المفرد المخاطب (du):\nلتكوين صيغة الأمر مع (du)، نأخذ جذر الفعل ونحذف النهاية (en/st) والضمير (du):\n- *gehen* -> **Geh!** (اذهب!)\n- *fahren* -> **Fahr!** (قُد / سافر!)\n- *biegen* -> **Bieg ab!** (انعطف!)\n\n### 2. الاتجاهات الشائعة:\n- *Geh **geradeaus**!* (سر إلى الأمام مباشرة!)\n- *Bieg an der Ampel **nach rechts** ab!* (انعطف يميناً عند إشارة المرور!)\n- *Bieg an der nächsten Ecke **nach links** ab!* (انعطف يساراً عند الزاوية القادمة!)\n\n### 3. السؤال عن الطريق بأدب:\n- *Entschuldigung, wie komme ich zum Bahnhof?* (عذراً، كيف أصل إلى محطة القطار؟)\n- *Ist der Flughafen weit von hier?* (هل المطار بعيد من هنا؟)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Imperativ (du-Form) & Richtungsangaben\", \"title_en\": \"Imperative (du-form) & Giving Directions\", \"title_ar\": \"صيغة الأمر (للمفرد ⁦du⁩) وإعطاء الاتجاهات\", \"title_es\": \"Imperativo (tú) e indicaciones\", \"explanation_de\": \"Für den du-Imperativ lässt man 'du' und die Endung '-st' weg: du gehst → Geh!, du fährst → Fahr!, du biegst ab → Bieg ab!\", \"explanation_en\": \"To form the informal 'du' imperative, drop 'du' and the '-st' ending (and drop any umlaut): Geh geradeaus! Fahr mit dem Bus! Bieg links ab!\", \"explanation_ar\": \"لتكوين فعل الأمر مع ⁦du⁩ نحذف الضمير ونحذف النهاية -⁦st⁩: مثل ⁦Geh⁩! (اذهب) و ⁦Fahr⁩! (قد/اركب) و ⁦Bieg⁩ ⁦ab⁩! (انعطف).\", \"explanation_es\": \"Para el imperativo informal (tú), quita 'du' y la terminación '-st': Geh!, Fahr!, Bieg links ab!.\", \"examples\": [{\"german\": \"Geh immer geradeaus!\", \"highlight_token\": \"Geh\", \"translation_en\": \"Go straight ahead!\", \"translation_ar\": \"امشِ للأمام مباشرة!\", \"translation_es\": \"¡Sigue todo recto!\"}, {\"german\": \"Bieg an der Ampel links ab!\", \"highlight_token\": \"Bieg\", \"translation_en\": \"Turn left at the traffic light!\", \"translation_ar\": \"انعطف يساراً عند إشارة المرور!\", \"translation_es\": \"¡Gira a la izquierda en el semáforo!\"}, {\"german\": \"Fahr mit der U-Bahn, das ist schneller.\", \"highlight_token\": \"Fahr\", \"translation_en\": \"Take the subway, that's faster.\", \"translation_ar\": \"اركب المترو، هذا أسرع.\", \"translation_es\": \"Ve en metro, es más rápido.\"}]}"
     },
     {
       "id": 11304,
@@ -8411,7 +8476,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# الماضي المركب (Perfekt) مع haben و sein\n# The Conversational Past with 'haben' and 'sein'\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي المستوى A1 نستخدم صيغة الماضي المركب (Perfekt) للحديث عن الأحداث الماضية في الحياة اليومية:\nIn Level A1, the Perfekt tense is used for everyday spoken past conversations:\n\n### 1. مع أفعال الحركة والانتقال (sein + Partizip II):\n- *Ich **bin** mit dem Zug nach Berlin **gefahren**.* (سافرت بالقطار إلى برلين)\n- *Der Bus **ist** pünktlich **angekommen**.* (وصلت الحافلة في الموعد المحدد)\n- *Wir **sind** viel **gereist**.* (سافرنا كثيراً)\n\n### 2. مع أغلب الأفعال العادية (haben + Partizip II):\n- *Ich **habe** eine Fahrkarte **gekauft**.* (اشتريت تذكرة سفر)\n- *Er **hat** eine Reise **gemacht**.* (قام برحلة)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Perfekt mit haben und sein\", \"title_en\": \"Conversational Past (Perfekt) with haben & sein\", \"title_ar\": \"الماضي المركب ⁦Perfekt⁩ مع ⁦haben⁩ و ⁦sein⁩\", \"title_es\": \"Pasado (Perfekt) con haben y sein\", \"explanation_de\": \"Das Perfekt bildet man mit 'haben' oder 'sein' auf Position 2 und dem Partizip II am Satzende. Verben der Bewegung (gehen, fahren, reisen, ankommen) nehmen 'sein'.\", \"explanation_en\": \"Form the Perfekt with 'haben' or 'sein' in position 2 and the Partizip II (often ge-...-t/-en) at the end. Verbs of movement or change of state use 'sein'.\", \"explanation_ar\": \"يتكون الماضي ⁦Perfekt⁩ من ⁦haben⁩ أو ⁦sein⁩ في المركز الثاني واسم المفعول ⁦Partizip⁩ ⁦II⁩ في نهاية الجملة. أفعال الحركة مثل ⁦gehen⁩ و ⁦fahren⁩ و ⁦ankommen⁩ تأخذ ⁦sein.⁩\", \"explanation_es\": \"El Perfekt se forma con 'haben' o 'sein' en posición 2 y el participio al final. Los verbos de movimiento (gehen, fahren, ankommen) usan 'sein'.\", \"examples\": [{\"german\": \"Ich habe eine Fahrkarte gekauft.\", \"highlight_token\": \"gekauft\", \"translation_en\": \"I bought a ticket.\", \"translation_ar\": \"اشتريت تذكرة.\", \"translation_es\": \"He comprado un billete.\"}, {\"german\": \"Der Zug ist pünktlich angekommen.\", \"highlight_token\": \"ist\", \"translation_en\": \"The train arrived on time.\", \"translation_ar\": \"وصل القطار في موعده.\", \"translation_es\": \"El tren ha llegado puntual.\"}, {\"german\": \"Wir sind nach Berlin gereist.\", \"highlight_token\": \"gereist\", \"translation_en\": \"We traveled to Berlin.\", \"translation_ar\": \"سافرنا إلى برلين.\", \"translation_es\": \"Hemos viajado a Berlín.\"}]}"
     },
     {
       "id": 11305,
@@ -8423,7 +8488,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": null,
-      "content_json": null
+      "content_json": "{\"title_de\": \"Am Bahnhof: Durchsagen & Fahrplan\", \"title_en\": \"At the Train Station: Announcements\", \"title_ar\": \"في المحطة: الإعلانات وجدول الرحلات\", \"title_es\": \"En la estación: avisos y horarios\", \"sentences\": [{\"de\": \"Achtung an Gleis 2: Der ICE nach München fährt in wenigen Minuten ein.\", \"en\": \"Attention on platform 2: The ICE train to Munich is arriving in a few minutes.\", \"ar\": \"انتباه على الرصيف 2: القطار السريع إلى ميونخ يصل خلال دقائق قليلة.\", \"es\": \"Atención en la vía 2: El tren ICE hacia Múnich llega en pocos minutos.\"}, {\"de\": \"Bitte steigen Sie nicht in Frankfurt aus, sondern fahren Sie bis Stuttgart.\", \"en\": \"Please do not get off in Frankfurt, continue to Stuttgart.\", \"ar\": \"يرجى عدم النزول في فرانكفورت، بل المتابعة حتى شتوتغارت.\", \"es\": \"No se baje en Fráncfort, continúe hasta Stuttgart.\"}, {\"de\": \"Für die Rückfahrt müssen Sie in Mannheim umsteigen.\", \"en\": \"For the return trip you have to change trains in Mannheim.\", \"ar\": \"لرحلة العودة يجب أن تبدّلوا القطار في مانهايم.\", \"es\": \"Para el viaje de vuelta debe hacer transbordo en Mannheim.\"}, {\"de\": \"Der Bus zum Flughafen fährt alle 20 Minuten vor dem Bahnhof ab.\", \"en\": \"The bus to the airport departs every 20 minutes in front of the station.\", \"ar\": \"الحافلة إلى المطار تنطلق كل 20 دقيقة أمام المحطة.\", \"es\": \"El autobús al aeropuerto sale cada 20 minutos delante de la estación.\"}], \"vocabulary_notes\": [{\"word\": \"das Gleis\", \"gender\": \"das\", \"en\": \"platform / track\", \"ar\": \"الرصيف\", \"es\": \"el andén / la vía\"}, {\"word\": \"umsteigen\", \"gender\": \"\", \"en\": \"to change trains/buses\", \"ar\": \"يبدّل المواصلات\", \"es\": \"hacer transbordo\"}, {\"word\": \"abfahren\", \"gender\": \"\", \"en\": \"to depart\", \"ar\": \"ينطلق / يغادر\", \"es\": \"salir / partir\"}], \"questions\": [{\"question_de\": \"Von welchem Gleis fährt der ICE nach München?\", \"question_en\": \"Which platform does the ICE to Munich arrive on?\", \"question_ar\": \"على أي رصيف يصل القطار السريع إلى ميونخ؟\", \"question_es\": \"¿A qué vía llega el ICE hacia Múnich?\", \"options\": [\"Gleis 2\", \"Gleis 5\", \"Gleis 1\"], \"correct\": \"Gleis 2\"}, {\"question_de\": \"Wo muss man für die Rückfahrt umsteigen?\", \"question_en\": \"Where do you have to change trains on the return trip?\", \"question_ar\": \"أين يجب تبديل القطار في العودة؟\", \"question_es\": \"¿Dónde hay que hacer transbordo a la vuelta?\", \"options\": [\"in Mannheim\", \"in München\", \"am Flughafen\"], \"correct\": \"in Mannheim\"}]}"
     },
     {
       "id": 11306,
@@ -8471,7 +8536,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# مهارة الكتابة: تعبئة الاستمارات (Schreiben Teil 1)\n# Writing Part 1: Filling Out Registration Forms\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nفي الجزء الأول من امتحان الكتابة في معهد جوته (Schreiben Teil 1)، يُطلب منك استخراج 5 معلومات من نص قصير وتعبئتها في استمارة:\nIn Goethe A1 Schreiben Teil 1, you must extract 5 pieces of personal information from a short prompt to fill in a form:\n\n### الحقول الأساسية في الاستمارة:\n1. **Familienname / Name:** اسم العائلة / اللقب\n2. **Vorname:** الاسم الشخصي الأول\n3. **Geburtsdatum / Geburtsort:** تاريخ ومكان الميلاد\n4. **Wohnort / Straße / PLZ:** مكان الإقامة والشارع والرمز البريدي\n5. **Anzahl der Personen:** عدد الأشخاص المسافرين أو الحاجزين\n6. **Zahlungsweise:** طريقة الدفع (bar / Kreditkarte)",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Schreiben Teil 1: Formulare ausfüllen\", \"title_en\": \"Goethe A1 Writing Part 1: Filling Out Forms\", \"title_ar\": \"اختبار الكتابة الجزء 1: تعبئة الاستمارات\", \"title_es\": \"Escritura Parte 1: Rellenar formularios\", \"explanation_de\": \"Im Teil 1 füllen Sie 5 fehlende Angaben in einem Formular aus (Name, Datum, Zahlung, Zimmer, Personenanzahl).\", \"explanation_en\": \"In Goethe A1 Schreiben Teil 1, read a short prompt about a person and fill 5 missing fields in a registration or booking form (dates, numbers, payment method, city).\", \"explanation_ar\": \"في الجزء الأول من كتابة ⁦Goethe⁩ ⁦A1⁩ تقرأ نصاً قصيراً وتكمل 5 خانات ناقصة في استمارة حجز أو تسجيل.\", \"explanation_es\": \"En Schreiben Teil 1, lee un breve texto y completa 5 datos en un formulario (fechas, personas, forma de pago).\", \"examples\": [{\"german\": \"Ich möchte ein Einzelzimmer mit Frühstück buchen.\", \"highlight_token\": \"Einzelzimmer\", \"translation_en\": \"I would like to book a single room with breakfast.\", \"translation_ar\": \"أرغب في حجز غرفة مفردة مع الإفطار.\", \"translation_es\": \"Quiero reservar una habitación individual con desayuno.\"}, {\"german\": \"Bezahlen: bar oder mit Karte.\", \"highlight_token\": \"bar\", \"translation_en\": \"Payment: cash or by card.\", \"translation_ar\": \"الدفع: نقداً أو بالبطاقة.\", \"translation_es\": \"Pago: en efectivo o con tarjeta.\"}]}"
     },
     {
       "id": 11404,
@@ -8483,7 +8548,7 @@
       "lesson_type": "grammar",
       "pass_threshold": 0.7,
       "grammar_content": "# كتابة رسالة أو إيميل (Schreiben Teil 2)\n# Writing Part 2: Drafting an Email / Letter (~30 words)\n\n## 🇩🇪 Deutsch | 🇬🇧 English | 🇸🇦 عربي\n\nيُطلب منك كتابة نص قصير (حوالي 30 كلمة) يغطي **3 نقاط أساسية (Leitpunkte)**:\nYou are asked to write a short message covering **3 bullet points**:\n\n### هيكل الرسالة:\n1. **التحية (Anrede):**\n   - غير رسمية (أصدقاء): *Liebe Anna,* (للأنثى) / *Lieber Thomas,* (للذكر)\n   - رسمية (عمل / فنادق): *Sehr geehrte Damen und Herren,* / *Sehr geehrte Frau Müller,*\n\n2. **صلب الموضوع (3 Leitpunkte):**\n   - سبب الكتابة: *Ich schreibe Ihnen, weil...*\n   - الشكر أو الاعتذار: *Vielen Dank für Ihre Hilfe.* / *Es tut mir leid, aber...*\n   - الموعد أو التأكيد: *Ich komme am Montag um 14 Uhr.*\n\n3. **الخاتمة والتوقيع (Gruß & Unterschrift):**\n   - غير رسمية: *Viele Grüße / Herzliche Grüße* + اسمك الأول\n   - رسمية: *Mit freundlichen Grüßen* + اسمك الكامل",
-      "content_json": null
+      "content_json": "{\"title_de\": \"Schreiben Teil 2: Kurze E-Mail schreiben\", \"title_en\": \"Goethe A1 Writing Part 2: Short Email\", \"title_ar\": \"اختبار الكتابة الجزء 2: كتابة رسالة أو بريد قصير\", \"title_es\": \"Escritura Parte 2: Correo corto\", \"explanation_de\": \"Schreiben Sie ca. 30 Wörter zu allen 3 Punkten! Informell: 'Liebe/r ...' + 'Viele Grüße', Formell: 'Sehr geehrte/r ...' + 'Mit freundlichen Grüßen'.\", \"explanation_en\": \"Write ~30 words covering all 3 bullet points. Match the greeting and closing to the recipient: informal ('Liebe/r ...', 'Viele Grüße') vs formal ('Sehr geehrte Damen und Herren', 'Mit freundlichen Grüßen').\", \"explanation_ar\": \"اكتب حوالي 30 كلمة تغطي النقاط الثلاث المطلوبة، وطابق التحية والخاتمة: غير رسمي (⁦Liebe/r⁩ + ⁦Viele⁩ ⁦Grüße⁩) أو رسمي (⁦Sehr⁩ ⁦geehrte⁩ + ⁦Mit⁩ ⁦freundlichen⁩ ⁦Grüßen⁩).\", \"explanation_es\": \"Escribe unas 30 palabras cubriendo los 3 puntos. Adapta el saludo y despedida: informal ('Liebe/r', 'Viele Grüße') vs formal ('Sehr geehrte', 'Mit freundlichen Grüßen').\", \"examples\": [{\"german\": \"Sehr geehrte Frau Weber, ich kann leider nicht kommen.\", \"highlight_token\": \"Sehr geehrte\", \"translation_en\": \"Dear Ms. Weber, unfortunately I cannot come.\", \"translation_ar\": \"السيدة فيبر المحترمة، للأسف لا يمكنني الحضور.\", \"translation_es\": \"Estimada Sra. Weber, lamentablemente no puedo asistir.\"}, {\"german\": \"Lieber Karim, vielen Dank für die Einladung!\", \"highlight_token\": \"Lieber\", \"translation_en\": \"Dear Karim, thank you very much for the invitation!\", \"translation_ar\": \"عزيزي كريم، شكراً جزيلاً على الدعوة!\", \"translation_es\": \"Querido Karim, ¡muchas gracias por la invitación!\"}, {\"german\": \"Mit freundlichen Grüßen, Sara\", \"highlight_token\": \"Grüßen\", \"translation_en\": \"Kind regards, Sara\", \"translation_ar\": \"مع أطيب التحيات، سارة\", \"translation_es\": \"Atentamente, Sara\"}]}"
     },
     {
       "id": 11405,
@@ -8495,7 +8560,7 @@
       "lesson_type": "text",
       "pass_threshold": 0.7,
       "grammar_content": null,
-      "content_json": null
+      "content_json": "{\"title_de\": \"Sprechen Teil 1, 2 & 3: Mündliche Prüfung\", \"title_en\": \"Goethe A1 Speaking Parts 1–3\", \"title_ar\": \"اختبار التحدث ⁦Goethe⁩ ⁦A1⁩: الأجزاء 1 و 2 و 3\", \"title_es\": \"Expresión oral Goethe A1: Partes 1–3\", \"sentences\": [{\"de\": \"Teil 1 (Sich vorstellen): Ich heiße Sarah und komme aus Marokko.\", \"en\": \"Part 1 (Introduce yourself): My name is Sarah and I come from Morocco.\", \"ar\": \"الجزء 1 (التعريف بالنفس): اسمي سارة وأنا من المغرب.\", \"es\": \"Parte 1 (Presentarse): Me llamo Sarah y soy de Marruecos.\"}, {\"de\": \"Können Sie Ihren Namen bitte buchstabieren? — Ja, S-A-R-A-H.\", \"en\": \"Can you please spell your name? — Yes, S-A-R-A-H.\", \"ar\": \"هل يمكنك تهجئة اسمك من فضلك؟ — نعم، ⁦S-A-R-A-H.⁩\", \"es\": \"¿Puede deletrear su nombre, por favor? — Sí, S-A-R-A-H.\"}, {\"de\": \"Teil 2 (Um Informationen bitten): Was frühstücken Sie am liebsten?\", \"en\": \"Part 2 (Ask for info): What do you like to eat for breakfast?\", \"ar\": \"الجزء 2 (طلب معلومات): ماذا تحب أن تتناول على الإفطار؟\", \"es\": \"Parte 2 (Pedir información): ¿Qué prefiere desayunar?\"}, {\"de\": \"Teil 3 (Bitten formulieren): Geben Sie mir bitte das Buch! — Ja, hier bitte!\", \"en\": \"Part 3 (Make requests): Please give me the book! — Yes, here you go!\", \"ar\": \"الجزء 3 (تقديم طلبات): أعطني الكتاب من فضلك! — نعم، تفضل!\", \"es\": \"Parte 3 (Hacer peticiones): ¡Déme el libro, por favor! — ¡Sí, aquí tiene!\"}], \"vocabulary_notes\": [{\"word\": \"buchstabieren\", \"gender\": \"\", \"en\": \"to spell\", \"ar\": \"يتهجأ\", \"es\": \"deletrear\"}, {\"word\": \"vorstellen\", \"gender\": \"\", \"en\": \"to introduce\", \"ar\": \"يُعرّف / يقدّم\", \"es\": \"presentar\"}, {\"word\": \"bitten um\", \"gender\": \"\", \"en\": \"to ask for / request\", \"ar\": \"يطلب\", \"es\": \"pedir\"}], \"questions\": [{\"question_de\": \"Was macht man im Sprechen Teil 1?\", \"question_en\": \"What do you do in Speaking Part 1?\", \"question_ar\": \"ماذا تفعل في الجزء الأول من التحدث؟\", \"question_es\": \"¿Qué se hace en la Parte 1 oral?\", \"options\": [\"Sich vorstellen und buchstabieren\", \"Eine E-Mail schreiben\", \"Einen Text lesen\"], \"correct\": \"Sich vorstellen und buchstabieren\"}, {\"question_de\": \"Was macht man im Sprechen Teil 3?\", \"question_en\": \"What do you do in Speaking Part 3?\", \"question_ar\": \"ماذا تفعل في الجزء الثالث من التحدث؟\", \"question_es\": \"¿Qué se hace en la Parte 3 oral?\", \"options\": [\"Um etwas bitten und reagieren\", \"Zahlen addieren\", \"Ein Formular ausfüllen\"], \"correct\": \"Um etwas bitten und reagieren\"}]}"
     },
     {
       "id": 11406,
@@ -30755,6 +30820,1986 @@
           "einen",
           "Bruder"
         ]
+      }
+    },
+    {
+      "id": "card_a1_10002_1",
+      "lesson_id": 10002,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Onkel",
+      "data_json": {
+        "chunk_de": "der Onkel",
+        "translation_en": "uncle",
+        "translation_ar": "⁦العم / الخال⁩",
+        "translation_es": "el tío",
+        "example_sentence_de": "Mein Onkel wohnt in Hamburg.",
+        "example_sentence_en": "My uncle lives in Hamburg.",
+        "example_sentence_ar": "⁦عمي يسكن في هامبورغ.⁩",
+        "example_sentence_es": "Mi tío vive en Hamburgo.",
+        "sentence_en": "My uncle lives in Hamburg.",
+        "sentence_ar": "⁦عمي يسكن في هامبورغ.⁩",
+        "sentence_es": "Mi tío vive en Hamburgo."
+      }
+    },
+    {
+      "id": "card_a1_10002_2",
+      "lesson_id": 10002,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Tante",
+      "data_json": {
+        "chunk_de": "die Tante",
+        "translation_en": "aunt",
+        "translation_ar": "⁦العمة / الخالة⁩",
+        "translation_es": "la tía",
+        "example_sentence_de": "Meine Tante hat drei Kinder.",
+        "example_sentence_en": "My aunt has three children.",
+        "example_sentence_ar": "⁦عمتي لديها ثلاثة أطفال.⁩",
+        "example_sentence_es": "Mi tía tiene tres hijos.",
+        "sentence_en": "My aunt has three children.",
+        "sentence_ar": "⁦عمتي لديها ثلاثة أطفال.⁩",
+        "sentence_es": "Mi tía tiene tres hijos."
+      }
+    },
+    {
+      "id": "card_a1_10002_3",
+      "lesson_id": 10002,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "der Cousin",
+      "data_json": {
+        "chunk_de": "der Cousin",
+        "translation_en": "male cousin",
+        "translation_ar": "⁦ابن العم / ابن الخال⁩",
+        "translation_es": "el primo",
+        "example_sentence_de": "Mein Cousin studiert Medizin.",
+        "example_sentence_en": "My cousin studies medicine.",
+        "example_sentence_ar": "⁦ابن عمي يدرس الطب.⁩",
+        "example_sentence_es": "Mi primo estudia medicina.",
+        "sentence_en": "My cousin studies medicine.",
+        "sentence_ar": "⁦ابن عمي يدرس الطب.⁩",
+        "sentence_es": "Mi primo estudia medicina."
+      }
+    },
+    {
+      "id": "card_a1_10002_4",
+      "lesson_id": 10002,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "die Cousine",
+      "data_json": {
+        "chunk_de": "die Cousine",
+        "translation_en": "female cousin",
+        "translation_ar": "⁦بنت العم / بنت الخال⁩",
+        "translation_es": "la prima",
+        "example_sentence_de": "Meine Cousine kommt morgen.",
+        "example_sentence_en": "My cousin is coming tomorrow.",
+        "example_sentence_ar": "⁦ابنة عمي ستأتي غداً.⁩",
+        "example_sentence_es": "Mi prima viene mañana.",
+        "sentence_en": "My cousin is coming tomorrow.",
+        "sentence_ar": "⁦ابنة عمي ستأتي غداً.⁩",
+        "sentence_es": "Mi prima viene mañana."
+      }
+    },
+    {
+      "id": "card_a1_10003_1",
+      "lesson_id": 10003,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "das Baby",
+      "data_json": {
+        "chunk_de": "das Baby",
+        "translation_en": "baby",
+        "translation_ar": "⁦الرضيع⁩",
+        "translation_es": "el bebé",
+        "example_sentence_de": "Das Baby schläft.",
+        "example_sentence_en": "The baby is sleeping.",
+        "example_sentence_ar": "⁦الرضيع ينام.⁩",
+        "example_sentence_es": "El bebé duerme.",
+        "sentence_en": "The baby is sleeping.",
+        "sentence_ar": "⁦الرضيع ينام.⁩",
+        "sentence_es": "El bebé duerme."
+      }
+    },
+    {
+      "id": "card_a1_10003_2",
+      "lesson_id": 10003,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Familie",
+      "data_json": {
+        "chunk_de": "die Familie",
+        "translation_en": "family",
+        "translation_ar": "⁦العائلة⁩",
+        "translation_es": "la familia",
+        "example_sentence_de": "Meine Familie ist groß.",
+        "example_sentence_en": "My family is big.",
+        "example_sentence_ar": "⁦عائلتي كبيرة.⁩",
+        "example_sentence_es": "Mi familia es grande.",
+        "sentence_en": "My family is big.",
+        "sentence_ar": "⁦عائلتي كبيرة.⁩",
+        "sentence_es": "Mi familia es grande."
+      }
+    },
+    {
+      "id": "card_a1_10003_3",
+      "lesson_id": 10003,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "der Mensch",
+      "data_json": {
+        "chunk_de": "der Mensch",
+        "translation_en": "person / human",
+        "translation_ar": "⁦الإنسان⁩",
+        "translation_es": "la persona",
+        "example_sentence_de": "Jeder Mensch ist anders.",
+        "example_sentence_en": "Every person is different.",
+        "example_sentence_ar": "⁦كل إنسان مختلف.⁩",
+        "example_sentence_es": "Cada persona es diferente.",
+        "sentence_en": "Every person is different.",
+        "sentence_ar": "⁦كل إنسان مختلف.⁩",
+        "sentence_es": "Cada persona es diferente."
+      }
+    },
+    {
+      "id": "card_a1_10003_4",
+      "lesson_id": 10003,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "der Freund / die Freundin",
+      "data_json": {
+        "chunk_de": "der Freund / die Freundin",
+        "translation_en": "friend",
+        "translation_ar": "⁦الصديق / الصديقة⁩",
+        "translation_es": "el amigo / la amiga",
+        "example_sentence_de": "Mein Freund wohnt in Berlin.",
+        "example_sentence_en": "My friend lives in Berlin.",
+        "example_sentence_ar": "⁦صديقي يسكن في برلين.⁩",
+        "example_sentence_es": "Mi amigo vive en Berlín.",
+        "sentence_en": "My friend lives in Berlin.",
+        "sentence_ar": "⁦صديقي يسكن في برلين.⁩",
+        "sentence_es": "Mi amigo vive en Berlín."
+      }
+    },
+    {
+      "id": "card_a1_10005_1",
+      "lesson_id": 10005,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "die Nachbarin",
+      "data_json": {
+        "chunk_de": "die Nachbarin",
+        "translation_en": "female neighbor",
+        "translation_ar": "⁦الجارة⁩",
+        "translation_es": "la vecina",
+        "example_sentence_de": "Unsere Nachbarin ist sehr nett.",
+        "example_sentence_en": "Our neighbor is very nice.",
+        "example_sentence_ar": "⁦جارتنا لطيفة جداً.⁩",
+        "example_sentence_es": "Nuestra vecina es muy amable.",
+        "sentence_en": "Our neighbor is very nice.",
+        "sentence_ar": "⁦جارتنا لطيفة جداً.⁩",
+        "sentence_es": "Nuestra vecina es muy amable."
+      }
+    },
+    {
+      "id": "card_a1_10005_2",
+      "lesson_id": 10005,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Hochzeit",
+      "data_json": {
+        "chunk_de": "die Hochzeit",
+        "translation_en": "wedding",
+        "translation_ar": "⁦حفل الزفاف⁩",
+        "translation_es": "la boda",
+        "example_sentence_de": "Die Hochzeit ist im Juni.",
+        "example_sentence_en": "The wedding is in June.",
+        "example_sentence_ar": "⁦حفل الزفاف في يونيو.⁩",
+        "example_sentence_es": "La boda es en junio.",
+        "sentence_en": "The wedding is in June.",
+        "sentence_ar": "⁦حفل الزفاف في يونيو.⁩",
+        "sentence_es": "La boda es en junio."
+      }
+    },
+    {
+      "id": "card_a1_10005_3",
+      "lesson_id": 10005,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "der Geburtstag",
+      "data_json": {
+        "chunk_de": "der Geburtstag",
+        "translation_en": "birthday",
+        "translation_ar": "⁦عيد الميلاد⁩",
+        "translation_es": "el cumpleaños",
+        "example_sentence_de": "Heute ist mein Geburtstag.",
+        "example_sentence_en": "Today is my birthday.",
+        "example_sentence_ar": "⁦اليوم عيد ميلادي.⁩",
+        "example_sentence_es": "Hoy es mi cumpleaños.",
+        "sentence_en": "Today is my birthday.",
+        "sentence_ar": "⁦اليوم عيد ميلادي.⁩",
+        "sentence_es": "Hoy es mi cumpleaños."
+      }
+    },
+    {
+      "id": "card_a1_10005_4",
+      "lesson_id": 10005,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "das Zuhause",
+      "data_json": {
+        "chunk_de": "das Zuhause",
+        "translation_en": "home",
+        "translation_ar": "⁦المنزل / البيت⁩",
+        "translation_es": "el hogar",
+        "example_sentence_de": "Mein Zuhause ist ruhig.",
+        "example_sentence_en": "My home is quiet.",
+        "example_sentence_ar": "⁦بيتي هادئ.⁩",
+        "example_sentence_es": "Mi hogar es tranquilo.",
+        "sentence_en": "My home is quiet.",
+        "sentence_ar": "⁦بيتي هادئ.⁩",
+        "sentence_es": "Mi hogar es tranquilo."
+      }
+    },
+    {
+      "id": "card_a1_10006_1",
+      "lesson_id": 10006,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "besuchen",
+      "data_json": {
+        "chunk_de": "besuchen",
+        "translation_en": "to visit",
+        "translation_ar": "⁦يزور⁩",
+        "translation_es": "visitar",
+        "example_sentence_de": "Ich besuche meine Großmutter.",
+        "example_sentence_en": "I visit my grandmother.",
+        "example_sentence_ar": "⁦أزور جدتي.⁩",
+        "example_sentence_es": "Visito a mi abuela.",
+        "sentence_en": "I visit my grandmother.",
+        "sentence_ar": "⁦أزور جدتي.⁩",
+        "sentence_es": "Visito a mi abuela."
+      }
+    },
+    {
+      "id": "card_a1_10006_2",
+      "lesson_id": 10006,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "helfen",
+      "data_json": {
+        "chunk_de": "helfen",
+        "translation_en": "to help",
+        "translation_ar": "⁦يساعد⁩",
+        "translation_es": "ayudar",
+        "example_sentence_de": "Kannst du mir helfen?",
+        "example_sentence_en": "Can you help me?",
+        "example_sentence_ar": "⁦هل يمكنك مساعدتي؟⁩",
+        "example_sentence_es": "¿Puedes ayudarme?",
+        "sentence_en": "Can you help me?",
+        "sentence_ar": "⁦هل يمكنك مساعدتي؟⁩",
+        "sentence_es": "¿Puedes ayudarme?"
+      }
+    },
+    {
+      "id": "card_a1_10006_3",
+      "lesson_id": 10006,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "spielen",
+      "data_json": {
+        "chunk_de": "spielen",
+        "translation_en": "to play",
+        "translation_ar": "⁦يلعب⁩",
+        "translation_es": "jugar",
+        "example_sentence_de": "Die Kinder spielen draußen.",
+        "example_sentence_en": "The children are playing outside.",
+        "example_sentence_ar": "⁦الأطفال يلعبون في الخارج.⁩",
+        "example_sentence_es": "Los niños juegan afuera.",
+        "sentence_en": "The children are playing outside.",
+        "sentence_ar": "⁦الأطفال يلعبون في الخارج.⁩",
+        "sentence_es": "Los niños juegan afuera."
+      }
+    },
+    {
+      "id": "card_a1_10006_4",
+      "lesson_id": 10006,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "einladen",
+      "data_json": {
+        "chunk_de": "einladen",
+        "translation_en": "to invite",
+        "translation_ar": "⁦يدعو⁩",
+        "translation_es": "invitar",
+        "example_sentence_de": "Wir laden unsere Freunde ein.",
+        "example_sentence_en": "We invite our friends.",
+        "example_sentence_ar": "⁦ندعو أصدقاءنا.⁩",
+        "example_sentence_es": "Invitamos a nuestros amigos.",
+        "sentence_en": "We invite our friends.",
+        "sentence_ar": "⁦ندعو أصدقاءنا.⁩",
+        "sentence_es": "Invitamos a nuestros amigos."
+      }
+    },
+    {
+      "id": "card_a1_10007_1",
+      "lesson_id": 10007,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "vermissen",
+      "data_json": {
+        "chunk_de": "vermissen",
+        "translation_en": "to miss (someone)",
+        "translation_ar": "⁦يشتاق إلى⁩",
+        "translation_es": "extrañar",
+        "example_sentence_de": "Ich vermisse meine Familie.",
+        "example_sentence_en": "I miss my family.",
+        "example_sentence_ar": "⁦أشتاق إلى عائلتي.⁩",
+        "example_sentence_es": "Extraño a mi familia.",
+        "sentence_en": "I miss my family.",
+        "sentence_ar": "⁦أشتاق إلى عائلتي.⁩",
+        "sentence_es": "Extraño a mi familia."
+      }
+    },
+    {
+      "id": "card_a1_10007_2",
+      "lesson_id": 10007,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "erziehen",
+      "data_json": {
+        "chunk_de": "erziehen",
+        "translation_en": "to raise / bring up",
+        "translation_ar": "⁦يربي⁩",
+        "translation_es": "criar / educar",
+        "example_sentence_de": "Eltern erziehen ihre Kinder.",
+        "example_sentence_en": "Parents raise their children.",
+        "example_sentence_ar": "⁦الوالدان يربيان أطفالهما.⁩",
+        "example_sentence_es": "Los padres crían a sus hijos.",
+        "sentence_en": "Parents raise their children.",
+        "sentence_ar": "⁦الوالدان يربيان أطفالهما.⁩",
+        "sentence_es": "Los padres crían a sus hijos."
+      }
+    },
+    {
+      "id": "card_a1_10007_3",
+      "lesson_id": 10007,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "jung",
+      "data_json": {
+        "chunk_de": "jung",
+        "translation_en": "young",
+        "translation_ar": "⁦شاب / صغير⁩",
+        "translation_es": "joven",
+        "example_sentence_de": "Die Mutter ist noch jung.",
+        "example_sentence_en": "The mother is still young.",
+        "example_sentence_ar": "⁦الأم لا تزال شابة.⁩",
+        "example_sentence_es": "La madre todavía es joven.",
+        "sentence_en": "The mother is still young.",
+        "sentence_ar": "⁦الأم لا تزال شابة.⁩",
+        "sentence_es": "La madre todavía es joven."
+      }
+    },
+    {
+      "id": "card_a1_10007_4",
+      "lesson_id": 10007,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "alt",
+      "data_json": {
+        "chunk_de": "alt",
+        "translation_en": "old",
+        "translation_ar": "⁦كبير في السن⁩",
+        "translation_es": "mayor / viejo",
+        "example_sentence_de": "Mein Großvater ist alt.",
+        "example_sentence_en": "My grandfather is old.",
+        "example_sentence_ar": "⁦جدي كبير في السن.⁩",
+        "example_sentence_es": "Mi abuelo es mayor.",
+        "sentence_en": "My grandfather is old.",
+        "sentence_ar": "⁦جدي كبير في السن.⁩",
+        "sentence_es": "Mi abuelo es mayor."
+      }
+    },
+    {
+      "id": "card_a1_10009_1",
+      "lesson_id": 10009,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "lieb",
+      "data_json": {
+        "chunk_de": "lieb",
+        "translation_en": "dear / sweet",
+        "translation_ar": "⁦حبيب / لطيف⁩",
+        "translation_es": "querido / amable",
+        "example_sentence_de": "Sie ist ein liebes Kind.",
+        "example_sentence_en": "She is a sweet child.",
+        "example_sentence_ar": "⁦هي طفلة لطيفة.⁩",
+        "example_sentence_es": "Es una niña muy dulce.",
+        "sentence_en": "She is a sweet child.",
+        "sentence_ar": "⁦هي طفلة لطيفة.⁩",
+        "sentence_es": "Es una niña muy dulce."
+      }
+    },
+    {
+      "id": "card_a1_10009_2",
+      "lesson_id": 10009,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "erwachsen",
+      "data_json": {
+        "chunk_de": "erwachsen",
+        "translation_en": "adult / grown-up",
+        "translation_ar": "⁦بالغ⁩",
+        "translation_es": "adulto",
+        "example_sentence_de": "Mein Bruder ist schon erwachsen.",
+        "example_sentence_en": "My brother is already grown up.",
+        "example_sentence_ar": "⁦أخي أصبح بالغاً.⁩",
+        "example_sentence_es": "Mi hermano ya es adulto.",
+        "sentence_en": "My brother is already grown up.",
+        "sentence_ar": "⁦أخي أصبح بالغاً.⁩",
+        "sentence_es": "Mi hermano ya es adulto."
+      }
+    },
+    {
+      "id": "card_a1_10009_3",
+      "lesson_id": 10009,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "zusammen",
+      "data_json": {
+        "chunk_de": "zusammen",
+        "translation_en": "together",
+        "translation_ar": "⁦معاً⁩",
+        "translation_es": "juntos",
+        "example_sentence_de": "Wir essen zusammen.",
+        "example_sentence_en": "We eat together.",
+        "example_sentence_ar": "⁦نأكل معاً.⁩",
+        "example_sentence_es": "Comemos juntos.",
+        "sentence_en": "We eat together.",
+        "sentence_ar": "⁦نأكل معاً.⁩",
+        "sentence_es": "Comemos juntos."
+      }
+    },
+    {
+      "id": "card_a1_10009_4",
+      "lesson_id": 10009,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "allein",
+      "data_json": {
+        "chunk_de": "allein",
+        "translation_en": "alone",
+        "translation_ar": "⁦وحيداً⁩",
+        "translation_es": "solo",
+        "example_sentence_de": "Er wohnt nicht gern allein.",
+        "example_sentence_en": "He does not like living alone.",
+        "example_sentence_ar": "⁦هو لا يحب السكن وحيداً.⁩",
+        "example_sentence_es": "No le gusta vivir solo.",
+        "sentence_en": "He does not like living alone.",
+        "sentence_ar": "⁦هو لا يحب السكن وحيداً.⁩",
+        "sentence_es": "No le gusta vivir solo."
+      }
+    },
+    {
+      "id": "card_a1_10601_1",
+      "lesson_id": 10601,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "die Wohnung",
+      "data_json": {
+        "chunk_de": "die Wohnung",
+        "translation_en": "apartment",
+        "translation_ar": "⁦الشقة⁩",
+        "translation_es": "el apartamento",
+        "example_sentence_de": "Meine Wohnung ist sehr schön.",
+        "example_sentence_en": "My apartment is very nice.",
+        "example_sentence_ar": "⁦شقتي جميلة جداً.⁩",
+        "example_sentence_es": "Mi apartamento es muy bonito.",
+        "sentence_en": "My apartment is very nice.",
+        "sentence_ar": "⁦شقتي جميلة جداً.⁩",
+        "sentence_es": "Mi apartamento es muy bonito."
+      }
+    },
+    {
+      "id": "card_a1_10601_2",
+      "lesson_id": 10601,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Küche",
+      "data_json": {
+        "chunk_de": "die Küche",
+        "translation_en": "kitchen",
+        "translation_ar": "⁦المطبخ⁩",
+        "translation_es": "la cocina",
+        "example_sentence_de": "Die Küche ist groß und hell.",
+        "example_sentence_en": "The kitchen is big and bright.",
+        "example_sentence_ar": "⁦المطبخ كبير ومضيء.⁩",
+        "example_sentence_es": "La cocina es grande y luminosa.",
+        "sentence_en": "The kitchen is big and bright.",
+        "sentence_ar": "⁦المطبخ كبير ومضيء.⁩",
+        "sentence_es": "La cocina es grande y luminosa."
+      }
+    },
+    {
+      "id": "card_a1_10601_3",
+      "lesson_id": 10601,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "das Zimmer",
+      "data_json": {
+        "chunk_de": "das Zimmer",
+        "translation_en": "room",
+        "translation_ar": "⁦الغرفة⁩",
+        "translation_es": "la habitación",
+        "example_sentence_de": "Die Wohnung hat drei Zimmer.",
+        "example_sentence_en": "The apartment has three rooms.",
+        "example_sentence_ar": "⁦الشقة فيها ثلاث غرف.⁩",
+        "example_sentence_es": "El piso tiene tres habitaciones.",
+        "sentence_en": "The apartment has three rooms.",
+        "sentence_ar": "⁦الشقة فيها ثلاث غرف.⁩",
+        "sentence_es": "El piso tiene tres habitaciones."
+      }
+    },
+    {
+      "id": "card_a1_10601_4",
+      "lesson_id": 10601,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "der Balkon",
+      "data_json": {
+        "chunk_de": "der Balkon",
+        "translation_en": "balcony",
+        "translation_ar": "⁦الشرفة⁩",
+        "translation_es": "el balcón",
+        "example_sentence_de": "Wir sitzen gern auf dem Balkon.",
+        "example_sentence_en": "We like sitting on the balcony.",
+        "example_sentence_ar": "⁦نحب الجلوس على الشرفة.⁩",
+        "example_sentence_es": "Nos gusta sentarnos en el balcón.",
+        "sentence_en": "We like sitting on the balcony.",
+        "sentence_ar": "⁦نحب الجلوس على الشرفة.⁩",
+        "sentence_es": "Nos gusta sentarnos en el balcón."
+      }
+    },
+    {
+      "id": "card_a1_10601_5",
+      "lesson_id": 10601,
+      "card_type": "concept",
+      "sort_order": 5,
+      "custom_prompt_de": "das Bad",
+      "data_json": {
+        "chunk_de": "das Bad",
+        "translation_en": "bathroom",
+        "translation_ar": "⁦الحمام⁩",
+        "translation_es": "el baño",
+        "example_sentence_de": "Das Bad ist links.",
+        "example_sentence_en": "The bathroom is on the left.",
+        "example_sentence_ar": "⁦الحمام على اليسار.⁩",
+        "example_sentence_es": "El baño está a la izquierda.",
+        "sentence_en": "The bathroom is on the left.",
+        "sentence_ar": "⁦الحمام على اليسار.⁩",
+        "sentence_es": "El baño está a la izquierda."
+      }
+    },
+    {
+      "id": "card_a1_10602_1",
+      "lesson_id": 10602,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Tisch",
+      "data_json": {
+        "chunk_de": "der Tisch",
+        "translation_en": "table",
+        "translation_ar": "⁦الطاولة⁩",
+        "translation_es": "la mesa",
+        "example_sentence_de": "Der Tisch steht in der Küche.",
+        "example_sentence_en": "The table is in the kitchen.",
+        "example_sentence_ar": "⁦الطاولة في المطبخ.⁩",
+        "example_sentence_es": "La mesa está en la cocina.",
+        "sentence_en": "The table is in the kitchen.",
+        "sentence_ar": "⁦الطاولة في المطبخ.⁩",
+        "sentence_es": "La mesa está en la cocina."
+      }
+    },
+    {
+      "id": "card_a1_10602_2",
+      "lesson_id": 10602,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "der Stuhl",
+      "data_json": {
+        "chunk_de": "der Stuhl",
+        "translation_en": "chair",
+        "translation_ar": "⁦الكرسي⁩",
+        "translation_es": "la silla",
+        "example_sentence_de": "Dieser Stuhl ist bequem.",
+        "example_sentence_en": "This chair is comfortable.",
+        "example_sentence_ar": "⁦هذا الكرسي مريح.⁩",
+        "example_sentence_es": "Esta silla es cómoda.",
+        "sentence_en": "This chair is comfortable.",
+        "sentence_ar": "⁦هذا الكرسي مريح.⁩",
+        "sentence_es": "Esta silla es cómoda."
+      }
+    },
+    {
+      "id": "card_a1_10602_3",
+      "lesson_id": 10602,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "das Bett",
+      "data_json": {
+        "chunk_de": "das Bett",
+        "translation_en": "bed",
+        "translation_ar": "⁦السرير⁩",
+        "translation_es": "la cama",
+        "example_sentence_de": "Das Bett ist sehr groß.",
+        "example_sentence_en": "The bed is very big.",
+        "example_sentence_ar": "⁦السرير كبير جداً.⁩",
+        "example_sentence_es": "La cama es muy grande.",
+        "sentence_en": "The bed is very big.",
+        "sentence_ar": "⁦السرير كبير جداً.⁩",
+        "sentence_es": "La cama es muy grande."
+      }
+    },
+    {
+      "id": "card_a1_10602_4",
+      "lesson_id": 10602,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "der Schrank",
+      "data_json": {
+        "chunk_de": "der Schrank",
+        "translation_en": "wardrobe / cabinet",
+        "translation_ar": "⁦الخزانة⁩",
+        "translation_es": "el armario",
+        "example_sentence_de": "Der Schrank steht im Schlafzimmer.",
+        "example_sentence_en": "The wardrobe is in the bedroom.",
+        "example_sentence_ar": "⁦الخزانة في غرفة النوم.⁩",
+        "example_sentence_es": "El armario está en el dormitorio.",
+        "sentence_en": "The wardrobe is in the bedroom.",
+        "sentence_ar": "⁦الخزانة في غرفة النوم.⁩",
+        "sentence_es": "El armario está en el dormitorio."
+      }
+    },
+    {
+      "id": "card_a1_10602_5",
+      "lesson_id": 10602,
+      "card_type": "concept",
+      "sort_order": 5,
+      "custom_prompt_de": "das Sofa",
+      "data_json": {
+        "chunk_de": "das Sofa",
+        "translation_en": "sofa / couch",
+        "translation_ar": "⁦الأريكة⁩",
+        "translation_es": "el sofá",
+        "example_sentence_de": "Im Wohnzimmer steht ein großes Sofa.",
+        "example_sentence_en": "There is a big sofa in the living room.",
+        "example_sentence_ar": "⁦توجد أريكة كبيرة في غرفة المعيشة.⁩",
+        "example_sentence_es": "En la sala hay un sofá grande.",
+        "sentence_en": "There is a big sofa in the living room.",
+        "sentence_ar": "⁦توجد أريكة كبيرة في غرفة المعيشة.⁩",
+        "sentence_es": "En la sala hay un sofá grande."
+      }
+    },
+    {
+      "id": "card_a1_10701_1",
+      "lesson_id": 10701,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "das Brot",
+      "data_json": {
+        "chunk_de": "das Brot",
+        "translation_en": "bread",
+        "translation_ar": "⁦الخبز⁩",
+        "translation_es": "el pan",
+        "example_sentence_de": "Ich esse Brot zum Frühstück.",
+        "example_sentence_en": "I eat bread for breakfast.",
+        "example_sentence_ar": "⁦آكل الخبز على الإفطار.⁩",
+        "example_sentence_es": "Como pan para desayunar.",
+        "sentence_en": "I eat bread for breakfast.",
+        "sentence_ar": "⁦آكل الخبز على الإفطار.⁩",
+        "sentence_es": "Como pan para desayunar."
+      }
+    },
+    {
+      "id": "card_a1_10701_2",
+      "lesson_id": 10701,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Milch",
+      "data_json": {
+        "chunk_de": "die Milch",
+        "translation_en": "milk",
+        "translation_ar": "⁦الحليب⁩",
+        "translation_es": "la leche",
+        "example_sentence_de": "Die Milch ist im Kühlschrank.",
+        "example_sentence_en": "The milk is in the fridge.",
+        "example_sentence_ar": "⁦الحليب في الثلاجة.⁩",
+        "example_sentence_es": "La leche está en la nevera.",
+        "sentence_en": "The milk is in the fridge.",
+        "sentence_ar": "⁦الحليب في الثلاجة.⁩",
+        "sentence_es": "La leche está en la nevera."
+      }
+    },
+    {
+      "id": "card_a1_10701_3",
+      "lesson_id": 10701,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "der Käse",
+      "data_json": {
+        "chunk_de": "der Käse",
+        "translation_en": "cheese",
+        "translation_ar": "⁦الجبن⁩",
+        "translation_es": "el queso",
+        "example_sentence_de": "Ich mag Brot mit Käse.",
+        "example_sentence_en": "I like bread with cheese.",
+        "example_sentence_ar": "⁦أحب الخبز مع الجبن.⁩",
+        "example_sentence_es": "Me gusta el pan con queso.",
+        "sentence_en": "I like bread with cheese.",
+        "sentence_ar": "⁦أحب الخبز مع الجبن.⁩",
+        "sentence_es": "Me gusta el pan con queso."
+      }
+    },
+    {
+      "id": "card_a1_10701_4",
+      "lesson_id": 10701,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "das Fleisch",
+      "data_json": {
+        "chunk_de": "das Fleisch",
+        "translation_en": "meat",
+        "translation_ar": "⁦اللحم⁩",
+        "translation_es": "la carne",
+        "example_sentence_de": "Er isst kein Fleisch.",
+        "example_sentence_en": "He does not eat meat.",
+        "example_sentence_ar": "⁦هو لا يأكل اللحم.⁩",
+        "example_sentence_es": "Él no come carne.",
+        "sentence_en": "He does not eat meat.",
+        "sentence_ar": "⁦هو لا يأكل اللحم.⁩",
+        "sentence_es": "Él no come carne."
+      }
+    },
+    {
+      "id": "card_a1_10701_5",
+      "lesson_id": 10701,
+      "card_type": "concept",
+      "sort_order": 5,
+      "custom_prompt_de": "der Saft",
+      "data_json": {
+        "chunk_de": "der Saft",
+        "translation_en": "juice",
+        "translation_ar": "⁦العصير⁩",
+        "translation_es": "el zumo / jugo",
+        "example_sentence_de": "Ich trinke gern Orangensaft.",
+        "example_sentence_en": "I like drinking orange juice.",
+        "example_sentence_ar": "⁦أحب شرب عصير البرتقال.⁩",
+        "example_sentence_es": "Me gusta beber zumo de naranja.",
+        "sentence_en": "I like drinking orange juice.",
+        "sentence_ar": "⁦أحب شرب عصير البرتقال.⁩",
+        "sentence_es": "Me gusta beber zumo de naranja."
+      }
+    },
+    {
+      "id": "card_a1_10702_1",
+      "lesson_id": 10702,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Supermarkt",
+      "data_json": {
+        "chunk_de": "der Supermarkt",
+        "translation_en": "supermarket",
+        "translation_ar": "⁦السوبرماركت⁩",
+        "translation_es": "el supermercado",
+        "example_sentence_de": "Ich gehe in den Supermarkt.",
+        "example_sentence_en": "I am going to the supermarket.",
+        "example_sentence_ar": "⁦أنا ذاهب إلى السوبرماركت.⁩",
+        "example_sentence_es": "Voy al supermercado.",
+        "sentence_en": "I am going to the supermarket.",
+        "sentence_ar": "⁦أنا ذاهب إلى السوبرماركت.⁩",
+        "sentence_es": "Voy al supermercado."
+      }
+    },
+    {
+      "id": "card_a1_10702_2",
+      "lesson_id": 10702,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "der Zucker",
+      "data_json": {
+        "chunk_de": "der Zucker",
+        "translation_en": "sugar",
+        "translation_ar": "⁦السكر⁩",
+        "translation_es": "el azúcar",
+        "example_sentence_de": "Trinken Sie Kaffee mit Zucker?",
+        "example_sentence_en": "Do you drink coffee with sugar?",
+        "example_sentence_ar": "⁦هل تشرب القهوة بالسكر؟⁩",
+        "example_sentence_es": "¿Toma café con azúcar?",
+        "sentence_en": "Do you drink coffee with sugar?",
+        "sentence_ar": "⁦هل تشرب القهوة بالسكر؟⁩",
+        "sentence_es": "¿Toma café con azúcar?"
+      }
+    },
+    {
+      "id": "card_a1_10702_3",
+      "lesson_id": 10702,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "kaufen",
+      "data_json": {
+        "chunk_de": "kaufen",
+        "translation_en": "to buy",
+        "translation_ar": "⁦يشتري⁩",
+        "translation_es": "comprar",
+        "example_sentence_de": "Wir kaufen frisches Obst.",
+        "example_sentence_en": "We buy fresh fruit.",
+        "example_sentence_ar": "⁦نشتري فواكه طازجة.⁩",
+        "example_sentence_es": "Compramos fruta fresca.",
+        "sentence_en": "We buy fresh fruit.",
+        "sentence_ar": "⁦نشتري فواكه طازجة.⁩",
+        "sentence_es": "Compramos fruta fresca."
+      }
+    },
+    {
+      "id": "card_a1_10702_4",
+      "lesson_id": 10702,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "kosten",
+      "data_json": {
+        "chunk_de": "kosten",
+        "translation_en": "to cost",
+        "translation_ar": "⁦يكلف⁩",
+        "translation_es": "costar",
+        "example_sentence_de": "Wie viel kostet das Brot?",
+        "example_sentence_en": "How much does the bread cost?",
+        "example_sentence_ar": "⁦كم يكلف الخبز؟⁩",
+        "example_sentence_es": "¿Cuánto cuesta el pan?",
+        "sentence_en": "How much does the bread cost?",
+        "sentence_ar": "⁦كم يكلف الخبز؟⁩",
+        "sentence_es": "¿Cuánto cuesta el pan?"
+      }
+    },
+    {
+      "id": "card_a1_10801_1",
+      "lesson_id": 10801,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "die Uhr",
+      "data_json": {
+        "chunk_de": "die Uhr",
+        "translation_en": "clock / o'clock",
+        "translation_ar": "⁦الساعة⁩",
+        "translation_es": "el reloj / la hora",
+        "example_sentence_de": "Es ist acht Uhr.",
+        "example_sentence_en": "It is eight o'clock.",
+        "example_sentence_ar": "⁦الساعة الثامنة.⁩",
+        "example_sentence_es": "Son las ocho.",
+        "sentence_en": "It is eight o'clock.",
+        "sentence_ar": "⁦الساعة الثامنة.⁩",
+        "sentence_es": "Son las ocho."
+      }
+    },
+    {
+      "id": "card_a1_10801_2",
+      "lesson_id": 10801,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Stunde",
+      "data_json": {
+        "chunk_de": "die Stunde",
+        "translation_en": "hour",
+        "translation_ar": "⁦ساعة زمنية⁩",
+        "translation_es": "la hora",
+        "example_sentence_de": "Der Kurs dauert eine Stunde.",
+        "example_sentence_en": "The course lasts one hour.",
+        "example_sentence_ar": "⁦الدورة تستغرق ساعة واحدة.⁩",
+        "example_sentence_es": "El curso dura una hora.",
+        "sentence_en": "The course lasts one hour.",
+        "sentence_ar": "⁦الدورة تستغرق ساعة واحدة.⁩",
+        "sentence_es": "El curso dura una hora."
+      }
+    },
+    {
+      "id": "card_a1_10801_3",
+      "lesson_id": 10801,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "spät",
+      "data_json": {
+        "chunk_de": "spät",
+        "translation_en": "late",
+        "translation_ar": "⁦متأخر⁩",
+        "translation_es": "tarde",
+        "example_sentence_de": "Wie spät ist es, bitte?",
+        "example_sentence_en": "What time is it, please?",
+        "example_sentence_ar": "⁦كم الساعة من فضلك؟⁩",
+        "example_sentence_es": "¿Qué hora es, por favor?",
+        "sentence_en": "What time is it, please?",
+        "sentence_ar": "⁦كم الساعة من فضلك؟⁩",
+        "sentence_es": "¿Qué hora es, por favor?"
+      }
+    },
+    {
+      "id": "card_a1_10801_4",
+      "lesson_id": 10801,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "der Morgen / der Abend",
+      "data_json": {
+        "chunk_de": "der Morgen / der Abend",
+        "translation_en": "morning / evening",
+        "translation_ar": "⁦الصباح / المساء⁩",
+        "translation_es": "la mañana / la tarde",
+        "example_sentence_de": "Am Abend lese ich ein Buch.",
+        "example_sentence_en": "In the evening I read a book.",
+        "example_sentence_ar": "⁦في المساء أقرأ كتاباً.⁩",
+        "example_sentence_es": "Por la tarde leo un libro.",
+        "sentence_en": "In the evening I read a book.",
+        "sentence_ar": "⁦في المساء أقرأ كتاباً.⁩",
+        "sentence_es": "Por la tarde leo un libro."
+      }
+    },
+    {
+      "id": "card_a1_10802_1",
+      "lesson_id": 10802,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "aufstehen",
+      "data_json": {
+        "chunk_de": "aufstehen",
+        "translation_en": "to get up",
+        "translation_ar": "⁦يستيقظ⁩",
+        "translation_es": "levantarse",
+        "example_sentence_de": "Ich stehe um sieben Uhr auf.",
+        "example_sentence_en": "I get up at seven o'clock.",
+        "example_sentence_ar": "⁦أستيقظ في الساعة السابعة.⁩",
+        "example_sentence_es": "Me levanto a las siete.",
+        "sentence_en": "I get up at seven o'clock.",
+        "sentence_ar": "⁦أستيقظ في الساعة السابعة.⁩",
+        "sentence_es": "Me levanto a las siete."
+      }
+    },
+    {
+      "id": "card_a1_10802_2",
+      "lesson_id": 10802,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "anfangen",
+      "data_json": {
+        "chunk_de": "anfangen",
+        "translation_en": "to start / begin",
+        "translation_ar": "⁦يبدأ⁩",
+        "translation_es": "empezar",
+        "example_sentence_de": "Der Kurs fängt um 9 Uhr an.",
+        "example_sentence_en": "The course starts at 9 o'clock.",
+        "example_sentence_ar": "⁦تبدأ الدورة في الساعة التاسعة.⁩",
+        "example_sentence_es": "El curso empieza a las 9.",
+        "sentence_en": "The course starts at 9 o'clock.",
+        "sentence_ar": "⁦تبدأ الدورة في الساعة التاسعة.⁩",
+        "sentence_es": "El curso empieza a las 9."
+      }
+    },
+    {
+      "id": "card_a1_10802_3",
+      "lesson_id": 10802,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "schlafen",
+      "data_json": {
+        "chunk_de": "schlafen",
+        "translation_en": "to sleep",
+        "translation_ar": "⁦ينام⁩",
+        "translation_es": "dormir",
+        "example_sentence_de": "Ich schlafe acht Stunden.",
+        "example_sentence_en": "I sleep eight hours.",
+        "example_sentence_ar": "⁦أنام ثماني ساعات.⁩",
+        "example_sentence_es": "Duermo ocho horas.",
+        "sentence_en": "I sleep eight hours.",
+        "sentence_ar": "⁦أنام ثماني ساعات.⁩",
+        "sentence_es": "Duermo ocho horas."
+      }
+    },
+    {
+      "id": "card_a1_10802_4",
+      "lesson_id": 10802,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "der Termin",
+      "data_json": {
+        "chunk_de": "der Termin",
+        "translation_en": "appointment",
+        "translation_ar": "⁦الموعد⁩",
+        "translation_es": "la cita",
+        "example_sentence_de": "Ich habe heute einen Termin beim Arzt.",
+        "example_sentence_en": "I have a doctor's appointment today.",
+        "example_sentence_ar": "⁦لدي موعد عند الطبيب اليوم.⁩",
+        "example_sentence_es": "Hoy tengo cita con el médico.",
+        "sentence_en": "I have a doctor's appointment today.",
+        "sentence_ar": "⁦لدي موعد عند الطبيب اليوم.⁩",
+        "sentence_es": "Hoy tengo cita con el médico."
+      }
+    },
+    {
+      "id": "card_a1_10901_1",
+      "lesson_id": 10901,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Beruf",
+      "data_json": {
+        "chunk_de": "der Beruf",
+        "translation_en": "profession / job",
+        "translation_ar": "⁦المهنة⁩",
+        "translation_es": "la profesión",
+        "example_sentence_de": "Was ist Ihr Beruf?",
+        "example_sentence_en": "What is your profession?",
+        "example_sentence_ar": "⁦ما هي مهنتك؟⁩",
+        "example_sentence_es": "¿Cuál es su profesión?",
+        "sentence_en": "What is your profession?",
+        "sentence_ar": "⁦ما هي مهنتك؟⁩",
+        "sentence_es": "¿Cuál es su profesión?"
+      }
+    },
+    {
+      "id": "card_a1_10901_2",
+      "lesson_id": 10901,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "der Lehrer / die Lehrerin",
+      "data_json": {
+        "chunk_de": "der Lehrer / die Lehrerin",
+        "translation_en": "teacher",
+        "translation_ar": "⁦المعلم / المعلمة⁩",
+        "translation_es": "el profesor / la profesora",
+        "example_sentence_de": "Sie arbeitet als Lehrerin.",
+        "example_sentence_en": "She works as a teacher.",
+        "example_sentence_ar": "⁦هي تعمل كمعلمة.⁩",
+        "example_sentence_es": "Ella trabaja como profesora.",
+        "sentence_en": "She works as a teacher.",
+        "sentence_ar": "⁦هي تعمل كمعلمة.⁩",
+        "sentence_es": "Ella trabaja como profesora."
+      }
+    },
+    {
+      "id": "card_a1_10901_3",
+      "lesson_id": 10901,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "der Arzt / die Ärztin",
+      "data_json": {
+        "chunk_de": "der Arzt / die Ärztin",
+        "translation_en": "doctor",
+        "translation_ar": "⁦الطبيب / الطبيبة⁩",
+        "translation_es": "el médico / la médica",
+        "example_sentence_de": "Mein Onkel ist Arzt.",
+        "example_sentence_en": "My uncle is a doctor.",
+        "example_sentence_ar": "⁦عمي طبيب.⁩",
+        "example_sentence_es": "Mi tío es médico.",
+        "sentence_en": "My uncle is a doctor.",
+        "sentence_ar": "⁦عمي طبيب.⁩",
+        "sentence_es": "Mi tío es médico."
+      }
+    },
+    {
+      "id": "card_a1_10901_4",
+      "lesson_id": 10901,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "das Büro",
+      "data_json": {
+        "chunk_de": "das Büro",
+        "translation_en": "office",
+        "translation_ar": "⁦المكتب⁩",
+        "translation_es": "la oficina",
+        "example_sentence_de": "Ich arbeite im Büro.",
+        "example_sentence_en": "I work in the office.",
+        "example_sentence_ar": "⁦أعمل في المكتب.⁩",
+        "example_sentence_es": "Trabajo en la oficina.",
+        "sentence_en": "I work in the office.",
+        "sentence_ar": "⁦أعمل في المكتب.⁩",
+        "sentence_es": "Trabajo en la oficina."
+      }
+    },
+    {
+      "id": "card_a1_10902_1",
+      "lesson_id": 10902,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "die Schule",
+      "data_json": {
+        "chunk_de": "die Schule",
+        "translation_en": "school",
+        "translation_ar": "⁦المدرسة⁩",
+        "translation_es": "la escuela",
+        "example_sentence_de": "Die Kinder gehen in die Schule.",
+        "example_sentence_en": "The children go to school.",
+        "example_sentence_ar": "⁦الأطفال يذهبون إلى المدرسة.⁩",
+        "example_sentence_es": "Los niños van a la escuela.",
+        "sentence_en": "The children go to school.",
+        "sentence_ar": "⁦الأطفال يذهبون إلى المدرسة.⁩",
+        "sentence_es": "Los niños van a la escuela."
+      }
+    },
+    {
+      "id": "card_a1_10902_2",
+      "lesson_id": 10902,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "das Studium",
+      "data_json": {
+        "chunk_de": "das Studium",
+        "translation_en": "university studies",
+        "translation_ar": "⁦الدراسة الجامعية⁩",
+        "translation_es": "los estudios",
+        "example_sentence_de": "Das Studium dauert drei Jahre.",
+        "example_sentence_en": "The studies last three years.",
+        "example_sentence_ar": "⁦الدراسة تستغرق ثلاث سنوات.⁩",
+        "example_sentence_es": "Los estudios duran tres años.",
+        "sentence_en": "The studies last three years.",
+        "sentence_ar": "⁦الدراسة تستغرق ثلاث سنوات.⁩",
+        "sentence_es": "Los estudios duran tres años."
+      }
+    },
+    {
+      "id": "card_a1_10902_3",
+      "lesson_id": 10902,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "die Ausbildung",
+      "data_json": {
+        "chunk_de": "die Ausbildung",
+        "translation_en": "vocational training",
+        "translation_ar": "⁦التدريب المهني⁩",
+        "translation_es": "la formación profesional",
+        "example_sentence_de": "Er macht eine Ausbildung als Mechaniker.",
+        "example_sentence_en": "He is doing vocational training as a mechanic.",
+        "example_sentence_ar": "⁦هو يقوم بتدريب مهني كميكانيكي.⁩",
+        "example_sentence_es": "Hace formación profesional como mecánico.",
+        "sentence_en": "He is doing vocational training as a mechanic.",
+        "sentence_ar": "⁦هو يقوم بتدريب مهني كميكانيكي.⁩",
+        "sentence_es": "Hace formación profesional como mecánico."
+      }
+    },
+    {
+      "id": "card_a1_10902_4",
+      "lesson_id": 10902,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "lernen",
+      "data_json": {
+        "chunk_de": "lernen",
+        "translation_en": "to learn / study",
+        "translation_ar": "⁦يتعلم⁩",
+        "translation_es": "aprender / estudiar",
+        "example_sentence_de": "Wir lernen jeden Tag Deutsch.",
+        "example_sentence_en": "We learn German every day.",
+        "example_sentence_ar": "⁦نتعلم الألمانية كل يوم.⁩",
+        "example_sentence_es": "Aprendemos alemán cada día.",
+        "sentence_en": "We learn German every day.",
+        "sentence_ar": "⁦نتعلم الألمانية كل يوم.⁩",
+        "sentence_es": "Aprendemos alemán cada día."
+      }
+    },
+    {
+      "id": "card_a1_11001_1",
+      "lesson_id": 11001,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "die Kleidung",
+      "data_json": {
+        "chunk_de": "die Kleidung",
+        "translation_en": "clothing",
+        "translation_ar": "⁦الملابس⁩",
+        "translation_es": "la ropa",
+        "example_sentence_de": "Wir kaufen neue Kleidung.",
+        "example_sentence_en": "We buy new clothes.",
+        "example_sentence_ar": "⁦نشتري ملابس جديدة.⁩",
+        "example_sentence_es": "Compramos ropa nueva.",
+        "sentence_en": "We buy new clothes.",
+        "sentence_ar": "⁦نشتري ملابس جديدة.⁩",
+        "sentence_es": "Compramos ropa nueva."
+      }
+    },
+    {
+      "id": "card_a1_11001_2",
+      "lesson_id": 11001,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Farbe",
+      "data_json": {
+        "chunk_de": "die Farbe",
+        "translation_en": "color",
+        "translation_ar": "⁦اللون⁩",
+        "translation_es": "el color",
+        "example_sentence_de": "Welche Farbe möchten Sie?",
+        "example_sentence_en": "Which color would you like?",
+        "example_sentence_ar": "⁦أي لون تفضل؟⁩",
+        "example_sentence_es": "¿Qué color prefiere?",
+        "sentence_en": "Which color would you like?",
+        "sentence_ar": "⁦أي لون تفضل؟⁩",
+        "sentence_es": "¿Qué color prefiere?"
+      }
+    },
+    {
+      "id": "card_a1_11001_3",
+      "lesson_id": 11001,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "die Größe",
+      "data_json": {
+        "chunk_de": "die Größe",
+        "translation_en": "size",
+        "translation_ar": "⁦المقاس⁩",
+        "translation_es": "la talla",
+        "example_sentence_de": "Haben Sie das in Größe M?",
+        "example_sentence_en": "Do you have this in size M?",
+        "example_sentence_ar": "⁦هل لديكم هذا بمقاس M؟⁩",
+        "example_sentence_es": "¿Tienen esto en talla M?",
+        "sentence_en": "Do you have this in size M?",
+        "sentence_ar": "⁦هل لديكم هذا بمقاس M؟⁩",
+        "sentence_es": "¿Tienen esto en talla M?"
+      }
+    },
+    {
+      "id": "card_a1_11001_4",
+      "lesson_id": 11001,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "die Tasche",
+      "data_json": {
+        "chunk_de": "die Tasche",
+        "translation_en": "bag",
+        "translation_ar": "⁦الحقيبة⁩",
+        "translation_es": "el bolso / la bolsa",
+        "example_sentence_de": "Die Tasche kostet 25 Euro.",
+        "example_sentence_en": "The bag costs 25 euros.",
+        "example_sentence_ar": "⁦الحقيبة تكلف 25 يورو.⁩",
+        "example_sentence_es": "El bolso cuesta 25 euros.",
+        "sentence_en": "The bag costs 25 euros.",
+        "sentence_ar": "⁦الحقيبة تكلف 25 يورو.⁩",
+        "sentence_es": "El bolso cuesta 25 euros."
+      }
+    },
+    {
+      "id": "card_a1_11002_1",
+      "lesson_id": 11002,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Preis",
+      "data_json": {
+        "chunk_de": "der Preis",
+        "translation_en": "price",
+        "translation_ar": "⁦السعر⁩",
+        "translation_es": "el precio",
+        "example_sentence_de": "Der Preis ist sehr gut.",
+        "example_sentence_en": "The price is very good.",
+        "example_sentence_ar": "⁦السعر جيد جداً.⁩",
+        "example_sentence_es": "El precio es muy bueno.",
+        "sentence_en": "The price is very good.",
+        "sentence_ar": "⁦السعر جيد جداً.⁩",
+        "sentence_es": "El precio es muy bueno."
+      }
+    },
+    {
+      "id": "card_a1_11002_2",
+      "lesson_id": 11002,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "das Geld",
+      "data_json": {
+        "chunk_de": "das Geld",
+        "translation_en": "money",
+        "translation_ar": "⁦المال⁩",
+        "translation_es": "el dinero",
+        "example_sentence_de": "Ich habe genug Geld dabei.",
+        "example_sentence_en": "I have enough money with me.",
+        "example_sentence_ar": "⁦معي مال كافٍ.⁩",
+        "example_sentence_es": "Llevo suficiente dinero.",
+        "sentence_en": "I have enough money with me.",
+        "sentence_ar": "⁦معي مال كافٍ.⁩",
+        "sentence_es": "Llevo suficiente dinero."
+      }
+    },
+    {
+      "id": "card_a1_11002_3",
+      "lesson_id": 11002,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "die Kasse",
+      "data_json": {
+        "chunk_de": "die Kasse",
+        "translation_en": "checkout / cash register",
+        "translation_ar": "⁦الصندوق⁩",
+        "translation_es": "la caja",
+        "example_sentence_de": "Bitte zahlen Sie an der Kasse.",
+        "example_sentence_en": "Please pay at the checkout.",
+        "example_sentence_ar": "⁦يرجى الدفع عند الصندوق.⁩",
+        "example_sentence_es": "Por favor pague en la caja.",
+        "sentence_en": "Please pay at the checkout.",
+        "sentence_ar": "⁦يرجى الدفع عند الصندوق.⁩",
+        "sentence_es": "Por favor pague en la caja."
+      }
+    },
+    {
+      "id": "card_a1_11002_4",
+      "lesson_id": 11002,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "teuer / billig",
+      "data_json": {
+        "chunk_de": "teuer / billig",
+        "translation_en": "expensive / cheap",
+        "translation_ar": "⁦غالي / رخيص⁩",
+        "translation_es": "caro / barato",
+        "example_sentence_de": "Der Mantel ist zu teuer.",
+        "example_sentence_en": "The coat is too expensive.",
+        "example_sentence_ar": "⁦المعطف غالي جداً.⁩",
+        "example_sentence_es": "El abrigo es demasiado caro.",
+        "sentence_en": "The coat is too expensive.",
+        "sentence_ar": "⁦المعطف غالي جداً.⁩",
+        "sentence_es": "El abrigo es demasiado caro."
+      }
+    },
+    {
+      "id": "card_a1_11101_1",
+      "lesson_id": 11101,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Kopf",
+      "data_json": {
+        "chunk_de": "der Kopf",
+        "translation_en": "head",
+        "translation_ar": "⁦الرأس⁩",
+        "translation_es": "la cabeza",
+        "example_sentence_de": "Mein Kopf tut weh.",
+        "example_sentence_en": "My head hurts.",
+        "example_sentence_ar": "⁦رأسي يؤلمني.⁩",
+        "example_sentence_es": "Me duele la cabeza.",
+        "sentence_en": "My head hurts.",
+        "sentence_ar": "⁦رأسي يؤلمني.⁩",
+        "sentence_es": "Me duele la cabeza."
+      }
+    },
+    {
+      "id": "card_a1_11101_2",
+      "lesson_id": 11101,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "das Auge",
+      "data_json": {
+        "chunk_de": "das Auge",
+        "translation_en": "eye",
+        "translation_ar": "⁦العين⁩",
+        "translation_es": "el ojo",
+        "example_sentence_de": "Meine Augen tun weh.",
+        "example_sentence_en": "My eyes hurt.",
+        "example_sentence_ar": "⁦عيناي تؤلمانني.⁩",
+        "example_sentence_es": "Me duelen los ojos.",
+        "sentence_en": "My eyes hurt.",
+        "sentence_ar": "⁦عيناي تؤلمانني.⁩",
+        "sentence_es": "Me duelen los ojos."
+      }
+    },
+    {
+      "id": "card_a1_11101_3",
+      "lesson_id": 11101,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "der Bauch",
+      "data_json": {
+        "chunk_de": "der Bauch",
+        "translation_en": "stomach / belly",
+        "translation_ar": "⁦البطن⁩",
+        "translation_es": "el estómago",
+        "example_sentence_de": "Ich habe Bauchschmerzen.",
+        "example_sentence_en": "I have a stomachache.",
+        "example_sentence_ar": "⁦لدي ألم في البطن.⁩",
+        "example_sentence_es": "Me duele el estómago.",
+        "sentence_en": "I have a stomachache.",
+        "sentence_ar": "⁦لدي ألم في البطن.⁩",
+        "sentence_es": "Me duele el estómago."
+      }
+    },
+    {
+      "id": "card_a1_11101_4",
+      "lesson_id": 11101,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "die Hand",
+      "data_json": {
+        "chunk_de": "die Hand",
+        "translation_en": "hand",
+        "translation_ar": "⁦اليد⁩",
+        "translation_es": "la mano",
+        "example_sentence_de": "Wasch dir bitte die Hände!",
+        "example_sentence_en": "Please wash your hands!",
+        "example_sentence_ar": "⁦اغسل يديك من فضلك!⁩",
+        "example_sentence_es": "¡Lávate las manos, por favor!",
+        "sentence_en": "Please wash your hands!",
+        "sentence_ar": "⁦اغسل يديك من فضلك!⁩",
+        "sentence_es": "¡Lávate las manos, por favor!"
+      }
+    },
+    {
+      "id": "card_a1_11102_1",
+      "lesson_id": 11102,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "die Apotheke",
+      "data_json": {
+        "chunk_de": "die Apotheke",
+        "translation_en": "pharmacy",
+        "translation_ar": "⁦الصيدلية⁩",
+        "translation_es": "la farmacia",
+        "example_sentence_de": "Die Apotheke ist gleich um die Ecke.",
+        "example_sentence_en": "The pharmacy is right around the corner.",
+        "example_sentence_ar": "⁦الصيدلية عند الزاوية مباشرة.⁩",
+        "example_sentence_es": "La farmacia está a la vuelta de la esquina.",
+        "sentence_en": "The pharmacy is right around the corner.",
+        "sentence_ar": "⁦الصيدلية عند الزاوية مباشرة.⁩",
+        "sentence_es": "La farmacia está a la vuelta de la esquina."
+      }
+    },
+    {
+      "id": "card_a1_11102_2",
+      "lesson_id": 11102,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "das Medikament",
+      "data_json": {
+        "chunk_de": "das Medikament",
+        "translation_en": "medication",
+        "translation_ar": "⁦الدواء⁩",
+        "translation_es": "el medicamento",
+        "example_sentence_de": "Nehmen Sie dieses Medikament dreimal täglich.",
+        "example_sentence_en": "Take this medication three times a day.",
+        "example_sentence_ar": "⁦تناول هذا الدواء ثلاث مرات يومياً.⁩",
+        "example_sentence_es": "Tome este medicamento tres veces al día.",
+        "sentence_en": "Take this medication three times a day.",
+        "sentence_ar": "⁦تناول هذا الدواء ثلاث مرات يومياً.⁩",
+        "sentence_es": "Tome este medicamento tres veces al día."
+      }
+    },
+    {
+      "id": "card_a1_11102_3",
+      "lesson_id": 11102,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "das Rezept",
+      "data_json": {
+        "chunk_de": "das Rezept",
+        "translation_en": "prescription",
+        "translation_ar": "⁦الوصفة الطبية⁩",
+        "translation_es": "la receta",
+        "example_sentence_de": "Hier ist Ihr Rezept.",
+        "example_sentence_en": "Here is your prescription.",
+        "example_sentence_ar": "⁦تفضل وصفتك الطبية.⁩",
+        "example_sentence_es": "Aquí tiene su receta.",
+        "sentence_en": "Here is your prescription.",
+        "sentence_ar": "⁦تفضل وصفتك الطبية.⁩",
+        "sentence_es": "Aquí tiene su receta."
+      }
+    },
+    {
+      "id": "card_a1_11102_4",
+      "lesson_id": 11102,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "das Krankenhaus",
+      "data_json": {
+        "chunk_de": "das Krankenhaus",
+        "translation_en": "hospital",
+        "translation_ar": "⁦المستشفى⁩",
+        "translation_es": "el hospital",
+        "example_sentence_de": "Er liegt im Krankenhaus.",
+        "example_sentence_en": "He is in the hospital.",
+        "example_sentence_ar": "⁦هو في المستشفى.⁩",
+        "example_sentence_es": "Él está en el hospital.",
+        "sentence_en": "He is in the hospital.",
+        "sentence_ar": "⁦هو في المستشفى.⁩",
+        "sentence_es": "Él está en el hospital."
+      }
+    },
+    {
+      "id": "card_a1_11201_1",
+      "lesson_id": 11201,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "das Wetter",
+      "data_json": {
+        "chunk_de": "das Wetter",
+        "translation_en": "weather",
+        "translation_ar": "⁦الطقس⁩",
+        "translation_es": "el tiempo",
+        "example_sentence_de": "Das Wetter ist heute wunderschön.",
+        "example_sentence_en": "The weather is wonderful today.",
+        "example_sentence_ar": "⁦الطقس رائع اليوم.⁩",
+        "example_sentence_es": "El tiempo está precioso hoy.",
+        "sentence_en": "The weather is wonderful today.",
+        "sentence_ar": "⁦الطقس رائع اليوم.⁩",
+        "sentence_es": "El tiempo está precioso hoy."
+      }
+    },
+    {
+      "id": "card_a1_11201_2",
+      "lesson_id": 11201,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Sonne",
+      "data_json": {
+        "chunk_de": "die Sonne",
+        "translation_en": "sun",
+        "translation_ar": "⁦الشمس⁩",
+        "translation_es": "el sol",
+        "example_sentence_de": "Heute scheint die Sonne.",
+        "example_sentence_en": "Today the sun is shining.",
+        "example_sentence_ar": "⁦اليوم تشرق الشمس.⁩",
+        "example_sentence_es": "Hoy brilla el sol.",
+        "sentence_en": "Today the sun is shining.",
+        "sentence_ar": "⁦اليوم تشرق الشمس.⁩",
+        "sentence_es": "Hoy brilla el sol."
+      }
+    },
+    {
+      "id": "card_a1_11201_3",
+      "lesson_id": 11201,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "der Regen",
+      "data_json": {
+        "chunk_de": "der Regen",
+        "translation_en": "rain",
+        "translation_ar": "⁦المطر⁩",
+        "translation_es": "la lluvia",
+        "example_sentence_de": "Es regnet den ganzen Tag.",
+        "example_sentence_en": "It is raining all day.",
+        "example_sentence_ar": "⁦إنها تمطر طوال اليوم.⁩",
+        "example_sentence_es": "Llueve todo el día.",
+        "sentence_en": "It is raining all day.",
+        "sentence_ar": "⁦إنها تمطر طوال اليوم.⁩",
+        "sentence_es": "Llueve todo el día."
+      }
+    },
+    {
+      "id": "card_a1_11201_4",
+      "lesson_id": 11201,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "der Schnee",
+      "data_json": {
+        "chunk_de": "der Schnee",
+        "translation_en": "snow",
+        "translation_ar": "⁦الثلج⁩",
+        "translation_es": "la nieve",
+        "example_sentence_de": "Im Januar gibt es viel Schnee.",
+        "example_sentence_en": "In January there is a lot of snow.",
+        "example_sentence_ar": "⁦في يناير يوجد الكثير من الثلج.⁩",
+        "example_sentence_es": "En enero hay mucha nieve.",
+        "sentence_en": "In January there is a lot of snow.",
+        "sentence_ar": "⁦في يناير يوجد الكثير من الثلج.⁩",
+        "sentence_es": "En enero hay mucha nieve."
+      }
+    },
+    {
+      "id": "card_a1_11202_1",
+      "lesson_id": 11202,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Frühling",
+      "data_json": {
+        "chunk_de": "der Frühling",
+        "translation_en": "spring",
+        "translation_ar": "⁦الربيع⁩",
+        "translation_es": "la primavera",
+        "example_sentence_de": "Meine Lieblingsjahreszeit ist der Frühling.",
+        "example_sentence_en": "My favorite season is spring.",
+        "example_sentence_ar": "⁦فصلي المفضل هو الربيع.⁩",
+        "example_sentence_es": "Mi estación favorita es la primavera.",
+        "sentence_en": "My favorite season is spring.",
+        "sentence_ar": "⁦فصلي المفضل هو الربيع.⁩",
+        "sentence_es": "Mi estación favorita es la primavera."
+      }
+    },
+    {
+      "id": "card_a1_11202_2",
+      "lesson_id": 11202,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "der Sommer",
+      "data_json": {
+        "chunk_de": "der Sommer",
+        "translation_en": "summer",
+        "translation_ar": "⁦الصيف⁩",
+        "translation_es": "el verano",
+        "example_sentence_de": "Im Sommer ist es warm.",
+        "example_sentence_en": "In summer it is warm.",
+        "example_sentence_ar": "⁦في الصيف يكون الجو دافئاً.⁩",
+        "example_sentence_es": "En verano hace calor.",
+        "sentence_en": "In summer it is warm.",
+        "sentence_ar": "⁦في الصيف يكون الجو دافئاً.⁩",
+        "sentence_es": "En verano hace calor."
+      }
+    },
+    {
+      "id": "card_a1_11202_3",
+      "lesson_id": 11202,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "der Herbst",
+      "data_json": {
+        "chunk_de": "der Herbst",
+        "translation_en": "autumn / fall",
+        "translation_ar": "⁦الخريف⁩",
+        "translation_es": "el otoño",
+        "example_sentence_de": "Im Herbst wird es windig.",
+        "example_sentence_en": "In autumn it gets windy.",
+        "example_sentence_ar": "⁦في الخريف يصبح الجو عاصفاً.⁩",
+        "example_sentence_es": "En otoño hace viento.",
+        "sentence_en": "In autumn it gets windy.",
+        "sentence_ar": "⁦في الخريف يصبح الجو عاصفاً.⁩",
+        "sentence_es": "En otoño hace viento."
+      }
+    },
+    {
+      "id": "card_a1_11202_4",
+      "lesson_id": 11202,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "der Winter",
+      "data_json": {
+        "chunk_de": "der Winter",
+        "translation_en": "winter",
+        "translation_ar": "⁦الشتاء⁩",
+        "translation_es": "el invierno",
+        "example_sentence_de": "Im Winter schneit es oft.",
+        "example_sentence_en": "In winter it often snows.",
+        "example_sentence_ar": "⁦في الشتاء تثلج غالباً.⁩",
+        "example_sentence_es": "En invierno nieva a menudo.",
+        "sentence_en": "In winter it often snows.",
+        "sentence_ar": "⁦في الشتاء تثلج غالباً.⁩",
+        "sentence_es": "En invierno nieva a menudo."
+      }
+    },
+    {
+      "id": "card_a1_11301_1",
+      "lesson_id": 11301,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Bahnhof",
+      "data_json": {
+        "chunk_de": "der Bahnhof",
+        "translation_en": "train station",
+        "translation_ar": "⁦محطة القطار⁩",
+        "translation_es": "la estación de tren",
+        "example_sentence_de": "Entschuldigung, wo ist der Bahnhof?",
+        "example_sentence_en": "Excuse me, where is the train station?",
+        "example_sentence_ar": "⁦عفواً، أين محطة القطار؟⁩",
+        "example_sentence_es": "Disculpe, ¿dónde está la estación de tren?",
+        "sentence_en": "Excuse me, where is the train station?",
+        "sentence_ar": "⁦عفواً، أين محطة القطار؟⁩",
+        "sentence_es": "Disculpe, ¿dónde está la estación de tren?"
+      }
+    },
+    {
+      "id": "card_a1_11301_2",
+      "lesson_id": 11301,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "der Zug",
+      "data_json": {
+        "chunk_de": "der Zug",
+        "translation_en": "train",
+        "translation_ar": "⁦القطار⁩",
+        "translation_es": "el tren",
+        "example_sentence_de": "Der Zug fährt von Gleis 4 ab.",
+        "example_sentence_en": "The train departs from platform 4.",
+        "example_sentence_ar": "⁦ينطلق القطار من الرصيف 4.⁩",
+        "example_sentence_es": "El tren sale de la vía 4.",
+        "sentence_en": "The train departs from platform 4.",
+        "sentence_ar": "⁦ينطلق القطار من الرصيف 4.⁩",
+        "sentence_es": "El tren sale de la vía 4."
+      }
+    },
+    {
+      "id": "card_a1_11301_3",
+      "lesson_id": 11301,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "die Fahrkarte",
+      "data_json": {
+        "chunk_de": "die Fahrkarte",
+        "translation_en": "ticket",
+        "translation_ar": "⁦التذكرة⁩",
+        "translation_es": "el billete",
+        "example_sentence_de": "Eine Fahrkarte nach Hamburg, bitte.",
+        "example_sentence_en": "One ticket to Hamburg, please.",
+        "example_sentence_ar": "⁦تذكرة إلى هامبورغ من فضلك.⁩",
+        "example_sentence_es": "Un billete a Hamburgo, por favor.",
+        "sentence_en": "One ticket to Hamburg, please.",
+        "sentence_ar": "⁦تذكرة إلى هامبورغ من فضلك.⁩",
+        "sentence_es": "Un billete a Hamburgo, por favor."
+      }
+    },
+    {
+      "id": "card_a1_11301_4",
+      "lesson_id": 11301,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "die Haltestelle",
+      "data_json": {
+        "chunk_de": "die Haltestelle",
+        "translation_en": "bus / tram stop",
+        "translation_ar": "⁦موقف الحافلة⁩",
+        "translation_es": "la parada",
+        "example_sentence_de": "Die Haltestelle ist dort drüben.",
+        "example_sentence_en": "The bus stop is over there.",
+        "example_sentence_ar": "⁦موقف الحافلة هناك.⁩",
+        "example_sentence_es": "La parada está allí.",
+        "sentence_en": "The bus stop is over there.",
+        "sentence_ar": "⁦موقف الحافلة هناك.⁩",
+        "sentence_es": "La parada está allí."
+      }
+    },
+    {
+      "id": "card_a1_11302_1",
+      "lesson_id": 11302,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "geradeaus",
+      "data_json": {
+        "chunk_de": "geradeaus",
+        "translation_en": "straight ahead",
+        "translation_ar": "⁦مباشرة للأمام⁩",
+        "translation_es": "todo recto",
+        "example_sentence_de": "Gehen Sie immer geradeaus.",
+        "example_sentence_en": "Keep going straight ahead.",
+        "example_sentence_ar": "⁦امشِ للأمام دائماً.⁩",
+        "example_sentence_es": "Siga todo recto.",
+        "sentence_en": "Keep going straight ahead.",
+        "sentence_ar": "⁦امشِ للأمام دائماً.⁩",
+        "sentence_es": "Siga todo recto."
+      }
+    },
+    {
+      "id": "card_a1_11302_2",
+      "lesson_id": 11302,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "links / rechts",
+      "data_json": {
+        "chunk_de": "links / rechts",
+        "translation_en": "left / right",
+        "translation_ar": "⁦يسار / يمين⁩",
+        "translation_es": "izquierda / derecha",
+        "example_sentence_de": "Biegen Sie an der Ampel links ab.",
+        "example_sentence_en": "Turn left at the traffic light.",
+        "example_sentence_ar": "⁦انعطف يساراً عند الإشارة.⁩",
+        "example_sentence_es": "Gire a la izquierda en el semáforo.",
+        "sentence_en": "Turn left at the traffic light.",
+        "sentence_ar": "⁦انعطف يساراً عند الإشارة.⁩",
+        "sentence_es": "Gire a la izquierda en el semáforo."
+      }
+    },
+    {
+      "id": "card_a1_11302_3",
+      "lesson_id": 11302,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "die Ampel",
+      "data_json": {
+        "chunk_de": "die Ampel",
+        "translation_en": "traffic light",
+        "translation_ar": "⁦إشارة المرور⁩",
+        "translation_es": "el semáforo",
+        "example_sentence_de": "Gehen Sie bis zur Ampel.",
+        "example_sentence_en": "Go up to the traffic light.",
+        "example_sentence_ar": "⁦اذهب حتى إشارة المرور.⁩",
+        "example_sentence_es": "Vaya hasta el semáforo.",
+        "sentence_en": "Go up to the traffic light.",
+        "sentence_ar": "⁦اذهب حتى إشارة المرور.⁩",
+        "sentence_es": "Vaya hasta el semáforo."
+      }
+    },
+    {
+      "id": "card_a1_11302_4",
+      "lesson_id": 11302,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "die Ecke",
+      "data_json": {
+        "chunk_de": "die Ecke",
+        "translation_en": "corner",
+        "translation_ar": "⁦الزاوية⁩",
+        "translation_es": "la esquina",
+        "example_sentence_de": "Die Bank ist an der Ecke.",
+        "example_sentence_en": "The bank is on the corner.",
+        "example_sentence_ar": "⁦البنك عند الزاوية.⁩",
+        "example_sentence_es": "El banco está en la esquina.",
+        "sentence_en": "The bank is on the corner.",
+        "sentence_ar": "⁦البنك عند الزاوية.⁩",
+        "sentence_es": "El banco está en la esquina."
+      }
+    },
+    {
+      "id": "card_a1_11401_1",
+      "lesson_id": 11401,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "die Prüfung",
+      "data_json": {
+        "chunk_de": "die Prüfung",
+        "translation_en": "exam / test",
+        "translation_ar": "⁦الامتحان⁩",
+        "translation_es": "el examen",
+        "example_sentence_de": "Morgen habe ich die A1-Prüfung.",
+        "example_sentence_en": "Tomorrow I have the A1 exam.",
+        "example_sentence_ar": "⁦غداً لدي امتحان A1.⁩",
+        "example_sentence_es": "Mañana tengo el examen A1.",
+        "sentence_en": "Tomorrow I have the A1 exam.",
+        "sentence_ar": "⁦غداً لدي امتحان A1.⁩",
+        "sentence_es": "Mañana tengo el examen A1."
+      }
+    },
+    {
+      "id": "card_a1_11401_2",
+      "lesson_id": 11401,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "die Aufgabe",
+      "data_json": {
+        "chunk_de": "die Aufgabe",
+        "translation_en": "task / exercise",
+        "translation_ar": "⁦المهمة / التمرين⁩",
+        "translation_es": "la tarea / el ejercicio",
+        "example_sentence_de": "Lesen Sie bitte die Aufgabe genau.",
+        "example_sentence_en": "Please read the task carefully.",
+        "example_sentence_ar": "⁦اقرأ المهمة بدقة من فضلك.⁩",
+        "example_sentence_es": "Lea la tarea atentamente.",
+        "sentence_en": "Please read the task carefully.",
+        "sentence_ar": "⁦اقرأ المهمة بدقة من فضلك.⁩",
+        "sentence_es": "Lea la tarea atentamente."
+      }
+    },
+    {
+      "id": "card_a1_11401_3",
+      "lesson_id": 11401,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "die Antwort",
+      "data_json": {
+        "chunk_de": "die Antwort",
+        "translation_en": "answer",
+        "translation_ar": "⁦الإجابة⁩",
+        "translation_es": "la respuesta",
+        "example_sentence_de": "Welche Antwort ist richtig?",
+        "example_sentence_en": "Which answer is correct?",
+        "example_sentence_ar": "⁦أي إجابة صحيحة؟⁩",
+        "example_sentence_es": "¿Qué respuesta es correcta?",
+        "sentence_en": "Which answer is correct?",
+        "sentence_ar": "⁦أي إجابة صحيحة؟⁩",
+        "sentence_es": "¿Qué respuesta es correcta?"
+      }
+    },
+    {
+      "id": "card_a1_11401_4",
+      "lesson_id": 11401,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "wiederholen",
+      "data_json": {
+        "chunk_de": "wiederholen",
+        "translation_en": "to repeat",
+        "translation_ar": "⁦يكرر / يعيد⁩",
+        "translation_es": "repetir",
+        "example_sentence_de": "Können Sie das bitte wiederholen?",
+        "example_sentence_en": "Can you please repeat that?",
+        "example_sentence_ar": "⁦هل يمكنك تكرار ذلك من فضلك؟⁩",
+        "example_sentence_es": "¿Puede repetir eso, por favor?",
+        "sentence_en": "Can you please repeat that?",
+        "sentence_ar": "⁦هل يمكنك تكرار ذلك من فضلك؟⁩",
+        "sentence_es": "¿Puede repetir eso, por favor?"
+      }
+    },
+    {
+      "id": "card_a1_11402_1",
+      "lesson_id": 11402,
+      "card_type": "concept",
+      "sort_order": 1,
+      "custom_prompt_de": "der Wohnort",
+      "data_json": {
+        "chunk_de": "der Wohnort",
+        "translation_en": "place of residence",
+        "translation_ar": "⁦مكان السكن⁩",
+        "translation_es": "lugar de residencia",
+        "example_sentence_de": "Mein Wohnort ist Berlin.",
+        "example_sentence_en": "My place of residence is Berlin.",
+        "example_sentence_ar": "⁦مكان سكني هو برلين.⁩",
+        "example_sentence_es": "Mi lugar de residencia es Berlín.",
+        "sentence_en": "My place of residence is Berlin.",
+        "sentence_ar": "⁦مكان سكني هو برلين.⁩",
+        "sentence_es": "Mi lugar de residencia es Berlín."
+      }
+    },
+    {
+      "id": "card_a1_11402_2",
+      "lesson_id": 11402,
+      "card_type": "concept",
+      "sort_order": 2,
+      "custom_prompt_de": "das Geburtsdatum",
+      "data_json": {
+        "chunk_de": "das Geburtsdatum",
+        "translation_en": "date of birth",
+        "translation_ar": "⁦تاريخ الميلاد⁩",
+        "translation_es": "fecha de nacimiento",
+        "example_sentence_de": "Schreiben Sie Ihr Geburtsdatum ins Formular.",
+        "example_sentence_en": "Write your date of birth on the form.",
+        "example_sentence_ar": "⁦اكتب تاريخ ميلادك في الاستمارة.⁩",
+        "example_sentence_es": "Escriba su fecha de nacimiento en el formulario.",
+        "sentence_en": "Write your date of birth on the form.",
+        "sentence_ar": "⁦اكتب تاريخ ميلادك في الاستمارة.⁩",
+        "sentence_es": "Escriba su fecha de nacimiento en el formulario."
+      }
+    },
+    {
+      "id": "card_a1_11402_3",
+      "lesson_id": 11402,
+      "card_type": "concept",
+      "sort_order": 3,
+      "custom_prompt_de": "die Postleitzahl",
+      "data_json": {
+        "chunk_de": "die Postleitzahl",
+        "translation_en": "postal code",
+        "translation_ar": "⁦الرمز البريدي⁩",
+        "translation_es": "código postal",
+        "example_sentence_de": "Die Postleitzahl hat fünf Zahlen.",
+        "example_sentence_en": "The postal code has five digits.",
+        "example_sentence_ar": "⁦الرمز البريدي يتكون من خمسة أرقام.⁩",
+        "example_sentence_es": "El código postal tiene cinco dígitos.",
+        "sentence_en": "The postal code has five digits.",
+        "sentence_ar": "⁦الرمز البريدي يتكون من خمسة أرقام.⁩",
+        "sentence_es": "El código postal tiene cinco dígitos."
+      }
+    },
+    {
+      "id": "card_a1_11402_4",
+      "lesson_id": 11402,
+      "card_type": "concept",
+      "sort_order": 4,
+      "custom_prompt_de": "die Unterschrift",
+      "data_json": {
+        "chunk_de": "die Unterschrift",
+        "translation_en": "signature",
+        "translation_ar": "⁦التوقيع⁩",
+        "translation_es": "la firma",
+        "example_sentence_de": "Hier fehlt noch Ihre Unterschrift.",
+        "example_sentence_en": "Your signature is still missing here.",
+        "example_sentence_ar": "⁦لا يزال توقيعك ناقصاً هنا.⁩",
+        "example_sentence_es": "Aquí todavía falta su firma.",
+        "sentence_en": "Your signature is still missing here.",
+        "sentence_ar": "⁦لا يزال توقيعك ناقصاً هنا.⁩",
+        "sentence_es": "Aquí todavía falta su firma."
       }
     }
   ]

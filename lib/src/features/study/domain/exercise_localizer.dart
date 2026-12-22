@@ -710,7 +710,10 @@ class ExerciseLocalizer {
   /// German words with localized target-language translations).
   static bool shouldLocalizeOptionList(List<String> options) {
     if (options.isEmpty) return false;
-    return options.every((o) => _vocabularyMap.containsKey(o.trim().toLowerCase()));
+    return options.every((o) {
+      final k = o.trim().toLowerCase();
+      return _vocabularyMap.containsKey(k) || _dynamicVocabulary.containsKey(k);
+    });
   }
 
   /// Returns true if [exercise]'s options represent translatable target-language
@@ -725,11 +728,32 @@ class ExerciseLocalizer {
     return shouldLocalizeOptionList(opts);
   }
 
+  static final Map<String, ({String ar, String es})> _dynamicVocabulary = {};
+
+  /// Registers curriculum words at runtime so all A2/B1/B2 `match_pairs` options
+  /// localize dynamically into Arabic and Spanish without hardcoding.
+  static void registerVocabulary(Iterable<CurriculumWord> words) {
+    for (final w in words) {
+      final key = w.translationEn.trim().toLowerCase();
+      if (key.isEmpty) continue;
+      final ar = w.translationAr.trim();
+      final es = (w.translationEs ?? '').trim();
+      if (ar.isEmpty && es.isEmpty) continue;
+      _dynamicVocabulary.putIfAbsent(
+        key,
+        () => (
+          ar: ar.isNotEmpty ? ar : w.translationEn,
+          es: es.isNotEmpty ? es : w.translationEn,
+        ),
+      );
+    }
+  }
+
   /// Localizes an option for display in multiple-choice exercises
   static String localizeOption(String option, String languageCode) {
     if (languageCode == 'en') return option;
     final cleanKey = option.trim().toLowerCase();
-    final entry = _vocabularyMap[cleanKey];
+    final entry = _vocabularyMap[cleanKey] ?? _dynamicVocabulary[cleanKey];
     if (entry != null) {
       if (languageCode == 'ar') return entry.ar;
       if (languageCode == 'es') return entry.es;

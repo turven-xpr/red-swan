@@ -14159,6 +14159,4766 @@
       "provider": "google",
       "voice_id": "de-DE-Neural2-G",
       "bytes": 24384
+    },
+    "f1|Achtung an Gleis 2: Der ICE nach München fährt in wenigen Minuten ein.": {
+      "file": "f1/60e21d45c1539678.mp3",
+      "text": "Achtung an Gleis 2: Der ICE nach München fährt in wenigen Minuten ein.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 52224
+    },
+    "m1|Am Abend lese ich ein Buch.": {
+      "file": "m1/638a2487d651a00f.mp3",
+      "text": "Am Abend lese ich ein Buch.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17088
+    },
+    "f1|Am Wochenende koche ich zusammen mit meinen neuen Freunden aus dem Sprachkurs.": {
+      "file": "f1/d73e93e24f9fe935.mp3",
+      "text": "Am Wochenende koche ich zusammen mit meinen neuen Freunden aus dem Sprachkurs.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 43776
+    },
+    "m1|Bei Interesse rufen Sie uns an oder schreiben Sie eine E-Mail.": {
+      "file": "m1/eb973180c92a4931.mp3",
+      "text": "Bei Interesse rufen Sie uns an oder schreiben Sie eine E-Mail.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 28608
+    },
+    "f1|Biegen Sie an der Ampel links ab.": {
+      "file": "f1/ec9894d5999f7632.mp3",
+      "text": "Biegen Sie an der Ampel links ab.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19584
+    },
+    "m1|Bitte steigen Sie nicht in Frankfurt aus, sondern fahren Sie bis Stuttgart.": {
+      "file": "m1/c5367a0d8a9f2d87.mp3",
+      "text": "Bitte steigen Sie nicht in Frankfurt aus, sondern fahren Sie bis Stuttgart.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 37824
+    },
+    "f1|Bitte zahlen Sie an der Kasse.": {
+      "file": "f1/53a6082a95ef1db5.mp3",
+      "text": "Bitte zahlen Sie an der Kasse.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17280
+    },
+    "m1|Bäckerei Sonnenschein sucht eine Verkäuferin oder einen Verkäufer.": {
+      "file": "m1/c3ad1ae4ee6ab6d2.mp3",
+      "text": "Bäckerei Sonnenschein sucht eine Verkäuferin oder einen Verkäufer.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 33984
+    },
+    "f1|Das Bad ist links.": {
+      "file": "f1/2b1a97b036238f33.mp3",
+      "text": "Das Bad ist links.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 14592
+    },
+    "m1|Das Bett ist sehr groß.": {
+      "file": "m1/007060d27602f186.mp3",
+      "text": "Das Bett ist sehr groß.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15168
+    },
+    "f1|Das Studium dauert drei Jahre.": {
+      "file": "f1/2bb2b982db7dc6ca.mp3",
+      "text": "Das Studium dauert drei Jahre.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20160
+    },
+    "m1|Der Arzt sagt: Bleiben Sie im Bett und trinken Sie viel Tee!": {
+      "file": "m1/62ae231162455081.mp3",
+      "text": "Der Arzt sagt: Bleiben Sie im Bett und trinken Sie viel Tee!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 34368
+    },
+    "f1|Der Bus zum Flughafen fährt alle 20 Minuten vor dem Bahnhof ab.": {
+      "file": "f1/7adab8081d815c9d.mp3",
+      "text": "Der Bus zum Flughafen fährt alle 20 Minuten vor dem Bahnhof ab.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 42240
+    },
+    "m1|Der Kurs dauert eine Stunde.": {
+      "file": "m1/b280b09f533be3de.mp3",
+      "text": "Der Kurs dauert eine Stunde.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17088
+    },
+    "f1|Der Lohn ist 14 Euro pro Stunde.": {
+      "file": "f1/6515fce78fd0debb.mp3",
+      "text": "Der Lohn ist 14 Euro pro Stunde.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24192
+    },
+    "m1|Der Mantel ist zu teuer.": {
+      "file": "m1/77fd9869f6c135a3.mp3",
+      "text": "Der Mantel ist zu teuer.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15168
+    },
+    "f1|Der Preis ist sehr gut.": {
+      "file": "f1/c5991e666ca748ef.mp3",
+      "text": "Der Preis ist sehr gut.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 16512
+    },
+    "m1|Der Schrank steht im Schlafzimmer.": {
+      "file": "m1/ec4614bc7b0c9c10.mp3",
+      "text": "Der Schrank steht im Schlafzimmer.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17856
+    },
+    "f1|Der Tisch steht in der Küche.": {
+      "file": "f1/b69e67ad56b5ee63.mp3",
+      "text": "Der Tisch steht in der Küche.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 16896
+    },
+    "m1|Die Apotheke ist gleich um die Ecke.": {
+      "file": "m1/8ab4403c73d8ace9.mp3",
+      "text": "Die Apotheke ist gleich um die Ecke.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19968
+    },
+    "f1|Die Bank ist an der Ecke.": {
+      "file": "f1/8d2f41e78304de7d.mp3",
+      "text": "Die Bank ist an der Ecke.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 16128
+    },
+    "m1|Die Haltestelle ist dort drüben.": {
+      "file": "m1/d81922086fe1b6df.mp3",
+      "text": "Die Haltestelle ist dort drüben.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17856
+    },
+    "f1|Die Küche ist groß und hell.": {
+      "file": "f1/69a361a37ddb7eaf.mp3",
+      "text": "Die Küche ist groß und hell.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19008
+    },
+    "m1|Die Miete kostet 650 Euro pro Monat.": {
+      "file": "m1/ad2d6fcba0d59209.mp3",
+      "text": "Die Miete kostet 650 Euro pro Monat.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 28416
+    },
+    "f1|Die Milch ist im Kühlschrank.": {
+      "file": "f1/603d9422b8613bc0.mp3",
+      "text": "Die Milch ist im Kühlschrank.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17856
+    },
+    "m1|Die Party beginnt um 19 Uhr.": {
+      "file": "m1/2cfcd12000e479d4.mp3",
+      "text": "Die Party beginnt um 19 Uhr.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19200
+    },
+    "f1|Die Postleitzahl hat fünf Zahlen.": {
+      "file": "f1/cf6830d341a31f91.mp3",
+      "text": "Die Postleitzahl hat fünf Zahlen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22656
+    },
+    "m1|Die Tasche kostet 25 Euro.": {
+      "file": "m1/ff93d65dba2ad719.mp3",
+      "text": "Die Tasche kostet 25 Euro.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21888
+    },
+    "f1|Die Wohnung hat auch einen kleinen Balkon.": {
+      "file": "f1/0efac3fdd27a5966.mp3",
+      "text": "Die Wohnung hat auch einen kleinen Balkon.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23040
+    },
+    "m1|Die Wohnung ist 55 Quadratmeter groß, sehr hell und ruhig.": {
+      "file": "m1/6c795d1293b04264.mp3",
+      "text": "Die Wohnung ist 55 Quadratmeter groß, sehr hell und ruhig.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 40512
+    },
+    "f1|Diese blaue Jacke kostet jetzt nur 49 Euro.": {
+      "file": "f1/e47bdcd032eb6235.mp3",
+      "text": "Diese blaue Jacke kostet jetzt nur 49 Euro.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 31296
+    },
+    "m1|Dieser Stuhl ist bequem.": {
+      "file": "m1/0df164c11277836a.mp3",
+      "text": "Dieser Stuhl ist bequem.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14016
+    },
+    "f1|Eltern erziehen ihre Kinder.": {
+      "file": "f1/5346889ed9380b81.mp3",
+      "text": "Eltern erziehen ihre Kinder.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 16704
+    },
+    "m1|Er isst kein Fleisch.": {
+      "file": "m1/94f9877e5b568ac3.mp3",
+      "text": "Er isst kein Fleisch.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 11520
+    },
+    "f1|Er liegt im Krankenhaus.": {
+      "file": "f1/59888bd713aa6193.mp3",
+      "text": "Er liegt im Krankenhaus.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 14784
+    },
+    "m1|Er macht eine Ausbildung als Mechaniker.": {
+      "file": "m1/ced694abf863e6bd.mp3",
+      "text": "Er macht eine Ausbildung als Mechaniker.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21312
+    },
+    "f1|Er wohnt nicht gern allein.": {
+      "file": "f1/97e4218e2172f2b3.mp3",
+      "text": "Er wohnt nicht gern allein.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15744
+    },
+    "m1|Es gibt ein Wohnzimmer, ein Schlafzimmer, eine Küche und ein Bad.": {
+      "file": "m1/9a87d53e39036e68.mp3",
+      "text": "Es gibt ein Wohnzimmer, ein Schlafzimmer, eine Küche und ein Bad.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 38016
+    },
+    "f1|Es regnet den ganzen Tag.": {
+      "file": "f1/09304eac79385a4e.mp3",
+      "text": "Es regnet den ganzen Tag.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17856
+    },
+    "m1|Für die Rückfahrt müssen Sie in Mannheim umsteigen.": {
+      "file": "m1/a141e977ad3bf257.mp3",
+      "text": "Für die Rückfahrt müssen Sie in Mannheim umsteigen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23424
+    },
+    "f1|Gehen Sie bis zur Ampel.": {
+      "file": "f1/d1317415582df75f.mp3",
+      "text": "Gehen Sie bis zur Ampel.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15360
+    },
+    "m1|Haben Sie das in Größe M?": {
+      "file": "m1/c71015878bb89ca8.mp3",
+      "text": "Haben Sie das in Größe M?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14976
+    },
+    "f1|Herzliche Grüße aus Berlin, eure Layla.": {
+      "file": "f1/5d941dfd3a55488c.mp3",
+      "text": "Herzliche Grüße aus Berlin, eure Layla.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27456
+    },
+    "m1|Heute gibt es im Kaufhaus 20 Prozent Rabatt auf alle Winterjacken!": {
+      "file": "m1/f90d9dcb46cd172a.mp3",
+      "text": "Heute gibt es im Kaufhaus 20 Prozent Rabatt auf alle Winterjacken!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 35136
+    },
+    "f1|Hier ist Ihr Rezept.": {
+      "file": "f1/a9c72865e3dc1a0b.mp3",
+      "text": "Hier ist Ihr Rezept.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 14016
+    },
+    "m1|Ich arbeite im Büro.": {
+      "file": "m1/661a99e06be27bae.mp3",
+      "text": "Ich arbeite im Büro.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 12480
+    },
+    "f1|Ich esse Brot zum Frühstück.": {
+      "file": "f1/bec6c751d3b24782.mp3",
+      "text": "Ich esse Brot zum Frühstück.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18048
+    },
+    "m1|Ich gehe in den Supermarkt.": {
+      "file": "m1/ee42e4a98bbc2098.mp3",
+      "text": "Ich gehe in den Supermarkt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15360
+    },
+    "f1|Ich habe Bauchschmerzen.": {
+      "file": "f1/e2373250f37faf30.mp3",
+      "text": "Ich habe Bauchschmerzen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 14016
+    },
+    "m1|Ich habe genug Geld dabei.": {
+      "file": "m1/035da8cf2a33b301.mp3",
+      "text": "Ich habe genug Geld dabei.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15168
+    },
+    "f1|Ich mache eine kleine Party bei mir zu Hause.": {
+      "file": "f1/291f2afd752cab8c.mp3",
+      "text": "Ich mache eine kleine Party bei mir zu Hause.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25536
+    },
+    "m1|Ich mag Brot mit Käse.": {
+      "file": "m1/25ddf315079d728d.mp3",
+      "text": "Ich mag Brot mit Käse.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15168
+    },
+    "f1|Ich schlafe acht Stunden.": {
+      "file": "f1/5c0ba5dfa10aa1bb.mp3",
+      "text": "Ich schlafe acht Stunden.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 14400
+    },
+    "m1|Ich stehe um sieben Uhr auf.": {
+      "file": "m1/cef003b7185b5114.mp3",
+      "text": "Ich stehe um sieben Uhr auf.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16320
+    },
+    "f1|Ich trinke gern Orangensaft.": {
+      "file": "f1/d8fddd2941b44fe6.mp3",
+      "text": "Ich trinke gern Orangensaft.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18432
+    },
+    "m1|Ich vermisse euch sehr und hoffe, dass wir uns bald wiedersehen.": {
+      "file": "m1/b60105bb70345952.mp3",
+      "text": "Ich vermisse euch sehr und hoffe, dass wir uns bald wiedersehen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 31680
+    },
+    "f1|Ich wohne jetzt seit drei Monaten in Berlin und lerne jeden Tag fleißig Deutsch.": {
+      "file": "f1/957ab6ce9a292111.mp3",
+      "text": "Ich wohne jetzt seit drei Monaten in Berlin und lerne jeden Tag fleißig Deutsch.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 48384
+    },
+    "m1|Im Herbst wird es windig.": {
+      "file": "m1/266e2bb5a054492f.mp3",
+      "text": "Im Herbst wird es windig.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15360
+    },
+    "f1|Im Januar gibt es viel Schnee.": {
+      "file": "f1/66e5d6ffa2778e8b.mp3",
+      "text": "Im Januar gibt es viel Schnee.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19008
+    },
+    "m1|Im Sommer fahren viele Menschen in den Urlaub.": {
+      "file": "m1/5b4c700c265050d9.mp3",
+      "text": "Im Sommer fahren viele Menschen in den Urlaub.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23424
+    },
+    "f1|Im Sommer ist es warm.": {
+      "file": "f1/43d88ae99014cf9d.mp3",
+      "text": "Im Sommer ist es warm.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15168
+    },
+    "m1|Im Winter schneit es in den Bergen und wir können Ski fahren.": {
+      "file": "m1/6207276f6ebb2a29.mp3",
+      "text": "Im Winter schneit es in den Bergen und wir können Ski fahren.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 31872
+    },
+    "f1|In Deutschland ist das Wetter manchmal wechselhaft: heute Sonne, morgen Regen.": {
+      "file": "f1/2677b631c5f9dd2e.mp3",
+      "text": "In Deutschland ist das Wetter manchmal wechselhaft: heute Sonne, morgen Regen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 49536
+    },
+    "m1|In Spanien ist es im Juli sehr heiß, oft über 30 Grad.": {
+      "file": "m1/60b4e4b29c3ebe12.mp3",
+      "text": "In Spanien ist es im Juli sehr heiß, oft über 30 Grad.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 37632
+    },
+    "f1|Kannst du kommen? Bitte schreib mir bald! Viele Grüße, Lukas": {
+      "file": "f1/18f4c3e4956c415f.mp3",
+      "text": "Kannst du kommen? Bitte schreib mir bald! Viele Grüße, Lukas",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 39744
+    },
+    "m1|Karim: Ich nehme einen Fisch mit Reis und einen Orangensaft.": {
+      "file": "m1/0bed33eec5b317c1.mp3",
+      "text": "Karim: Ich nehme einen Fisch mit Reis und einen Orangensaft.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 35520
+    },
+    "f1|Kellner: Gerne! Zusammen oder getrennt?": {
+      "file": "f1/1bb8f21e4b820442.mp3",
+      "text": "Kellner: Gerne! Zusammen oder getrennt?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 28800
+    },
+    "m1|Kellner: Guten Abend! Was möchten Sie bestellen?": {
+      "file": "m1/60f8162c567e2132.mp3",
+      "text": "Kellner: Guten Abend! Was möchten Sie bestellen?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 27648
+    },
+    "f1|Können Sie Ihren Namen bitte buchstabieren? — Ja, S-A-R-A-H.": {
+      "file": "f1/2ce2f362894595ef.mp3",
+      "text": "Können Sie Ihren Namen bitte buchstabieren? — Ja, S-A-R-A-H.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 45504
+    },
+    "m1|Lesen Sie bitte die Aufgabe genau.": {
+      "file": "m1/28c95f339313bc76.mp3",
+      "text": "Lesen Sie bitte die Aufgabe genau.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18048
+    },
+    "f1|Liebe Anna, am Samstag habe ich Geburtstag.": {
+      "file": "f1/8404bd249b7a34de.mp3",
+      "text": "Liebe Anna, am Samstag habe ich Geburtstag.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 28608
+    },
+    "m1|Liebe Familie, wie geht es euch?": {
+      "file": "m1/f32f2e346cc85dc7.mp3",
+      "text": "Liebe Familie, wie geht es euch?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19776
+    },
+    "f1|Mein Bruder ist schon erwachsen.": {
+      "file": "f1/d25db9e46368c0e3.mp3",
+      "text": "Mein Bruder ist schon erwachsen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18816
+    },
+    "m1|Mein Freund wohnt in Berlin.": {
+      "file": "m1/d2938c1b7e93b42a.mp3",
+      "text": "Mein Freund wohnt in Berlin.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15744
+    },
+    "f1|Mein Hals tut weh und ich kann heute nicht zur Arbeit kommen.": {
+      "file": "f1/9938eb32f68cd9f0.mp3",
+      "text": "Mein Hals tut weh und ich kann heute nicht zur Arbeit kommen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 33792
+    },
+    "m1|Mein Nachbar Herr Weber ist sehr freundlich und hilft mir oft beim Einkaufen.": {
+      "file": "m1/5c15a991c5f72f49.mp3",
+      "text": "Mein Nachbar Herr Weber ist sehr freundlich und hilft mir oft beim Einkaufen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 38016
+    },
+    "f1|Mein Onkel ist Arzt.": {
+      "file": "f1/515489acb9a36809.mp3",
+      "text": "Mein Onkel ist Arzt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15552
+    },
+    "m1|Mein Wohnort ist Berlin.": {
+      "file": "m1/ca489a35c1651ed3.mp3",
+      "text": "Mein Wohnort ist Berlin.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 13440
+    },
+    "f1|Mein Zuhause ist ruhig.": {
+      "file": "f1/232129476cf375d8.mp3",
+      "text": "Mein Zuhause ist ruhig.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15936
+    },
+    "m1|Meine Cousine kommt morgen.": {
+      "file": "m1/8e65bf353da77c69.mp3",
+      "text": "Meine Cousine kommt morgen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14400
+    },
+    "f1|Meine Wohnung ist klein, aber sehr gemütlich.": {
+      "file": "f1/5b38048bd11fd715.mp3",
+      "text": "Meine Wohnung ist klein, aber sehr gemütlich.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 28224
+    },
+    "m1|Morgen habe ich die A1-Prüfung.": {
+      "file": "m1/41f67be4501b7798.mp3",
+      "text": "Morgen habe ich die A1-Prüfung.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18624
+    },
+    "f1|Nach dem Essen sagt Karim: Die Rechnung, bitte! Wir möchten bezahlen.": {
+      "file": "f1/79c049c471b6fec4.mp3",
+      "text": "Nach dem Essen sagt Karim: Die Rechnung, bitte! Wir möchten bezahlen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 44352
+    },
+    "m1|Nehmen Sie dieses Medikament dreimal täglich.": {
+      "file": "m1/62789d422b3d9b29.mp3",
+      "text": "Nehmen Sie dieses Medikament dreimal täglich.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 24192
+    },
+    "f1|Sara: Ich möchte bitte eine Gemüsesuppe und ein Wasser.": {
+      "file": "f1/08017f0b2c1693d3.mp3",
+      "text": "Sara: Ich möchte bitte eine Gemüsesuppe und ein Wasser.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 34752
+    },
+    "m1|Schreiben Sie Ihr Geburtsdatum ins Formular.": {
+      "file": "m1/96767ba39bf9906b.mp3",
+      "text": "Schreiben Sie Ihr Geburtsdatum ins Formular.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22464
+    },
+    "f1|Schöne 2-Zimmer-Wohnung im Zentrum von München zu vermieten.": {
+      "file": "f1/8b270359cc07b050.mp3",
+      "text": "Schöne 2-Zimmer-Wohnung im Zentrum von München zu vermieten.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 34944
+    },
+    "m1|Sehr geehrter Herr Becker, ich bin leider krank und habe Fieber.": {
+      "file": "m1/b1001cfdf4906dbc.mp3",
+      "text": "Sehr geehrter Herr Becker, ich bin leider krank und habe Fieber.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 34560
+    },
+    "f1|Sie arbeiten von Montag bis Freitag von 7 bis 13 Uhr.": {
+      "file": "f1/91e2b6e3fb4dd887.mp3",
+      "text": "Sie arbeiten von Montag bis Freitag von 7 bis 13 Uhr.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 37248
+    },
+    "m1|Sie arbeitet als Lehrerin.": {
+      "file": "m1/42665a2639589524.mp3",
+      "text": "Sie arbeitet als Lehrerin.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14976
+    },
+    "f1|Sie können bar oder mit Karte an der Kasse bezahlen.": {
+      "file": "f1/189a4f9a54b1fb62.mp3",
+      "text": "Sie können bar oder mit Karte an der Kasse bezahlen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 29184
+    },
+    "m1|Sie sprechen gut Deutsch und sind freundlich zu den Kunden.": {
+      "file": "m1/c99dd50c623d4908.mp3",
+      "text": "Sie sprechen gut Deutsch und sind freundlich zu den Kunden.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 26688
+    },
+    "f1|Sportschuhe sind heute besonders günstig: ein Paar kostet 35 Euro.": {
+      "file": "f1/16302077539842fe.mp3",
+      "text": "Sportschuhe sind heute besonders günstig: ein Paar kostet 35 Euro.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 48768
+    },
+    "m1|Teil 1 (Sich vorstellen): Ich heiße Sarah und komme aus Marokko.": {
+      "file": "m1/f540466768c7b2c4.mp3",
+      "text": "Teil 1 (Sich vorstellen): Ich heiße Sarah und komme aus Marokko.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 42048
+    },
+    "f1|Teil 2 (Um Informationen bitten): Was frühstücken Sie am liebsten?": {
+      "file": "f1/03851738e590304d.mp3",
+      "text": "Teil 2 (Um Informationen bitten): Was frühstücken Sie am liebsten?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 46080
+    },
+    "m1|Teil 3 (Bitten formulieren): Geben Sie mir bitte das Buch! — Ja, hier bitte!": {
+      "file": "m1/a6bf844b26547e65.mp3",
+      "text": "Teil 3 (Bitten formulieren): Geben Sie mir bitte das Buch! — Ja, hier bitte!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 46848
+    },
+    "f1|Trinken Sie Kaffee mit Zucker?": {
+      "file": "f1/3b67cda97d8eae20.mp3",
+      "text": "Trinken Sie Kaffee mit Zucker?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18432
+    },
+    "m1|Um 10 Uhr habe ich einen Termin beim Arzt.": {
+      "file": "m1/8b1cfa1ed8fcdc54.mp3",
+      "text": "Um 10 Uhr habe ich einen Termin beim Arzt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23808
+    },
+    "f1|Unsere Nachbarin ist sehr nett.": {
+      "file": "f1/a11874ac59204e86.mp3",
+      "text": "Unsere Nachbarin ist sehr nett.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20352
+    },
+    "m1|Was ist Ihr Beruf?": {
+      "file": "m1/29e9cff5d739a1e0.mp3",
+      "text": "Was ist Ihr Beruf?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10944
+    },
+    "f1|Wasch dir bitte die Hände!": {
+      "file": "f1/6a746fdc83cfef2e.mp3",
+      "text": "Wasch dir bitte die Hände!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 14976
+    },
+    "m1|Welche Antwort ist richtig?": {
+      "file": "m1/ee1f626184cfe8c1.mp3",
+      "text": "Welche Antwort ist richtig?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14400
+    },
+    "f1|Welche Farbe möchten Sie?": {
+      "file": "f1/22421fde0123bf7b.mp3",
+      "text": "Welche Farbe möchten Sie?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15360
+    },
+    "m1|Wir kaufen frisches Obst.": {
+      "file": "m1/acc2fb3e8b901704.mp3",
+      "text": "Wir kaufen frisches Obst.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14976
+    },
+    "f1|Wir kaufen neue Kleidung.": {
+      "file": "f1/60dc50fdb782d702.mp3",
+      "text": "Wir kaufen neue Kleidung.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15744
+    },
+    "m1|Wir laden unsere Freunde ein.": {
+      "file": "m1/779282d11d4738b9.mp3",
+      "text": "Wir laden unsere Freunde ein.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16512
+    },
+    "f1|Wir lernen jeden Tag Deutsch.": {
+      "file": "f1/c6e893ec9300bd47.mp3",
+      "text": "Wir lernen jeden Tag Deutsch.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19008
+    },
+    "m1|Wir sitzen gern auf dem Balkon.": {
+      "file": "m1/46e262128623df95.mp3",
+      "text": "Wir sitzen gern auf dem Balkon.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16512
+    },
+    "f1|Wir wollen zusammen essen, trinken und Musik hören.": {
+      "file": "f1/cef7d02e16cfc6b5.mp3",
+      "text": "Wir wollen zusammen essen, trinken und Musik hören.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 29952
+    },
+    "m1|das Studium": {
+      "file": "m1/622acf78a0a1fd97.mp3",
+      "text": "das Studium",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8832
+    },
+    "f1|der Arzt / die Ärztin": {
+      "file": "f1/801f2b3deb38a361.mp3",
+      "text": "der Arzt / die Ärztin",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19392
+    },
+    "m1|der Freund / die Freundin": {
+      "file": "m1/fe2cae56c6714848.mp3",
+      "text": "der Freund / die Freundin",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17088
+    },
+    "f1|der Lehrer / die Lehrerin": {
+      "file": "f1/8c4c0c8f6ff62313.mp3",
+      "text": "der Lehrer / die Lehrerin",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19200
+    },
+    "m1|der Morgen / der Abend": {
+      "file": "m1/eb2bd66a070df5db.mp3",
+      "text": "der Morgen / der Abend",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16512
+    },
+    "f1|die Ausbildung": {
+      "file": "f1/f107c2963f9f98fe.mp3",
+      "text": "die Ausbildung",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10944
+    },
+    "m1|die Kleidung": {
+      "file": "m1/af0d848ce57378ec.mp3",
+      "text": "die Kleidung",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8064
+    },
+    "f1|links / rechts": {
+      "file": "f1/2c5144215485cc33.mp3",
+      "text": "links / rechts",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 14592
+    },
+    "m1|teuer / billig": {
+      "file": "m1/3504f11fe8325dc8.mp3",
+      "text": "teuer / billig",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 11904
+    },
+    "f1|wiederholen": {
+      "file": "f1/1388e7aa6e071698.mp3",
+      "text": "wiederholen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9600
+    },
+    "m1|Abends schaut er manchmal eine deutsche Serie, bevor er um 23 Uhr einschläft.": {
+      "file": "m1/ce950d0061318dd8.mp3",
+      "text": "Abends schaut er manchmal eine deutsche Serie, bevor er um 23 Uhr einschläft.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 44928
+    },
+    "f1|Am Abend treffe ich mich mit Freunden.": {
+      "file": "f1/1878f7387a49d40c.mp3",
+      "text": "Am Abend treffe ich mich mit Freunden.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21120
+    },
+    "m1|Am Samstag muss ich das Wohnzimmer staubsaugen.": {
+      "file": "m1/a64d0f85b26e7ba8.mp3",
+      "text": "Am Samstag muss ich das Wohnzimmer staubsaugen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23424
+    },
+    "f1|Am Sonntag freut er sich besonders, weil er endlich ausschlafen kann.": {
+      "file": "f1/6b066154e1588de8.mp3",
+      "text": "Am Sonntag freut er sich besonders, weil er endlich ausschlafen kann.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 41088
+    },
+    "m1|Am Sonntag kann ich endlich ausschlafen.": {
+      "file": "m1/3ec1a33414c04a67.mp3",
+      "text": "Am Sonntag kann ich endlich ausschlafen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20544
+    },
+    "f1|Am Wochenende entspanne ich mich zu Hause.": {
+      "file": "f1/2a2deabf189f1e0b.mp3",
+      "text": "Am Wochenende entspanne ich mich zu Hause.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23424
+    },
+    "m1|Am Wochenende entspannen wir uns zu Hause.": {
+      "file": "m1/a567099f63b1b35f.mp3",
+      "text": "Am Wochenende entspannen wir uns zu Hause.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21696
+    },
+    "f1|Am Wochenende kann ich endlich ausschlafen.": {
+      "file": "f1/df4037377231531f.mp3",
+      "text": "Am Wochenende kann ich endlich ausschlafen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24384
+    },
+    "m1|Beeilst du dich bitte?": {
+      "file": "m1/3295a9805cdd5b17.mp3",
+      "text": "Beeilst du dich bitte?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10560
+    },
+    "f1|Bitte bring den Müll nach draußen!": {
+      "file": "f1/9dec3eca91fdc8f9.mp3",
+      "text": "Bitte bring den Müll nach draußen!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19008
+    },
+    "m1|Bitte mach das Licht im Flur aus!": {
+      "file": "m1/876fe552785d2c11.mp3",
+      "text": "Bitte mach das Licht im Flur aus!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17664
+    },
+    "f1|Brauchst du einen Löffel für den Joghurt?": {
+      "file": "f1/c326a97c12796df8.mp3",
+      "text": "Brauchst du einen Löffel für den Joghurt?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20928
+    },
+    "m1|Bring bitte den Müll nach draußen!": {
+      "file": "m1/c249ff70de1aa2ff.mp3",
+      "text": "Bring bitte den Müll nach draußen!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17280
+    },
+    "f1|Danach bereite ich mir eine Tasse Kaffee zu.": {
+      "file": "f1/dcd3513f43047b1f.mp3",
+      "text": "Danach bereite ich mir eine Tasse Kaffee zu.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24768
+    },
+    "m1|Danach mache ich das Fenster auf.": {
+      "file": "m1/e65e7010ead2a85f.mp3",
+      "text": "Danach mache ich das Fenster auf.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17856
+    },
+    "f1|Das Handtuch hängt neben der Dusche.": {
+      "file": "f1/3468e345b16e4f93.mp3",
+      "text": "Das Handtuch hängt neben der Dusche.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21504
+    },
+    "m1|Das Telefon klingelt schon wieder.": {
+      "file": "m1/ea59a51bf1fd27e4.mp3",
+      "text": "Das Telefon klingelt schon wieder.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18816
+    },
+    "f1|Dein Schreibtisch sieht heute sehr ordentlich aus.": {
+      "file": "f1/0a6fe8d0123d751e.mp3",
+      "text": "Dein Schreibtisch sieht heute sehr ordentlich aus.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27072
+    },
+    "m1|Der Spiegel im Bad ist sehr groß.": {
+      "file": "m1/24c6a255e52c3dfd.mp3",
+      "text": "Der Spiegel im Bad ist sehr groß.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20352
+    },
+    "f1|Die Lehrerin erklärt das neue Wort.": {
+      "file": "f1/8b16fbaddeba7612.mp3",
+      "text": "Die Lehrerin erklärt das neue Wort.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22464
+    },
+    "m1|Die Wäsche ist schon trocken.": {
+      "file": "m1/6e4103ea1cb2aeb7.mp3",
+      "text": "Die Wäsche ist schon trocken.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14784
+    },
+    "f1|Dort macht er den Computer an und beantwortet zuerst alle wichtigen E-Mails.": {
+      "file": "f1/6d53d171980b8ed6.mp3",
+      "text": "Dort macht er den Computer an und beantwortet zuerst alle wichtigen E-Mails.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 46656
+    },
+    "m1|Du musst dich beeilen!": {
+      "file": "m1/36031902a7567219.mp3",
+      "text": "Du musst dich beeilen!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10752
+    },
+    "f1|Endlich ist um 17 Uhr Feierabend!": {
+      "file": "f1/52d7e2f42977bbc6.mp3",
+      "text": "Endlich ist um 17 Uhr Feierabend!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24000
+    },
+    "m1|Er duscht sich warm, wäscht sich das Gesicht und zieht sich danach schnell an.": {
+      "file": "m1/ada7b1f15aa5982c.mp3",
+      "text": "Er duscht sich warm, wäscht sich das Gesicht und zieht sich danach schnell an.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 36288
+    },
+    "f1|Er kommt nie zu spät zum Unterricht.": {
+      "file": "f1/2e41357c218dbe6a.mp3",
+      "text": "Er kommt nie zu spät zum Unterricht.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21504
+    },
+    "m1|Er kämmt sich vor dem Spiegel.": {
+      "file": "m1/51760010b0c63c52.mp3",
+      "text": "Er kämmt sich vor dem Spiegel.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14784
+    },
+    "f1|Er muss morgens immer gähnen.": {
+      "file": "f1/d843fd3b5fd19af4.mp3",
+      "text": "Er muss morgens immer gähnen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17472
+    },
+    "m1|Er vergisst oft seinen Schlüssel.": {
+      "file": "m1/1fb41001d7ad82c8.mp3",
+      "text": "Er vergisst oft seinen Schlüssel.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16128
+    },
+    "f1|Er wäscht sich das Gesicht mit kaltem Wasser.": {
+      "file": "f1/0c1c893720356b97.mp3",
+      "text": "Er wäscht sich das Gesicht mit kaltem Wasser.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23424
+    },
+    "m1|Er wäscht sich das Gesicht.": {
+      "file": "m1/2b3d560c26358ad3.mp3",
+      "text": "Er wäscht sich das Gesicht.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 13824
+    },
+    "f1|Freut ihr euch auf das Wochenende?": {
+      "file": "f1/a90ced44f5da6166.mp3",
+      "text": "Freut ihr euch auf das Wochenende?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18816
+    },
+    "m1|Früh aufstehen ist eine gute Gewohnheit.": {
+      "file": "m1/e7fbc811d2cfc608.mp3",
+      "text": "Früh aufstehen ist eine gute Gewohnheit.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23040
+    },
+    "f1|Ich beantworte am Morgen viele E-Mails.": {
+      "file": "f1/226e0de7b567e3f0.mp3",
+      "text": "Ich beantworte am Morgen viele E-Mails.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24576
+    },
+    "m1|Ich beantworte jetzt deine E-Mail.": {
+      "file": "m1/5aa3c18184d1162d.mp3",
+      "text": "Ich beantworte jetzt deine E-Mail.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17856
+    },
+    "f1|Ich beantworte morgens viele E-Mails.": {
+      "file": "f1/414f994615ecd2a5.mp3",
+      "text": "Ich beantworte morgens viele E-Mails.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24000
+    },
+    "m1|Ich beantworte viele E-Mails.": {
+      "file": "m1/843d2e1b9d3b0bd0.mp3",
+      "text": "Ich beantworte viele E-Mails.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16512
+    },
+    "f1|Ich bereite ein Frühstück zu.": {
+      "file": "f1/261ba7e4597c9f11.mp3",
+      "text": "Ich bereite ein Frühstück zu.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18240
+    },
+    "m1|Ich bereite mir ein gesundes Frühstück zu.": {
+      "file": "m1/43fb512e0f12c6bf.mp3",
+      "text": "Ich bereite mir ein gesundes Frühstück zu.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21120
+    },
+    "f1|Ich dusche mich jeden Morgen warm.": {
+      "file": "f1/d63f7c605f1d1297.mp3",
+      "text": "Ich dusche mich jeden Morgen warm.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18432
+    },
+    "m1|Ich dusche mich jeden Morgen.": {
+      "file": "m1/e10597e4fbf4f9ca.mp3",
+      "text": "Ich dusche mich jeden Morgen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14400
+    },
+    "f1|Ich esse gern Brötchen mit Marmelade.": {
+      "file": "f1/61997ef7f086b65b.mp3",
+      "text": "Ich esse gern Brötchen mit Marmelade.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22272
+    },
+    "m1|Ich esse nur selten Fast Food.": {
+      "file": "m1/9eb6d6aa9ad6880a.mp3",
+      "text": "Ich esse nur selten Fast Food.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17088
+    },
+    "f1|Ich freue mich sehr auf das Wochenende!": {
+      "file": "f1/18be16ddeff4bec4.mp3",
+      "text": "Ich freue mich sehr auf das Wochenende!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20736
+    },
+    "m1|Ich hatte heute Nacht einen schönen Traum.": {
+      "file": "m1/c23dd64972024773.mp3",
+      "text": "Ich hatte heute Nacht einen schönen Traum.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20160
+    },
+    "f1|Ich nehme die Zahnbürste.": {
+      "file": "f1/85ff5dd029a6303c.mp3",
+      "text": "Ich nehme die Zahnbürste.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15936
+    },
+    "m1|Ich schaue eine deutsche Serie mit Untertiteln.": {
+      "file": "m1/f3d6c8af288fc11c.mp3",
+      "text": "Ich schaue eine deutsche Serie mit Untertiteln.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23808
+    },
+    "f1|Ich schlafe meistens um 23 Uhr ein.": {
+      "file": "f1/0345ce7b789214bd.mp3",
+      "text": "Ich schlafe meistens um 23 Uhr ein.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25536
+    },
+    "m1|Ich stehe sofort nach dem Klingeln auf.": {
+      "file": "m1/714ffa0fcc5764ea.mp3",
+      "text": "Ich stehe sofort nach dem Klingeln auf.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20352
+    },
+    "f1|Ich trinke eine Tasse grünen Tee.": {
+      "file": "f1/2f4d6814d7bd9351.mp3",
+      "text": "Ich trinke eine Tasse grünen Tee.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20928
+    },
+    "m1|Ich wache meistens früh auf.": {
+      "file": "m1/a28dd470221837c2.mp3",
+      "text": "Ich wache meistens früh auf.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17088
+    },
+    "f1|Ich wache um sieben Uhr auf und dusche mich sofort.": {
+      "file": "f1/f557c5e6dd3d906f.mp3",
+      "text": "Ich wache um sieben Uhr auf und dusche mich sofort.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 28416
+    },
+    "m1|Ich ziehe mich schnell an.": {
+      "file": "m1/ad7333377f0abbdd.mp3",
+      "text": "Ich ziehe mich schnell an.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 13056
+    },
+    "f1|Ich übe täglich zwanzig Minuten Deutsch.": {
+      "file": "f1/150d9320c8189dc4.mp3",
+      "text": "Ich übe täglich zwanzig Minuten Deutsch.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24960
+    },
+    "m1|Im Bad liegt eine neue Seife.": {
+      "file": "m1/b71d0f82527ede0b.mp3",
+      "text": "Im Bad liegt eine neue Seife.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17856
+    },
+    "f1|Im Büro mache ich zuerst den Computer an.": {
+      "file": "f1/44e7978f2869030f.mp3",
+      "text": "Im Büro mache ich zuerst den Computer an.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24192
+    },
+    "m1|In Deutschland ist Pünktlichkeit sehr wichtig.": {
+      "file": "m1/20ca81e41a635ec3.mp3",
+      "text": "In Deutschland ist Pünktlichkeit sehr wichtig.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23616
+    },
+    "f1|In der Küche bereitet er sich eine Tasse Kaffee und ein Brötchen mit Marmelade zu.": {
+      "file": "f1/a2128a921517ee81.mp3",
+      "text": "In der Küche bereitet er sich eine Tasse Kaffee und ein Brötchen mit Marmelade zu.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 46848
+    },
+    "m1|In der Pause ruhe ich mich kurz aus.": {
+      "file": "m1/82104e11bf567a73.mp3",
+      "text": "In der Pause ruhe ich mich kurz aus.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19584
+    },
+    "f1|In meiner Freizeit lese ich gern Romane.": {
+      "file": "f1/864e6d1c41826be3.mp3",
+      "text": "In meiner Freizeit lese ich gern Romane.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24384
+    },
+    "m1|Karim vergisst oft seinen Schlüssel.": {
+      "file": "m1/371c1104714e1c77.mp3",
+      "text": "Karim vergisst oft seinen Schlüssel.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19392
+    },
+    "f1|Karim: Danke, Lina! Ich gehe jetzt los. Bis heute Abend!": {
+      "file": "f1/7b60544be6eb1980.mp3",
+      "text": "Karim: Danke, Lina! Ich gehe jetzt los. Bis heute Abend!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 46464
+    },
+    "m1|Karim: Ich dusche mich ganz schnell und ziehe mich sofort an.": {
+      "file": "m1/ec556274691cc4e3.mp3",
+      "text": "Karim: Ich dusche mich ganz schnell und ziehe mich sofort an.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 34176
+    },
+    "f1|Karim: Oh nein! Wie spät ist es denn?": {
+      "file": "f1/819624c9fab7a570.mp3",
+      "text": "Karim: Oh nein! Wie spät ist es denn?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 30336
+    },
+    "m1|Lina: Es ist schon halb acht. Du musst dich beeilen!": {
+      "file": "m1/e7480daf84b7ad94.mp3",
+      "text": "Lina: Es ist schon halb acht. Du musst dich beeilen!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 29760
+    },
+    "f1|Lina: Hier ist deine Tasse Kaffee. Vergiss deinen Schlüssel nicht!": {
+      "file": "f1/bf91a96be16fa553.mp3",
+      "text": "Lina: Hier ist deine Tasse Kaffee. Vergiss deinen Schlüssel nicht!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 39744
+    },
+    "m1|Lina: Karim, wach auf! Dein Wecker hat schon zweimal geklingelt.": {
+      "file": "m1/431b1c58246f1891.mp3",
+      "text": "Lina: Karim, wach auf! Dein Wecker hat schon zweimal geklingelt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 40896
+    },
+    "f1|Manchmal fahre ich mit dem Fahrrad ins Büro.": {
+      "file": "f1/7fb4d386afb6537d.mp3",
+      "text": "Manchmal fahre ich mit dem Fahrrad ins Büro.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24576
+    },
+    "m1|Mein Vater bügelt seine Hemden selbst.": {
+      "file": "m1/6b6e3f5695562bf8.mp3",
+      "text": "Mein Vater bügelt seine Hemden selbst.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20928
+    },
+    "f1|Mein Wecker klingelt um sechs Uhr.": {
+      "file": "f1/dfbc1e37d5902d03.mp3",
+      "text": "Mein Wecker klingelt um sechs Uhr.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20736
+    },
+    "m1|Mein Wecker klingelt um sechs.": {
+      "file": "m1/281294086e7e2003.mp3",
+      "text": "Mein Wecker klingelt um sechs.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16896
+    },
+    "f1|Meine Zahnbürste ist blau.": {
+      "file": "f1/76ed70413013efee.mp3",
+      "text": "Meine Zahnbürste ist blau.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17472
+    },
+    "m1|Meistens trinke ich morgens nur Kaffee.": {
+      "file": "m1/d5f26247b68334b3.mp3",
+      "text": "Meistens trinke ich morgens nur Kaffee.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20352
+    },
+    "f1|Mittags essen wir in der Kantine.": {
+      "file": "f1/8b79a0cf1f30f900.mp3",
+      "text": "Mittags essen wir in der Kantine.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20352
+    },
+    "m1|Mittags isst er meistens mit Kollegen in der Kantine und ruht sich dreißig Minuten aus.": {
+      "file": "m1/afcc648cdd4bb009.mp3",
+      "text": "Mittags isst er meistens mit Kollegen in der Kantine und ruht sich dreißig Minuten aus.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 45888
+    },
+    "f1|Nach Feierabend ruhe ich mich aus und treffe Freunde.": {
+      "file": "f1/3d56afce6aba625f.mp3",
+      "text": "Nach Feierabend ruhe ich mich aus und treffe Freunde.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 29760
+    },
+    "m1|Nach Feierabend teilt er den Haushalt mit seiner Frau: Er wäscht ab und bringt den Müll raus.": {
+      "file": "m1/4e88f17d3ff282b6.mp3",
+      "text": "Nach Feierabend teilt er den Haushalt mit seiner Frau: Er wäscht ab und bringt den Müll raus.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 48576
+    },
+    "f1|Nach acht Stunden Schlaf bin ich ausgeruht.": {
+      "file": "f1/71029ab6c218bad4.mp3",
+      "text": "Nach acht Stunden Schlaf bin ich ausgeruht.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24960
+    },
+    "m1|Nach dem Abendessen wasche ich ab.": {
+      "file": "m1/f7038d57908fff36.mp3",
+      "text": "Nach dem Abendessen wasche ich ab.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18048
+    },
+    "f1|Nach dem Duschen ziehe ich mich schnell an.": {
+      "file": "f1/df96824b099f34e6.mp3",
+      "text": "Nach dem Duschen ziehe ich mich schnell an.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21120
+    },
+    "m1|Sie erklärt die Aufgabe sehr gut.": {
+      "file": "m1/b0e0fbc1cc6980f4.mp3",
+      "text": "Sie erklärt die Aufgabe sehr gut.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19200
+    },
+    "f1|Sie kämmt sich vor dem Spiegel.": {
+      "file": "f1/1381b537f808e946.mp3",
+      "text": "Sie kämmt sich vor dem Spiegel.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17280
+    },
+    "m1|Tariq arbeitet als Techniker in Köln und steht unter der Woche immer um sechs Uhr auf.": {
+      "file": "m1/d9aab215f6e80bb2.mp3",
+      "text": "Tariq arbeitet als Techniker in Köln und steht unter der Woche immer um sechs Uhr auf.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 44928
+    },
+    "f1|Um halb acht gehe ich zur Arbeit los.": {
+      "file": "f1/8d5d4f8baf13c0b7.mp3",
+      "text": "Um halb acht gehe ich zur Arbeit los.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23808
+    },
+    "m1|Um sieben Uhr geht er los und fährt mit der Straßenbahn ins Büro.": {
+      "file": "m1/037f4ab1a94618d0.mp3",
+      "text": "Um sieben Uhr geht er los und fährt mit der Straßenbahn ins Büro.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 35136
+    },
+    "f1|Um zehn Uhr beginnt unsere Besprechung.": {
+      "file": "f1/39b13efc0bc20c59.mp3",
+      "text": "Um zehn Uhr beginnt unsere Besprechung.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23232
+    },
+    "m1|Unser Wohnzimmer ist am Abend sehr gemütlich.": {
+      "file": "m1/8b6043d58dcb1c68.mp3",
+      "text": "Unser Wohnzimmer ist am Abend sehr gemütlich.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23616
+    },
+    "f1|Vergiss deinen Schlüssel nicht!": {
+      "file": "f1/b060ee88591d3e39.mp3",
+      "text": "Vergiss deinen Schlüssel nicht!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15360
+    },
+    "m1|Vor dem Schlafen schreibe ich Tagebuch.": {
+      "file": "m1/71108b12ac19dbdd.mp3",
+      "text": "Vor dem Schlafen schreibe ich Tagebuch.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20736
+    },
+    "f1|Wenn sein Wecker klingelt, steht er sofort auf und geht ins Bad.": {
+      "file": "f1/a0eb229fc02068f4.mp3",
+      "text": "Wenn sein Wecker klingelt, steht er sofort auf und geht ins Bad.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 39936
+    },
+    "m1|Wir gehen nach dem Essen im Park spazieren.": {
+      "file": "m1/0331b09c13c62d12.mp3",
+      "text": "Wir gehen nach dem Essen im Park spazieren.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21888
+    },
+    "f1|Wir machen am Samstag einen Ausflug an den See.": {
+      "file": "f1/a7e04354c567ff32.mp3",
+      "text": "Wir machen am Samstag einen Ausflug an den See.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27072
+    },
+    "m1|Wir müssen uns beeilen, sonst verpassen wir den Bus.": {
+      "file": "m1/7f0fe3f812ce1ece.mp3",
+      "text": "Wir müssen uns beeilen, sonst verpassen wir den Bus.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 26880
+    },
+    "f1|Wir planen unseren nächsten Sonntag zusammen.": {
+      "file": "f1/65fa84fe2873f6e8.mp3",
+      "text": "Wir planen unseren nächsten Sonntag zusammen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24768
+    },
+    "m1|Wir ruhen uns in der Pause aus.": {
+      "file": "m1/c7ec3ef2c29530df.mp3",
+      "text": "Wir ruhen uns in der Pause aus.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18048
+    },
+    "f1|Wir teilen den Haushalt fair auf.": {
+      "file": "f1/131af1f0e43cf9bb.mp3",
+      "text": "Wir teilen den Haushalt fair auf.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20736
+    },
+    "m1|Wir treffen uns am Abend im Park.": {
+      "file": "m1/59ec389ddac5419c.mp3",
+      "text": "Wir treffen uns am Abend im Park.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18240
+    },
+    "f1|Wir treffen uns um 19 Uhr.": {
+      "file": "f1/27a116f66f34e32f.mp3",
+      "text": "Wir treffen uns um 19 Uhr.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19392
+    },
+    "m1|abwaschen": {
+      "file": "m1/dbd7dbdd2b437d4a.mp3",
+      "text": "abwaschen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7296
+    },
+    "f1|anmachen": {
+      "file": "f1/d16ac27eaaa85b2b.mp3",
+      "text": "anmachen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|aufwachen": {
+      "file": "m1/6f2b436d19bd9692.mp3",
+      "text": "aufwachen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7872
+    },
+    "f1|ausgeruht": {
+      "file": "f1/210ae54a168c1aea.mp3",
+      "text": "ausgeruht",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9600
+    },
+    "m1|ausmachen": {
+      "file": "m1/e669945c326ecca5.mp3",
+      "text": "ausmachen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8064
+    },
+    "f1|ausschlafen": {
+      "file": "f1/619e2366bb5321a2.mp3",
+      "text": "ausschlafen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9600
+    },
+    "m1|beantworten": {
+      "file": "m1/c33bbbf10dfa1caa.mp3",
+      "text": "beantworten",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9024
+    },
+    "f1|bügeln": {
+      "file": "f1/ece241c4d80209fd.mp3",
+      "text": "bügeln",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 7488
+    },
+    "m1|danach": {
+      "file": "m1/937bc77749512b2e.mp3",
+      "text": "danach",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7104
+    },
+    "f1|das Handtuch": {
+      "file": "f1/67d4e2f0ad95708d.mp3",
+      "text": "das Handtuch",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10752
+    },
+    "m1|das Tagebuch": {
+      "file": "m1/699a04eb9d3f396c.mp3",
+      "text": "das Tagebuch",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10176
+    },
+    "f1|der Ausflug": {
+      "file": "f1/70e19133579e12a7.mp3",
+      "text": "der Ausflug",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10752
+    },
+    "m1|der Feierabend": {
+      "file": "m1/5ce58fdb13dd3c41.mp3",
+      "text": "der Feierabend",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10944
+    },
+    "f1|der Haushalt": {
+      "file": "f1/600dc68971177a5e.mp3",
+      "text": "der Haushalt",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10752
+    },
+    "m1|der Löffel": {
+      "file": "m1/3deb32aca5b85ab5.mp3",
+      "text": "der Löffel",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|der Müll": {
+      "file": "f1/9ac005962420c06e.mp3",
+      "text": "der Müll",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 7680
+    },
+    "m1|der Schlüssel": {
+      "file": "m1/082a8ab6b63b0d28.mp3",
+      "text": "der Schlüssel",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8064
+    },
+    "f1|der Spiegel": {
+      "file": "f1/df7559db489a1a53.mp3",
+      "text": "der Spiegel",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9408
+    },
+    "m1|der Traum": {
+      "file": "m1/b036ee28213fb4b6.mp3",
+      "text": "der Traum",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|der Wecker": {
+      "file": "f1/06dd8248950783f0.mp3",
+      "text": "der Wecker",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|die Besprechung": {
+      "file": "m1/d199152069a40f27.mp3",
+      "text": "die Besprechung",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9216
+    },
+    "f1|die Freizeit": {
+      "file": "f1/acb32da04cc7cffc.mp3",
+      "text": "die Freizeit",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10752
+    },
+    "m1|die Gewohnheit": {
+      "file": "m1/1eb3dba4bc4edca7.mp3",
+      "text": "die Gewohnheit",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9600
+    },
+    "f1|die Kantine": {
+      "file": "f1/b44834625c7a1f7a.mp3",
+      "text": "die Kantine",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10368
+    },
+    "m1|die Marmelade": {
+      "file": "m1/26c55fd1ab6f38c5.mp3",
+      "text": "die Marmelade",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9792
+    },
+    "f1|die Seife": {
+      "file": "f1/6dddee6dfb5635f3.mp3",
+      "text": "die Seife",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9024
+    },
+    "m1|die Serie": {
+      "file": "m1/e6f875e7cc7acefa.mp3",
+      "text": "die Serie",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8640
+    },
+    "f1|die Tasse": {
+      "file": "f1/87a1540e872f02f5.mp3",
+      "text": "die Tasse",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|die Wäsche": {
+      "file": "m1/3356b177f3c86abf.mp3",
+      "text": "die Wäsche",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7488
+    },
+    "f1|die Zahnbürste": {
+      "file": "f1/2a53abd1794e7950.mp3",
+      "text": "die Zahnbürste",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 12288
+    },
+    "m1|einschlafen": {
+      "file": "m1/5ec325ebadf72a96.mp3",
+      "text": "einschlafen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8832
+    },
+    "f1|gemütlich": {
+      "file": "f1/5e11a854363694cd.mp3",
+      "text": "gemütlich",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9600
+    },
+    "m1|gähnen": {
+      "file": "m1/79af987815e2e703.mp3",
+      "text": "gähnen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 6144
+    },
+    "f1|klingeln": {
+      "file": "f1/6a859324000133e1.mp3",
+      "text": "klingeln",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 7680
+    },
+    "m1|losgehen": {
+      "file": "m1/9cc37957d03c5a19.mp3",
+      "text": "losgehen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|manchmal": {
+      "file": "f1/9c920c0b50135b00.mp3",
+      "text": "manchmal",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8448
+    },
+    "m1|meistens": {
+      "file": "m1/4991f716a544eb22.mp3",
+      "text": "meistens",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7872
+    },
+    "f1|nie": {
+      "file": "f1/9d0cba35e9b8842d.mp3",
+      "text": "nie",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 5568
+    },
+    "m1|ordentlich": {
+      "file": "m1/76f0bd5408d1e8ab.mp3",
+      "text": "ordentlich",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8064
+    },
+    "f1|planen": {
+      "file": "f1/91c3fdb19c3a43c6.mp3",
+      "text": "planen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 7872
+    },
+    "m1|pünktlich": {
+      "file": "m1/019def2fe603a75a.mp3",
+      "text": "pünktlich",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7872
+    },
+    "f1|selten": {
+      "file": "f1/2fb88c04287496ab.mp3",
+      "text": "selten",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 7680
+    },
+    "m1|sich anziehen": {
+      "file": "m1/c6b4a4ad9159aa74.mp3",
+      "text": "sich anziehen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9216
+    },
+    "f1|sich ausruhen": {
+      "file": "f1/1db859ec8141a41d.mp3",
+      "text": "sich ausruhen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 11136
+    },
+    "m1|sich beeilen": {
+      "file": "m1/e2e2af434be97671.mp3",
+      "text": "sich beeilen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8832
+    },
+    "f1|sich duschen": {
+      "file": "f1/0caa09cb4f84ffa9.mp3",
+      "text": "sich duschen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9408
+    },
+    "m1|sich entspannen": {
+      "file": "m1/e3112f6d8f25e568.mp3",
+      "text": "sich entspannen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9600
+    },
+    "f1|sich freuen": {
+      "file": "f1/3a3c1e3bcc3fcd47.mp3",
+      "text": "sich freuen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9216
+    },
+    "m1|sich kämmen": {
+      "file": "m1/a4b05c7b39634e9a.mp3",
+      "text": "sich kämmen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7872
+    },
+    "f1|sich treffen": {
+      "file": "f1/42f37266e3f5d771.mp3",
+      "text": "sich treffen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9792
+    },
+    "m1|sich waschen": {
+      "file": "m1/28e5da2c54878512.mp3",
+      "text": "sich waschen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8064
+    },
+    "f1|sofort": {
+      "file": "f1/ed4c44012e63462a.mp3",
+      "text": "sofort",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|spazieren gehen": {
+      "file": "m1/4b3ef1cb79b08bec.mp3",
+      "text": "spazieren gehen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10944
+    },
+    "f1|staubsaugen": {
+      "file": "f1/e058c9ef81f42405.mp3",
+      "text": "staubsaugen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10176
+    },
+    "m1|täglich": {
+      "file": "m1/a895f02c8d528953.mp3",
+      "text": "täglich",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7488
+    },
+    "f1|zubereiten": {
+      "file": "f1/f6e8722c1f079d1f.mp3",
+      "text": "zubereiten",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10560
+    },
+    "m1|Abends haben wir in einer gemütlichen Pension übernachtet.": {
+      "file": "m1/359fefeae3366dc8.mp3",
+      "text": "Abends haben wir in einer gemütlichen Pension übernachtet.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 29376
+    },
+    "f1|Als Kind durfte ich jeden Tag Fußball spielen.": {
+      "file": "f1/80c11f3f8dbccb06.mp3",
+      "text": "Als Kind durfte ich jeden Tag Fußball spielen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27264
+    },
+    "m1|Als ich ein Kind war, lebten wir in Kairo.": {
+      "file": "m1/3e08ed2ab27853a8.mp3",
+      "text": "Als ich ein Kind war, lebten wir in Kairo.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23040
+    },
+    "f1|Als ich in Berlin war, habe ich das Fest besucht.": {
+      "file": "f1/881d887a312c3c40.mp3",
+      "text": "Als ich in Berlin war, habe ich das Fest besucht.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 28416
+    },
+    "m1|Als ich letztes Jahr in Wien war, hat es geschneit.": {
+      "file": "m1/dfcb26ae9e47550f.mp3",
+      "text": "Als ich letztes Jahr in Wien war, hat es geschneit.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 25152
+    },
+    "f1|Am Samstag bin ich früh aufgewacht und habe das Zimmer aufgeräumt.": {
+      "file": "f1/3c15ff6433023fff.mp3",
+      "text": "Am Samstag bin ich früh aufgewacht und habe das Zimmer aufgeräumt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 37824
+    },
+    "m1|Am Samstag haben wir eine große Wanderung gemacht und viel fotografiert.": {
+      "file": "m1/a6670711ce888099.mp3",
+      "text": "Am Samstag haben wir eine große Wanderung gemacht und viel fotografiert.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 36288
+    },
+    "f1|Am Sonntag sind wir spät zurückgekommen.": {
+      "file": "f1/e687cabb9153fe10.mp3",
+      "text": "Am Sonntag sind wir spät zurückgekommen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24000
+    },
+    "m1|Am Sonntagabend sind wir müde, aber glücklich zurückgekommen.": {
+      "file": "m1/20e81304b1984564.mp3",
+      "text": "Am Sonntagabend sind wir müde, aber glücklich zurückgekommen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 31680
+    },
+    "f1|Am Sonntagabend sind wir zurückgekommen.": {
+      "file": "f1/49defc414e25963f.mp3",
+      "text": "Am Sonntagabend sind wir zurückgekommen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23808
+    },
+    "m1|Am ersten Mai ziehen wir in die neue Wohnung ein.": {
+      "file": "m1/34c5b6c32b7ba4b0.mp3",
+      "text": "Am ersten Mai ziehen wir in die neue Wohnung ein.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23808
+    },
+    "f1|An der Rezeption bekommen Sie den Zimmerschlüssel.": {
+      "file": "f1/d2845d337ba0853d.mp3",
+      "text": "An der Rezeption bekommen Sie den Zimmerschlüssel.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27072
+    },
+    "m1|Anzeige: Helles, geräumiges Zimmer in einer 3er-WG ab sofort frei!": {
+      "file": "m1/5b3c7566dd280ad5.mp3",
+      "text": "Anzeige: Helles, geräumiges Zimmer in einer 3er-WG ab sofort frei!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 46080
+    },
+    "f1|Auf dem Stadtplan sehen wir den Weg zum Museum.": {
+      "file": "f1/82659208c7c54c4d.mp3",
+      "text": "Auf dem Stadtplan sehen wir den Weg zum Museum.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 26880
+    },
+    "m1|Auf den Tisch.": {
+      "file": "m1/896f664491849693.mp3",
+      "text": "Auf den Tisch.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8640
+    },
+    "f1|Baumwolle ist bequemer als Wolle.": {
+      "file": "f1/39e86e723b9ee3d9.mp3",
+      "text": "Baumwolle ist bequemer als Wolle.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21312
+    },
+    "m1|Begründen Sie Ihre Meinung mit 'weil'.": {
+      "file": "m1/eb2bc6d4fd21ab2b.mp3",
+      "text": "Begründen Sie Ihre Meinung mit 'weil'.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20928
+    },
+    "f1|Berlin ist größer als Bonn.": {
+      "file": "f1/a204b39cf66210ab.mp3",
+      "text": "Berlin ist größer als Bonn.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19008
+    },
+    "m1|Bitte kreuzen Sie die richtige Lösung an.": {
+      "file": "m1/4998ac52c449e7d4.mp3",
+      "text": "Bitte kreuzen Sie die richtige Lösung an.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19968
+    },
+    "f1|Damals haben wir oft zusammen gelernt.": {
+      "file": "f1/4c9e99666fff6d3e.mp3",
+      "text": "Damals haben wir oft zusammen gelernt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23040
+    },
+    "m1|Danach bin ich mit Freunden spazieren gegangen.": {
+      "file": "m1/a5642893f1262752.mp3",
+      "text": "Danach bin ich mit Freunden spazieren gegangen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22464
+    },
+    "f1|Darf ich Ihnen etwas zu trinken anbieten?": {
+      "file": "f1/6f17f0043ab5030e.mp3",
+      "text": "Darf ich Ihnen etwas zu trinken anbieten?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22848
+    },
+    "m1|Das Gebäude hat einen modernen Aufzug.": {
+      "file": "m1/2135ce5685b46af1.mp3",
+      "text": "Das Gebäude hat einen modernen Aufzug.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21888
+    },
+    "f1|Das Haus hat einen modernen Aufzug.": {
+      "file": "f1/9560193271e30bde.mp3",
+      "text": "Das Haus hat einen modernen Aufzug.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22656
+    },
+    "m1|Das Hotel liegt direkt neben dem Bahnhof.": {
+      "file": "m1/768da6a2988fbaea.mp3",
+      "text": "Das Hotel liegt direkt neben dem Bahnhof.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22464
+    },
+    "f1|Das Hotel steht direkt vor dem Bahnhof.": {
+      "file": "f1/9c808f44e1bf55e5.mp3",
+      "text": "Das Hotel steht direkt vor dem Bahnhof.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24000
+    },
+    "m1|Das Wetter am See war einfach herrlich!": {
+      "file": "m1/5d41717623626a40.mp3",
+      "text": "Das Wetter am See war einfach herrlich!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19392
+    },
+    "f1|Das Wohnzimmer ist sehr geräumig.": {
+      "file": "f1/ec82bd3f18a54a06.mp3",
+      "text": "Das Wohnzimmer ist sehr geräumig.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21888
+    },
+    "m1|Das gemeinsame Essen am Sonntag ist eine Tradition.": {
+      "file": "m1/167d56dddea0b478.mp3",
+      "text": "Das gemeinsame Essen am Sonntag ist eine Tradition.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 27840
+    },
+    "f1|Das ist ein schöner Balkon.": {
+      "file": "f1/6555e29c5508bac6.mp3",
+      "text": "Das ist ein schöner Balkon.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 16896
+    },
+    "m1|Das neue Tablet gehört ihm.": {
+      "file": "m1/dadfdd494aae9af3.mp3",
+      "text": "Das neue Tablet gehört ihm.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16896
+    },
+    "f1|Der Arzt sagt, ich soll viel Wasser trinken.": {
+      "file": "f1/9adc506f349d0c35.mp3",
+      "text": "Der Arzt sagt, ich soll viel Wasser trinken.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 26304
+    },
+    "m1|Der Arzt sagte, ich musste mich drei Tage erholen.": {
+      "file": "m1/6d38e8f837055c96.mp3",
+      "text": "Der Arzt sagte, ich musste mich drei Tage erholen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 27840
+    },
+    "f1|Der Bildschirm von meinem Laptop ist groß.": {
+      "file": "f1/3f708b5e482e7dc4.mp3",
+      "text": "Der Bildschirm von meinem Laptop ist groß.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25344
+    },
+    "m1|Der Koffer steht im (in dem) Flur. (Wo?)": {
+      "file": "m1/742b7b7c20f21bab.mp3",
+      "text": "Der Koffer steht im (in dem) Flur. (Wo?)",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 27456
+    },
+    "f1|Der Pullover ist teurer als das Hemd.": {
+      "file": "f1/90ce1ca7f4a3f4c2.mp3",
+      "text": "Der Pullover ist teurer als das Hemd.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23424
+    },
+    "m1|Der Vermieter lässt das Bad renovieren.": {
+      "file": "m1/202d2617815eafad.mp3",
+      "text": "Der Vermieter lässt das Bad renovieren.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20736
+    },
+    "f1|Der Zug hat leider zwanzig Minuten Verspätung.": {
+      "file": "f1/31fa04c09b2a37d5.mp3",
+      "text": "Der Zug hat leider zwanzig Minuten Verspätung.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27072
+    },
+    "m1|Der Zug hat zwanzig Minuten Verspätung.": {
+      "file": "m1/54ff0cce75c29cbb.mp3",
+      "text": "Der Zug hat zwanzig Minuten Verspätung.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21888
+    },
+    "f1|Der Zug hält direkt vor dem Hotel.": {
+      "file": "f1/e6834b1c0d96f91a.mp3",
+      "text": "Der Zug hält direkt vor dem Hotel.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20928
+    },
+    "m1|Die Fahrt hat fast vier Stunden gedauert, aber das Wetter war herrlich.": {
+      "file": "m1/90569b45b4a68c15.mp3",
+      "text": "Die Fahrt hat fast vier Stunden gedauert, aber das Wetter war herrlich.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 36288
+    },
+    "f1|Die Kaution beträgt zwei Monatsmieten.": {
+      "file": "f1/4b689b5d6371897a.mp3",
+      "text": "Die Kaution beträgt zwei Monatsmieten.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25728
+    },
+    "m1|Die Kaution ist 900 Euro und der Mietvertrag läuft unbefristet.": {
+      "file": "m1/5422af5f6f04b31d.mp3",
+      "text": "Die Kaution ist 900 Euro und der Mietvertrag läuft unbefristet.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 37824
+    },
+    "f1|Die Miete beträgt 480 Euro inklusive Nebenkosten.": {
+      "file": "f1/7452a3c22727e589.mp3",
+      "text": "Die Miete beträgt 480 Euro inklusive Nebenkosten.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 37056
+    },
+    "m1|Die Reise war ein tolles Erlebnis.": {
+      "file": "m1/02429db631e7c2b6.mp3",
+      "text": "Die Reise war ein tolles Erlebnis.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19584
+    },
+    "f1|Die Sprechstunde beginnt montags um 8 Uhr.": {
+      "file": "f1/935c965ad4418ba8.mp3",
+      "text": "Die Sprechstunde beginnt montags um 8 Uhr.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27456
+    },
+    "m1|Die Wohnung liegt im vierten Stock, aber es gibt einen Aufzug.": {
+      "file": "m1/bfc97b3f8b920dff.mp3",
+      "text": "Die Wohnung liegt im vierten Stock, aber es gibt einen Aufzug.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 34560
+    },
+    "f1|Die Zugfahrt hat zwei Stunden gedauert.": {
+      "file": "f1/43719f16378b420c.mp3",
+      "text": "Die Zugfahrt hat zwei Stunden gedauert.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24000
+    },
+    "m1|Die blauen Schuhe sind schicker, aber die schwarzen sind bequemer.": {
+      "file": "m1/fa9e3c373c3df5e5.mp3",
+      "text": "Die blauen Schuhe sind schicker, aber die schwarzen sind bequemer.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 31680
+    },
+    "f1|Die neue Kollektion ist sehr modisch.": {
+      "file": "f1/83b2c904a22462d3.mp3",
+      "text": "Die neue Kollektion ist sehr modisch.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23616
+    },
+    "m1|Die neue Küche gefällt mir gut.": {
+      "file": "m1/140edfcb89bee824.mp3",
+      "text": "Die neue Küche gefällt mir gut.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17280
+    },
+    "f1|Die neue Serie gefällt uns sehr gut.": {
+      "file": "f1/889c52d83645e3bb.mp3",
+      "text": "Die neue Serie gefällt uns sehr gut.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23040
+    },
+    "m1|Die Ärztin hat meinen Hals gründlich untersucht.": {
+      "file": "m1/f2c0378b7726409f.mp3",
+      "text": "Die Ärztin hat meinen Hals gründlich untersucht.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 24768
+    },
+    "f1|Diese App gefällt ihr sehr gut.": {
+      "file": "f1/d6a97579324c6a08.mp3",
+      "text": "Diese App gefällt ihr sehr gut.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19392
+    },
+    "m1|Diese App gefällt mir sehr, weil sie beim Deutschlernen hilft.": {
+      "file": "m1/3bed9dc9651e5cea.mp3",
+      "text": "Diese App gefällt mir sehr, weil sie beim Deutschlernen hilft.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 28992
+    },
+    "f1|Diese App ist beim Lernen sehr nützlich.": {
+      "file": "f1/1c5b5c1117ff6fd1.mp3",
+      "text": "Diese App ist beim Lernen sehr nützlich.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23424
+    },
+    "m1|Diese Jacke ist billiger als der Mantel.": {
+      "file": "m1/554c9093c0a77303.mp3",
+      "text": "Diese Jacke ist billiger als der Mantel.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21312
+    },
+    "f1|Diese Sportschuhe sind viel bequemer.": {
+      "file": "f1/7b6e48104b0a8b89.mp3",
+      "text": "Diese Sportschuhe sind viel bequemer.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22272
+    },
+    "m1|Dieser Abschnitt gehört zu Lesen Teil 2.": {
+      "file": "m1/1190ecdbee513079.mp3",
+      "text": "Dieser Abschnitt gehört zu Lesen Teil 2.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23040
+    },
+    "f1|Dieser Mantel gefällt mir am besten.": {
+      "file": "f1/939d793e56d72730.mp3",
+      "text": "Dieser Mantel gefällt mir am besten.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21312
+    },
+    "m1|Dieser warme Pullover besteht aus reiner Wolle.": {
+      "file": "m1/fe87928183418363.mp3",
+      "text": "Dieser warme Pullover besteht aus reiner Wolle.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 24384
+    },
+    "f1|Dieses Buch ist interessanter als das andere.": {
+      "file": "f1/83118d308175b6bb.mp3",
+      "text": "Dieses Buch ist interessanter als das andere.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25920
+    },
+    "m1|Dieses Dorf ist ein beliebter Ausflugsort.": {
+      "file": "m1/6fa92e262585bb4b.mp3",
+      "text": "Dieses Dorf ist ein beliebter Ausflugsort.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23424
+    },
+    "f1|Dieses T-Shirt besteht aus reiner Baumwolle.": {
+      "file": "f1/f0abdb6c7ba332b5.mp3",
+      "text": "Dieses T-Shirt besteht aus reiner Baumwolle.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 26304
+    },
+    "m1|Du kannst die App kostenlos herunterladen.": {
+      "file": "m1/cfafefa10d18fb23.mp3",
+      "text": "Du kannst die App kostenlos herunterladen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21120
+    },
+    "f1|Durch regelmäßigen Sport bleibe ich fit.": {
+      "file": "f1/9021f7e478795e52.mp3",
+      "text": "Durch regelmäßigen Sport bleibe ich fit.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24384
+    },
+    "m1|Durchsage (2x hören): Liebe Kunden, heute schließt unser Kaufhaus schon um 19 Uhr wegen Inventur.": {
+      "file": "m1/db4df839e1165b14.mp3",
+      "text": "Durchsage (2x hören): Liebe Kunden, heute schließt unser Kaufhaus schon um 19 Uhr wegen Inventur.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 60480
+    },
+    "f1|Eine gesunde Ernährung gibt viel Energie.": {
+      "file": "f1/8fb1829117f25fa8.mp3",
+      "text": "Eine gesunde Ernährung gibt viel Energie.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24576
+    },
+    "m1|Eine gesunde Ernährung ist wichtig.": {
+      "file": "m1/f1e6ddcb756a0a66.mp3",
+      "text": "Eine gesunde Ernährung ist wichtig.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19392
+    },
+    "f1|Eine höfliche Bitte beginnt oft mit 'Könnten Sie...?'": {
+      "file": "f1/c1c814b258f3715c.mp3",
+      "text": "Eine höfliche Bitte beginnt oft mit 'Könnten Sie...?'",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 30144
+    },
+    "m1|Er hat das Buch schon gelesen.": {
+      "file": "m1/1d8b0deb638a69fb.mp3",
+      "text": "Er hat das Buch schon gelesen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15360
+    },
+    "f1|Er hat mir eine Geschichte erzählt.": {
+      "file": "f1/7165d29a55b03797.mp3",
+      "text": "Er hat mir eine Geschichte erzählt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19392
+    },
+    "m1|Er hat seinen Regenschirm vergessen.": {
+      "file": "m1/3d435b5d9b3c8e0b.mp3",
+      "text": "Er hat seinen Regenschirm vergessen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17856
+    },
+    "f1|Er hat seiner Oma eine Ansichtskarte geschickt.": {
+      "file": "f1/b69ba5289b6d0a04.mp3",
+      "text": "Er hat seiner Oma eine Ansichtskarte geschickt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 26880
+    },
+    "m1|Er hatte keine Zeit, trotzdem kam er zur Party.": {
+      "file": "m1/56c456728a9d00cb.mp3",
+      "text": "Er hatte keine Zeit, trotzdem kam er zur Party.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 26688
+    },
+    "f1|Er hofft, dass er bald eine gute Arbeit findet.": {
+      "file": "f1/2ca41261eac46445.mp3",
+      "text": "Er hofft, dass er bald eine gute Arbeit findet.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 29184
+    },
+    "m1|Er ist zu Hause geblieben.": {
+      "file": "m1/9b26e20f3f9c5342.mp3",
+      "text": "Er ist zu Hause geblieben.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14016
+    },
+    "f1|Er kauft einen großen Schrank.": {
+      "file": "f1/9d18ce1da7047fe8.mp3",
+      "text": "Er kauft einen großen Schrank.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18240
+    },
+    "m1|Er lernt Deutsch, weil er hier studieren möchte.": {
+      "file": "m1/c4a7a8bc2ac591d3.mp3",
+      "text": "Er lernt Deutsch, weil er hier studieren möchte.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22464
+    },
+    "f1|Er lernt jeden Tag, weil er schnell Deutsch sprechen will.": {
+      "file": "f1/97023f25684d62b2.mp3",
+      "text": "Er lernt jeden Tag, weil er schnell Deutsch sprechen will.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 29184
+    },
+    "m1|Er war wütend, weil der Bus zu spät kam.": {
+      "file": "m1/fffa3ea340c87eac.mp3",
+      "text": "Er war wütend, weil der Bus zu spät kam.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22656
+    },
+    "f1|Erzähl mir bitte von deinem Wochenende!": {
+      "file": "f1/620d4edb61372891.mp3",
+      "text": "Erzähl mir bitte von deinem Wochenende!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21312
+    },
+    "m1|Es hat geregnet, trotzdem sind wir spazieren gegangen.": {
+      "file": "m1/3a22d5d0b03ea492.mp3",
+      "text": "Es hat geregnet, trotzdem sind wir spazieren gegangen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 28032
+    },
+    "f1|Es liegt auf dem Bett.": {
+      "file": "f1/839bb359ef468f22.mp3",
+      "text": "Es liegt auf dem Bett.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 14208
+    },
+    "m1|Es regnet, trotzdem feiern wir im Garten.": {
+      "file": "m1/a7423cc5694c86b6.mp3",
+      "text": "Es regnet, trotzdem feiern wir im Garten.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 24000
+    },
+    "f1|Felix: Klar, Oma! Ich zeige dir, wie man das Passwort eingibt.": {
+      "file": "f1/dd7983bae4164f1a.mp3",
+      "text": "Felix: Klar, Oma! Ich zeige dir, wie man das Passwort eingibt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 48960
+    },
+    "m1|Für das Fest trägt sie ein schickes Kleid.": {
+      "file": "m1/ae081c67ea1c597a.mp3",
+      "text": "Für das Fest trägt sie ein schickes Kleid.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20928
+    },
+    "f1|Für den Sommer ist Baumwolle am besten.": {
+      "file": "f1/4d955bb904a52d9e.mp3",
+      "text": "Für den Sommer ist Baumwolle am besten.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23424
+    },
+    "m1|Für die Suppe brauchen wir frische Zutaten.": {
+      "file": "m1/def2df55811d3fac.mp3",
+      "text": "Für die Suppe brauchen wir frische Zutaten.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21696
+    },
+    "f1|Gast: Danke! Wo kann ich mein Gepäck abstellen?": {
+      "file": "f1/35265b3c48693ac1.mp3",
+      "text": "Gast: Danke! Wo kann ich mein Gepäck abstellen?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 32832
+    },
+    "m1|Gast: Guten Tag! Ich habe ein Einzelzimmer für drei Nächte gebucht.": {
+      "file": "m1/c3e4d151b6ca8489.mp3",
+      "text": "Gast: Guten Tag! Ich habe ein Einzelzimmer für drei Nächte gebucht.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 37824
+    },
+    "f1|Gehört das Handy dir?": {
+      "file": "f1/8c4a7ace54d1487c.mp3",
+      "text": "Gehört das Handy dir?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 13056
+    },
+    "m1|Gestern musste ich lange arbeiten.": {
+      "file": "m1/856320d5b0a37305.mp3",
+      "text": "Gestern musste ich lange arbeiten.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17472
+    },
+    "f1|Gute Planung ist für die Prüfung notwendig.": {
+      "file": "f1/774e1c866bc8fd6a.mp3",
+      "text": "Gute Planung ist für die Prüfung notwendig.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25920
+    },
+    "m1|Hallo Sara, ich habe leider eine Erkältung, deshalb kann ich heute nicht kommen.": {
+      "file": "m1/675809fae54dedb7.mp3",
+      "text": "Hallo Sara, ich habe leider eine Erkältung, deshalb kann ich heute nicht kommen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 41088
+    },
+    "f1|Hast du das Buch schon gelesen?": {
+      "file": "f1/0abf8309d22900a8.mp3",
+      "text": "Hast du das Buch schon gelesen?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17664
+    },
+    "m1|Hören Sie die Durchsage zweimal genau an.": {
+      "file": "m1/0f5fd486231aad42.mp3",
+      "text": "Hören Sie die Durchsage zweimal genau an.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21312
+    },
+    "f1|Ich bin gestern um 6 Uhr aufgestanden.": {
+      "file": "f1/ea8de34cb6518be9.mp3",
+      "text": "Ich bin gestern um 6 Uhr aufgestanden.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24192
+    },
+    "m1|Ich bin glücklich, weil ich die Prüfung bestanden habe.": {
+      "file": "m1/3f644024b63588f8.mp3",
+      "text": "Ich bin glücklich, weil ich die Prüfung bestanden habe.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 25344
+    },
+    "f1|Ich bin heute sehr glücklich.": {
+      "file": "f1/ca32604f3df019e2.mp3",
+      "text": "Ich bin heute sehr glücklich.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17472
+    },
+    "m1|Ich bin mit dem Kurs sehr zufrieden.": {
+      "file": "m1/71319e76fd711fa1.mp3",
+      "text": "Ich bin mit dem Kurs sehr zufrieden.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18240
+    },
+    "f1|Ich bin mit meinem Ergebnis zufrieden.": {
+      "file": "f1/df7a8674da52e9bd.mp3",
+      "text": "Ich bin mit meinem Ergebnis zufrieden.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21312
+    },
+    "m1|Ich bin müde, trotzdem lerne ich noch zehn Minuten.": {
+      "file": "m1/0c7fd71e6d1eae03.mp3",
+      "text": "Ich bin müde, trotzdem lerne ich noch zehn Minuten.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 26304
+    },
+    "f1|Ich bin um sieben Uhr aufgewacht.": {
+      "file": "f1/ac30a11a8a18d0fa.mp3",
+      "text": "Ich bin um sieben Uhr aufgewacht.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20160
+    },
+    "m1|Ich bleibe zu Hause, weil ich müde bin.": {
+      "file": "m1/2ff91930996bd530.mp3",
+      "text": "Ich bleibe zu Hause, weil ich müde bin.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20928
+    },
+    "f1|Ich danke dir herzlich für deine Hilfe!": {
+      "file": "f1/e0b7b9ba132e636e.mp3",
+      "text": "Ich danke dir herzlich für deine Hilfe!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21120
+    },
+    "m1|Ich finde, dass Deutsch sehr interessant ist.": {
+      "file": "m1/ffeeeda3d1068441.mp3",
+      "text": "Ich finde, dass Deutsch sehr interessant ist.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23616
+    },
+    "f1|Ich freue mich sehr auf den Urlaub.": {
+      "file": "f1/dc022d8b14d98a67.mp3",
+      "text": "Ich freue mich sehr auf den Urlaub.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19584
+    },
+    "m1|Ich glaube, dass der Kurs bald beginnt.": {
+      "file": "m1/bc85d371c4a129fc.mp3",
+      "text": "Ich glaube, dass der Kurs bald beginnt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21696
+    },
+    "f1|Ich glaube, dass diese Sprache für meine Zukunft sehr wichtig ist.": {
+      "file": "f1/44d3fbdb8cf6e269.mp3",
+      "text": "Ich glaube, dass diese Sprache für meine Zukunft sehr wichtig ist.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 41088
+    },
+    "m1|Ich glaube, dass diese Übung sehr nützlich ist.": {
+      "file": "m1/70f945c4c84a3948.mp3",
+      "text": "Ich glaube, dass diese Übung sehr nützlich ist.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 24960
+    },
+    "f1|Ich gratuliere dir herzlich und komme sehr gern zu deinem Fest!": {
+      "file": "f1/1262420fecacc907.mp3",
+      "text": "Ich gratuliere dir herzlich und komme sehr gern zu deinem Fest!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 33792
+    },
+    "m1|Ich gratuliere dir herzlich zur bestandenen Prüfung!": {
+      "file": "m1/bd99d314eae5e701.mp3",
+      "text": "Ich gratuliere dir herzlich zur bestandenen Prüfung!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 25728
+    },
+    "f1|Ich habe am Samstag meine Sachen eingepackt.": {
+      "file": "f1/db0058fcefd06e26.mp3",
+      "text": "Ich habe am Samstag meine Sachen eingepackt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25728
+    },
+    "m1|Ich habe dir eine kurze Nachricht geschickt.": {
+      "file": "m1/628c5ccb367422d2.mp3",
+      "text": "Ich habe dir eine kurze Nachricht geschickt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20160
+    },
+    "f1|Ich habe ein schönes Café entdeckt.": {
+      "file": "f1/507454a003d29e28.mp3",
+      "text": "Ich habe ein schönes Café entdeckt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20736
+    },
+    "m1|Ich habe einen Brief geschrieben.": {
+      "file": "m1/0e8dfd62053afc19.mp3",
+      "text": "Ich habe einen Brief geschrieben.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15744
+    },
+    "f1|Ich habe einen Kaffee getrunken.": {
+      "file": "f1/8762c59b2c35b3fd.mp3",
+      "text": "Ich habe einen Kaffee getrunken.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18816
+    },
+    "m1|Ich habe gestern Deutsch gelernt.": {
+      "file": "m1/1db5fd2fa8ab110b.mp3",
+      "text": "Ich habe gestern Deutsch gelernt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16704
+    },
+    "f1|Ich habe gestern eine E-Mail geschrieben.": {
+      "file": "f1/fdc6f02a484c9148.mp3",
+      "text": "Ich habe gestern eine E-Mail geschrieben.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22272
+    },
+    "m1|Ich habe gestern viel gearbeitet.": {
+      "file": "m1/e3c8a60991de2b8c.mp3",
+      "text": "Ich habe gestern viel gearbeitet.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18432
+    },
+    "f1|Ich habe kürzlich ein interessantes Buch gelesen.": {
+      "file": "f1/f45343fd97c57487.mp3",
+      "text": "Ich habe kürzlich ein interessantes Buch gelesen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27264
+    },
+    "m1|Ich habe leider meine Fahrkarte verloren.": {
+      "file": "m1/b461aec3184e162d.mp3",
+      "text": "Ich habe leider meine Fahrkarte verloren.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20736
+    },
+    "f1|Ich habe meine Kollegen im Café getroffen.": {
+      "file": "f1/92160cc5dc13717c.mp3",
+      "text": "Ich habe meine Kollegen im Café getroffen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24000
+    },
+    "m1|Ich habe meine Tasche im Zug vergessen.": {
+      "file": "m1/e438e9bd73ac5050.mp3",
+      "text": "Ich habe meine Tasche im Zug vergessen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19584
+    },
+    "f1|Ich habe meinen Freund vom Bahnhof abgeholt.": {
+      "file": "f1/0a66e117861a6f39.mp3",
+      "text": "Ich habe meinen Freund vom Bahnhof abgeholt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 26304
+    },
+    "m1|Ich habe viele schöne Berge fotografiert.": {
+      "file": "m1/671895ab818414cc.mp3",
+      "text": "Ich habe viele schöne Berge fotografiert.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22080
+    },
+    "f1|Ich hoffe, dass du morgen Zeit hast.": {
+      "file": "f1/6d9753144fc653a2.mp3",
+      "text": "Ich hoffe, dass du morgen Zeit hast.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22656
+    },
+    "m1|Ich konnte gestern leider nicht kommen, weil ich eine Erkältung hatte.": {
+      "file": "m1/7f79a040c44d5c7a.mp3",
+      "text": "Ich konnte gestern leider nicht kommen, weil ich eine Erkältung hatte.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 33408
+    },
+    "f1|Ich konnte gestern nicht zur Arbeit gehen.": {
+      "file": "f1/99b583260fad55c3.mp3",
+      "text": "Ich konnte gestern nicht zur Arbeit gehen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 21696
+    },
+    "m1|Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.": {
+      "file": "m1/b8e64e4360412c5e.mp3",
+      "text": "Ich lerne Deutsch, weil ich in Berlin arbeiten möchte.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 25536
+    },
+    "f1|Ich lerne Deutsch, weil ich in Deutschland studieren möchte.": {
+      "file": "f1/4f99aafca08cda21.mp3",
+      "text": "Ich lerne Deutsch, weil ich in Deutschland studieren möchte.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 29568
+    },
+    "m1|Ich miete einen großen Keller.": {
+      "file": "m1/419559665459897f.mp3",
+      "text": "Ich miete einen großen Keller.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 16512
+    },
+    "f1|Ich möchte eine helle und geräumige Wohnung mieten.": {
+      "file": "f1/de2e5e1f441c1bff.mp3",
+      "text": "Ich möchte eine helle und geräumige Wohnung mieten.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 26688
+    },
+    "m1|Ich schicke dir den Link per Nachricht.": {
+      "file": "m1/f5640a9298da19f5.mp3",
+      "text": "Ich schicke dir den Link per Nachricht.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18240
+    },
+    "f1|Ich stelle den Koffer in den Flur. (Wohin?)": {
+      "file": "f1/6b673d612d0043b5.mp3",
+      "text": "Ich stelle den Koffer in den Flur. (Wohin?)",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25728
+    },
+    "m1|Ich stimme dir vollkommen zu.": {
+      "file": "m1/77bdee2342b16229.mp3",
+      "text": "Ich stimme dir vollkommen zu.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15744
+    },
+    "f1|Ich war krank und konnte nicht zum Kurs kommen.": {
+      "file": "f1/00e84ef45cd16e50.mp3",
+      "text": "Ich war krank und konnte nicht zum Kurs kommen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24768
+    },
+    "m1|Ich war über das Geschenk sehr überrascht.": {
+      "file": "m1/a1ecf1eb9902a966.mp3",
+      "text": "Ich war über das Geschenk sehr überrascht.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19968
+    },
+    "f1|Ich warte vor dem Bahnhof.": {
+      "file": "f1/c14bb267f1bbd5df.mp3",
+      "text": "Ich warte vor dem Bahnhof.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 17088
+    },
+    "m1|Im Urlaub haben wir viel Neues erlebt.": {
+      "file": "m1/1ae3e4fe801b870b.mp3",
+      "text": "Im Urlaub haben wir viel Neues erlebt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21120
+    },
+    "f1|Immer wenn ich Geburtstag habe, kocht meine Mutter.": {
+      "file": "f1/c2941ed57dae1196.mp3",
+      "text": "Immer wenn ich Geburtstag habe, kocht meine Mutter.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27840
+    },
+    "m1|In München gibt es im Herbst ein großes Fest.": {
+      "file": "m1/06fb9b70ec8c3a99.mp3",
+      "text": "In München gibt es im Herbst ein großes Fest.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23616
+    },
+    "f1|In Teil 3 planen Sie gemeinsam einen Ausflug.": {
+      "file": "f1/6de8c4ac9b826ec0.mp3",
+      "text": "In Teil 3 planen Sie gemeinsam einen Ausflug.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 28992
+    },
+    "m1|Interview (2x hören): Moderator: Frau Klein, seit wann arbeiten Sie als Ärztin? — Seit fünf Jahren, und ich helfe meinen Patienten sehr gern.": {
+      "file": "m1/a0af352e9bcdc951.mp3",
+      "text": "Interview (2x hören): Moderator: Frau Klein, seit wann arbeiten Sie als Ärztin? — Seit fünf Jahren, und ich helfe meinen Patienten sehr gern.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 84672
+    },
+    "f1|Jonas: Es war super! Ich bin mit Freunden in die Berge gefahren.": {
+      "file": "f1/7630fe42d4922867.mp3",
+      "text": "Jonas: Es war super! Ich bin mit Freunden in die Berge gefahren.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 43008
+    },
+    "m1|Jonas: Ja, vier Stunden! Und ich habe viele Fotos gemacht.": {
+      "file": "m1/18ae3f604a11820f.mp3",
+      "text": "Jonas: Ja, vier Stunden! Und ich habe viele Fotos gemacht.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 38976
+    },
+    "f1|Kann ich den Pullover gegen Größe L umtauschen?": {
+      "file": "f1/5c8129bc7093b810.mp3",
+      "text": "Kann ich den Pullover gegen Größe L umtauschen?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27456
+    },
+    "m1|Kannst du das Tablet mit dem WLAN verbinden?": {
+      "file": "m1/fd63dbdc58585553.mp3",
+      "text": "Kannst du das Tablet mit dem WLAN verbinden?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22080
+    },
+    "f1|Kannst du mir bitte das Passwort geben?": {
+      "file": "f1/d78743da40f86544.mp3",
+      "text": "Kannst du mir bitte das Passwort geben?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20736
+    },
+    "m1|Kannst du mir bitte den Stadtplan leihen?": {
+      "file": "m1/28e94e358e8118b1.mp3",
+      "text": "Kannst du mir bitte den Stadtplan leihen?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18816
+    },
+    "f1|Kannst du mir bitte helfen?": {
+      "file": "f1/d274f2bdde240abe.mp3",
+      "text": "Kannst du mir bitte helfen?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 15360
+    },
+    "m1|Kundin: Entschuldigung, ich möchte diese Jacke gern umtauschen.": {
+      "file": "m1/9ed738c61539965a.mp3",
+      "text": "Kundin: Entschuldigung, ich möchte diese Jacke gern umtauschen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 34752
+    },
+    "f1|Kundin: Ja, hier! Die Jacke ist mir leider zu eng, eine Nummer größer wäre bequemer.": {
+      "file": "f1/78ec9c5892434118.mp3",
+      "text": "Kundin: Ja, hier! Die Jacke ist mir leider zu eng, eine Nummer größer wäre bequemer.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 59328
+    },
+    "m1|Könnten Sie mir bitte das Salz geben?": {
+      "file": "m1/8021549099803571.mp3",
+      "text": "Könnten Sie mir bitte das Salz geben?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17856
+    },
+    "f1|Könnten Sie mir bitte die Rechnung bringen?": {
+      "file": "f1/bdb5c2b6f931e446.mp3",
+      "text": "Könnten Sie mir bitte die Rechnung bringen?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20160
+    },
+    "m1|Könnten Sie mir bitte helfen?": {
+      "file": "m1/5408474724ff5463.mp3",
+      "text": "Könnten Sie mir bitte helfen?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14208
+    },
+    "f1|Könnten Sie mir noch die genaue Adresse schicken?": {
+      "file": "f1/f11300268c20a4ef.mp3",
+      "text": "Könnten Sie mir noch die genaue Adresse schicken?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23232
+    },
+    "m1|Könnten wir uns am Samstag um 15 Uhr im Café treffen?": {
+      "file": "m1/a15566dfcc0503bb.mp3",
+      "text": "Könnten wir uns am Samstag um 15 Uhr im Café treffen?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 29952
+    },
+    "f1|Lea: Guten Morgen, Jonas! Wie war dein Wochenende?": {
+      "file": "f1/4a8dc98848e0d256.mp3",
+      "text": "Lea: Guten Morgen, Jonas! Wie war dein Wochenende?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 38208
+    },
+    "m1|Lea: Habt ihr eine lange Wanderung gemacht?": {
+      "file": "m1/08b08eceb0a72150.mp3",
+      "text": "Lea: Habt ihr eine lange Wanderung gemacht?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 24576
+    },
+    "f1|Lea: Toll! Ich habe am Samstag nur die Wohnung aufgeräumt.": {
+      "file": "f1/ec9bbb6122543260.mp3",
+      "text": "Lea: Toll! Ich habe am Samstag nur die Wohnung aufgeräumt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 39168
+    },
+    "m1|Leider habe ich am See meinen alten Hut verloren, aber ich habe eine Ansichtskarte für dich gekauft.": {
+      "file": "m1/0e9d669e3f9dfb5f.mp3",
+      "text": "Leider habe ich am See meinen alten Hut verloren, aber ich habe eine Ansichtskarte für dich gekauft.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 49728
+    },
+    "f1|Lesen Sie jede Anweisung vor der Aufgabe.": {
+      "file": "f1/37c3215e447cb680.mp3",
+      "text": "Lesen Sie jede Anweisung vor der Aufgabe.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24960
+    },
+    "m1|Liebe Oma, wir sind am Freitagmorgen gut am Bodensee angekommen.": {
+      "file": "m1/c4cee916181bef26.mp3",
+      "text": "Liebe Oma, wir sind am Freitagmorgen gut am Bodensee angekommen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 35136
+    },
+    "f1|Man soll sich jeden Tag an der frischen Luft bewegen.": {
+      "file": "f1/acf6c152650a1eea.mp3",
+      "text": "Man soll sich jeden Tag an der frischen Luft bewegen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 28416
+    },
+    "m1|Mein Gepäck steht schon im Flur.": {
+      "file": "m1/944eda66aa41efd7.mp3",
+      "text": "Mein Gepäck steht schon im Flur.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17088
+    },
+    "f1|Mein Handy liegt auf dem Schreibtisch.": {
+      "file": "f1/310ae819e1ff18ba.mp3",
+      "text": "Mein Handy liegt auf dem Schreibtisch.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20736
+    },
+    "m1|Mein Passwort muss mindestens acht Zeichen haben.": {
+      "file": "m1/8bce079a43910bb4.mp3",
+      "text": "Mein Passwort muss mindestens acht Zeichen haben.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 25536
+    },
+    "f1|Meiner Meinung nach ist Deutsch logisch.": {
+      "file": "f1/5cc1e3300d862631.mp3",
+      "text": "Meiner Meinung nach ist Deutsch logisch.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22656
+    },
+    "m1|Morgen ist ein Fest, deshalb kaufen wir frische Zutaten.": {
+      "file": "m1/d3abe19174200634.mp3",
+      "text": "Morgen ist ein Fest, deshalb kaufen wir frische Zutaten.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 30336
+    },
+    "f1|Nach der Grippe muss man sich gut erholen.": {
+      "file": "f1/7b69c75aff4aa814.mp3",
+      "text": "Nach der Grippe muss man sich gut erholen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23232
+    },
+    "m1|Nadia: Am Samstag kommen zwanzig Gäste zu unserem Sommerfest.": {
+      "file": "m1/cdd56cd3614c2bd2.mp3",
+      "text": "Nadia: Am Samstag kommen zwanzig Gäste zu unserem Sommerfest.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 36864
+    },
+    "f1|Nadia: Würdest du bitte die frischen Zutaten für den Salat kaufen?": {
+      "file": "f1/487d1df1ebf7a62e.mp3",
+      "text": "Nadia: Würdest du bitte die frischen Zutaten für den Salat kaufen?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 41856
+    },
+    "m1|Oma: Danke dir! Jetzt bin ich verbunden und kann Nachrichten lesen.": {
+      "file": "m1/1254ddff0112b9cf.mp3",
+      "text": "Oma: Danke dir! Jetzt bin ich verbunden und kann Nachrichten lesen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 37056
+    },
+    "f1|Oma: Felix, kannst du mir kurz helfen? Mein Tablet funktioniert nicht.": {
+      "file": "f1/fdff01332629dd79.mp3",
+      "text": "Oma: Felix, kannst du mir kurz helfen? Mein Tablet funktioniert nicht.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 47616
+    },
+    "m1|Patient: Viel besser! Vorgestern hatte ich eine starke Erkältung und konnte kaum schlafen.": {
+      "file": "m1/6569060109e0cbc9.mp3",
+      "text": "Patient: Viel besser! Vorgestern hatte ich eine starke Erkältung und konnte kaum schlafen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 47808
+    },
+    "f1|Paul: Es ist warm, deshalb können wir draußen sitzen.": {
+      "file": "f1/8d81ee8613473150.mp3",
+      "text": "Paul: Es ist warm, deshalb können wir draußen sitzen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 34368
+    },
+    "m1|Plötzlich hat es stark geregnet.": {
+      "file": "m1/93434311c2b377e9.mp3",
+      "text": "Plötzlich hat es stark geregnet.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18432
+    },
+    "f1|Rezeption: Stellen Sie es einfach in den Raum hinter der Rezeption.": {
+      "file": "f1/1b39c1f489a77828.mp3",
+      "text": "Rezeption: Stellen Sie es einfach in den Raum hinter der Rezeption.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 43008
+    },
+    "m1|Rezeption: Willkommen! Ihr Zimmer liegt im zweiten Stock, direkt neben dem Aufzug.": {
+      "file": "m1/0afc762a7bdc6517.mp3",
+      "text": "Rezeption: Willkommen! Ihr Zimmer liegt im zweiten Stock, direkt neben dem Aufzug.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 47232
+    },
+    "f1|Samira: Außerdem brauche ich kein Auto, weil die U-Bahn alle fünf Minuten fährt.": {
+      "file": "f1/81276c02ed45a11c.mp3",
+      "text": "Samira: Außerdem brauche ich kein Auto, weil die U-Bahn alle fünf Minuten fährt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 54912
+    },
+    "m1|Samira: Ich wohne gern in der Stadt, weil es hier viele Kurse und Cafés gibt.": {
+      "file": "m1/8ac03888ff310f5f.mp3",
+      "text": "Samira: Ich wohne gern in der Stadt, weil es hier viele Kurse und Cafés gibt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 46080
+    },
+    "f1|Schreiben Sie eine kurze Mitteilung an Ihren Freund.": {
+      "file": "f1/83364b208d5a9c50.mp3",
+      "text": "Schreiben Sie eine kurze Mitteilung an Ihren Freund.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27648
+    },
+    "m1|Sie bleibt zu Hause, weil sie krank ist.": {
+      "file": "m1/5066c9af43f014b6.mp3",
+      "text": "Sie bleibt zu Hause, weil sie krank ist.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21312
+    },
+    "f1|Sie glaubt, dass der Film spannend ist.": {
+      "file": "f1/edd4f504918c1718.mp3",
+      "text": "Sie glaubt, dass der Film spannend ist.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24960
+    },
+    "m1|Sie hat eine Pizza gegessen.": {
+      "file": "m1/ed9fc862aeb58ede.mp3",
+      "text": "Sie hat eine Pizza gegessen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15552
+    },
+    "f1|Sie hat eine neue Tasche gekauft.": {
+      "file": "f1/db6c800063e59443.mp3",
+      "text": "Sie hat eine neue Tasche gekauft.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20736
+    },
+    "m1|Sie hat einen großen Balkon und eine moderne Küche.": {
+      "file": "m1/45ba1cd48daeac9e.mp3",
+      "text": "Sie hat einen großen Balkon und eine moderne Küche.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 26112
+    },
+    "f1|Sie hat einen leckeren Kuchen mitgebracht.": {
+      "file": "f1/f63e6cc04d534c4f.mp3",
+      "text": "Sie hat einen leckeren Kuchen mitgebracht.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23808
+    },
+    "m1|Sie hat einen warmen Mantel gekauft.": {
+      "file": "m1/6418813f5c05ac01.mp3",
+      "text": "Sie hat einen warmen Mantel gekauft.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 19008
+    },
+    "f1|Sie hat lange mit ihrer Oma telefoniert.": {
+      "file": "f1/9c147c203fdefd52.mp3",
+      "text": "Sie hat lange mit ihrer Oma telefoniert.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24384
+    },
+    "m1|Sie sollen mehr schlafen.": {
+      "file": "m1/da82de8a0398189b.mp3",
+      "text": "Sie sollen mehr schlafen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 12480
+    },
+    "f1|Sind die Nebenkosten schon in der Miete?": {
+      "file": "f1/01eca3bb0a1b5c7d.mp3",
+      "text": "Sind die Nebenkosten schon in der Miete?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 22656
+    },
+    "m1|Stellen Sie das Gepäck bitte in den Flur.": {
+      "file": "m1/c7d97ce19558a42c.mp3",
+      "text": "Stellen Sie das Gepäck bitte in den Flur.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20352
+    },
+    "f1|Teil 2 (Wegweiser): Erdgeschoss: Bäckerei, Zeitungen | 1. Stock: Damenmode | 2. Stock: Sport & Schuhe | 3. Stock: Café & Kundendienst.": {
+      "file": "f1/8d2f0acc707f1aeb.mp3",
+      "text": "Teil 2 (Wegweiser): Erdgeschoss: Bäckerei, Zeitungen | 1. Stock: Damenmode | 2. Stock: Sport & Schuhe | 3. Stock: Café & Kundendienst.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 123456
+    },
+    "m1|Teil 3 (E-Mail): Hallo Jonas, unser Zug hatte Verspätung, deshalb kommen wir erst um 18:30 Uhr an.": {
+      "file": "m1/fed210c650687d47.mp3",
+      "text": "Teil 3 (E-Mail): Hallo Jonas, unser Zug hatte Verspätung, deshalb kommen wir erst um 18:30 Uhr an.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 63360
+    },
+    "f1|Timo: Ich glaube, dass das Leben auf dem Land ruhiger und gesünder ist.": {
+      "file": "f1/c6107e6fb8a9dc02.mp3",
+      "text": "Timo: Ich glaube, dass das Leben auf dem Land ruhiger und gesünder ist.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 48000
+    },
+    "m1|Timo: Morgens bin ich glücklich, weil ich die Vögel im Garten höre.": {
+      "file": "m1/3c07e1fbcd4ac911.mp3",
+      "text": "Timo: Morgens bin ich glücklich, weil ich die Vögel im Garten höre.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 38976
+    },
+    "f1|Unsere Wanderung in den Bergen war super.": {
+      "file": "f1/292b3fef98dbeb59.mp3",
+      "text": "Unsere Wanderung in den Bergen war super.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24768
+    },
+    "m1|Vergiss nicht, das Dokument zu speichern!": {
+      "file": "m1/6051e3674f8463c8.mp3",
+      "text": "Vergiss nicht, das Dokument zu speichern!",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22464
+    },
+    "f1|Vergiss nicht, die Datei zu speichern!": {
+      "file": "f1/4714c8d8472ec125.mp3",
+      "text": "Vergiss nicht, die Datei zu speichern!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23616
+    },
+    "m1|Verkäufer: Haben Sie den Kassenbon dabei?": {
+      "file": "m1/ffbcc77cf6623718.mp3",
+      "text": "Verkäufer: Haben Sie den Kassenbon dabei?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 25536
+    },
+    "f1|Vor der Prüfung bin ich immer aufgeregt.": {
+      "file": "f1/19f7aaa997e006ac.mp3",
+      "text": "Vor der Prüfung bin ich immer aufgeregt.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23040
+    },
+    "m1|Vorgestern war ich noch in Hamburg.": {
+      "file": "m1/715b3698b3d8c59f.mp3",
+      "text": "Vorgestern war ich noch in Hamburg.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18432
+    },
+    "f1|Wann seid ihr nach München geflogen?": {
+      "file": "f1/8aefc570fc03d68b.mp3",
+      "text": "Wann seid ihr nach München geflogen?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20544
+    },
+    "m1|Warum bist du so traurig?": {
+      "file": "m1/2d48d248467cf93d.mp3",
+      "text": "Warum bist du so traurig?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 15168
+    },
+    "f1|Was hast du am Wochenende erlebt?": {
+      "file": "f1/41aea2efcc1ad775.mp3",
+      "text": "Was hast du am Wochenende erlebt?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19968
+    },
+    "m1|Was ist der Grund für deine Entscheidung?": {
+      "file": "m1/642e34056bca4818.mp3",
+      "text": "Was ist der Grund für deine Entscheidung?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18624
+    },
+    "f1|Was ist gestern Abend passiert?": {
+      "file": "f1/8fc67f81c99f5e20.mp3",
+      "text": "Was ist gestern Abend passiert?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19968
+    },
+    "m1|Was ist gestern passiert?": {
+      "file": "m1/96a5ebeae2389533.mp3",
+      "text": "Was ist gestern passiert?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 13824
+    },
+    "f1|Wegen einer Erkältung musste ich im Bett bleiben.": {
+      "file": "f1/e80a60b255b71e0e.mp3",
+      "text": "Wegen einer Erkältung musste ich im Bett bleiben.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 25728
+    },
+    "m1|Welches Kleid gefällt dir am besten?": {
+      "file": "m1/e4d0f3d5cedb9a35.mp3",
+      "text": "Welches Kleid gefällt dir am besten?",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 18624
+    },
+    "f1|Wie gefällt euch der neue Film?": {
+      "file": "f1/11afef3e80caf053.mp3",
+      "text": "Wie gefällt euch der neue Film?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18432
+    },
+    "m1|Wir erwarten heute Abend zehn Gäste.": {
+      "file": "m1/c66372fa0c9c1585.mp3",
+      "text": "Wir erwarten heute Abend zehn Gäste.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20544
+    },
+    "f1|Wir haben Gäste, deshalb koche ich viel.": {
+      "file": "f1/7d88a4f165515166.mp3",
+      "text": "Wir haben Gäste, deshalb koche ich viel.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24384
+    },
+    "m1|Wir haben das Zimmer aufgeräumt.": {
+      "file": "m1/c0b79da619e062b7.mp3",
+      "text": "Wir haben das Zimmer aufgeräumt.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 17280
+    },
+    "f1|Wir haben ein Doppelzimmer mit Frühstück gebucht.": {
+      "file": "f1/37d68d27d6a1080e.mp3",
+      "text": "Wir haben ein Doppelzimmer mit Frühstück gebucht.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 26304
+    },
+    "m1|Wir haben einen neuen Mietvertrag unterschrieben.": {
+      "file": "m1/df113f35c28a18b1.mp3",
+      "text": "Wir haben einen neuen Mietvertrag unterschrieben.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22464
+    },
+    "f1|Wir haben in einer kleinen Pension übernachtet.": {
+      "file": "f1/3500fe7b1d048b94.mp3",
+      "text": "Wir haben in einer kleinen Pension übernachtet.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 27264
+    },
+    "m1|Wir haben lange telefoniert.": {
+      "file": "m1/72886ac4e8df1f98.mp3",
+      "text": "Wir haben lange telefoniert.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 14976
+    },
+    "f1|Wir haben viel Deutsch gesprochen.": {
+      "file": "f1/0070f6850c125fa0.mp3",
+      "text": "Wir haben viel Deutsch gesprochen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 19200
+    },
+    "m1|Wir haben viel erlebt und schöne Fotos gemacht.": {
+      "file": "m1/1cacf914519a6a84.mp3",
+      "text": "Wir haben viel erlebt und schöne Fotos gemacht.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 25152
+    },
+    "f1|Wir hoffen, dass du bald gesund wirst.": {
+      "file": "f1/d2d5fa0ff058aa1d.mp3",
+      "text": "Wir hoffen, dass du bald gesund wirst.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24192
+    },
+    "m1|Wir mussten zwei Stunden im Wartezimmer warten.": {
+      "file": "m1/a4d1cd7b9dff5184.mp3",
+      "text": "Wir mussten zwei Stunden im Wartezimmer warten.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 23616
+    },
+    "f1|Wir müssen den Zug um 8 Uhr erreichen.": {
+      "file": "f1/9152cadf31994ddf.mp3",
+      "text": "Wir müssen den Zug um 8 Uhr erreichen.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23424
+    },
+    "m1|Wir nehmen den Bus, weil es stark regnet.": {
+      "file": "m1/72b62c5601809775.mp3",
+      "text": "Wir nehmen den Bus, weil es stark regnet.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 22464
+    },
+    "f1|Wir sind gestern drei Stunden gewandert.": {
+      "file": "f1/58b745c934d506d6.mp3",
+      "text": "Wir sind gestern drei Stunden gewandert.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 23616
+    },
+    "m1|Wir sind mit dem Zug nach Köln gefahren.": {
+      "file": "m1/0229d3a818f9bd82.mp3",
+      "text": "Wir sind mit dem Zug nach Köln gefahren.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 20352
+    },
+    "f1|Wir sind nach Berlin gefahren.": {
+      "file": "f1/e374d6ac5796bca1.mp3",
+      "text": "Wir sind nach Berlin gefahren.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18240
+    },
+    "m1|Wir sind zwei Stunden im Park spazieren gegangen.": {
+      "file": "m1/dbcfda2bb6130736.mp3",
+      "text": "Wir sind zwei Stunden im Park spazieren gegangen.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 24960
+    },
+    "f1|Wir suchen eine ruhige Wohnung.": {
+      "file": "f1/6f02d3849b555323.mp3",
+      "text": "Wir suchen eine ruhige Wohnung.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 18816
+    },
+    "m1|Wir unterschreiben morgen den neuen Mietvertrag.": {
+      "file": "m1/54952dc50fc1f5f1.mp3",
+      "text": "Wir unterschreiben morgen den neuen Mietvertrag.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 24000
+    },
+    "f1|Zum Umtauschen brauchen Sie den Kassenbon.": {
+      "file": "f1/83205751e9fdc641.mp3",
+      "text": "Zum Umtauschen brauchen Sie den Kassenbon.",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 24384
+    },
+    "m1|Zum Umtauschen braucht man den Kassenbon.": {
+      "file": "m1/37a26e155857c468.mp3",
+      "text": "Zum Umtauschen braucht man den Kassenbon.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 21504
+    },
+    "f1|abholen": {
+      "file": "f1/ad2a29241f9eeeba.mp3",
+      "text": "abholen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8448
+    },
+    "m1|anbieten": {
+      "file": "m1/2e27489aea50f6d7.mp3",
+      "text": "anbieten",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7488
+    },
+    "f1|ankreuzen": {
+      "file": "f1/e0f512e22855ac36.mp3",
+      "text": "ankreuzen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10176
+    },
+    "m1|aufgeregt": {
+      "file": "m1/c6795f15b68a86b8.mp3",
+      "text": "aufgeregt",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8832
+    },
+    "f1|begründen": {
+      "file": "f1/18176a10f767a0fa.mp3",
+      "text": "begründen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|bequem": {
+      "file": "m1/24d4c27016882007.mp3",
+      "text": "bequem",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7104
+    },
+    "f1|bewegen": {
+      "file": "f1/fe55cf13cf45cc34.mp3",
+      "text": "bewegen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8256
+    },
+    "m1|buchen": {
+      "file": "m1/99dcd8c3739dd361.mp3",
+      "text": "buchen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 6336
+    },
+    "f1|damals": {
+      "file": "f1/2d13a7b1f6e430da.mp3",
+      "text": "damals",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9024
+    },
+    "m1|das Erlebnis": {
+      "file": "m1/538c1343a7b910b0.mp3",
+      "text": "das Erlebnis",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10176
+    },
+    "f1|das Fest": {
+      "file": "f1/70fed1c095b41d9a.mp3",
+      "text": "das Fest",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9024
+    },
+    "m1|das Gepäck": {
+      "file": "m1/d203b593da889c1d.mp3",
+      "text": "das Gepäck",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8064
+    },
+    "f1|das Handy": {
+      "file": "f1/1a4be7ec686f8565.mp3",
+      "text": "das Handy",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9216
+    },
+    "m1|das Passwort": {
+      "file": "m1/4bb693a9839438ef.mp3",
+      "text": "das Passwort",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9792
+    },
+    "f1|dauern": {
+      "file": "f1/0c747a1b87fd9e57.mp3",
+      "text": "dauern",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 6720
+    },
+    "m1|der Abschnitt": {
+      "file": "m1/4593d778b2d7e053.mp3",
+      "text": "der Abschnitt",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8640
+    },
+    "f1|der Aufzug": {
+      "file": "f1/4592c15dc4b6a917.mp3",
+      "text": "der Aufzug",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10368
+    },
+    "m1|der Ausflugsort": {
+      "file": "m1/4c7463af5d1d1d54.mp3",
+      "text": "der Ausflugsort",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 11520
+    },
+    "f1|der Bildschirm": {
+      "file": "f1/98575d41578f2f2b.mp3",
+      "text": "der Bildschirm",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10176
+    },
+    "m1|der Gast": {
+      "file": "m1/827a56475438e699.mp3",
+      "text": "der Gast",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7488
+    },
+    "f1|der Grund": {
+      "file": "f1/1a2846a102867956.mp3",
+      "text": "der Grund",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8832
+    },
+    "m1|der Kassenbon": {
+      "file": "m1/da928ed6ac9ab376.mp3",
+      "text": "der Kassenbon",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9408
+    },
+    "f1|der Mietvertrag": {
+      "file": "f1/16f51ee427e5a72a.mp3",
+      "text": "der Mietvertrag",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 12096
+    },
+    "m1|der Stadtplan": {
+      "file": "m1/88531008c581094e.mp3",
+      "text": "der Stadtplan",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9600
+    },
+    "f1|die Ansichtskarte": {
+      "file": "f1/3f5cdfef555408fe.mp3",
+      "text": "die Ansichtskarte",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 13440
+    },
+    "m1|die Anweisung": {
+      "file": "m1/2061c88aa4142651.mp3",
+      "text": "die Anweisung",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9792
+    },
+    "f1|die Baumwolle": {
+      "file": "f1/1e1c85b05276c3aa.mp3",
+      "text": "die Baumwolle",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10176
+    },
+    "m1|die Durchsage": {
+      "file": "m1/bdd28c6d204fe688.mp3",
+      "text": "die Durchsage",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9408
+    },
+    "f1|die Erkältung": {
+      "file": "f1/888e851d5af043d4.mp3",
+      "text": "die Erkältung",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 11136
+    },
+    "m1|die Ernährung": {
+      "file": "m1/b99ef2e205a92c26.mp3",
+      "text": "die Ernährung",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9024
+    },
+    "f1|die Kaution": {
+      "file": "f1/2b7167900d9d7750.mp3",
+      "text": "die Kaution",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10368
+    },
+    "m1|die Meinung": {
+      "file": "m1/bc67835fda797998.mp3",
+      "text": "die Meinung",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|die Mitteilung": {
+      "file": "f1/bb25f7476ef80ef0.mp3",
+      "text": "die Mitteilung",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10560
+    },
+    "m1|die Nachricht": {
+      "file": "m1/6f13acece81c5046.mp3",
+      "text": "die Nachricht",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8640
+    },
+    "f1|die Nebenkosten": {
+      "file": "f1/a107d8b06b3fb3c9.mp3",
+      "text": "die Nebenkosten",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 12288
+    },
+    "m1|die Rezeption": {
+      "file": "m1/f6dca19a01cbe435.mp3",
+      "text": "die Rezeption",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10368
+    },
+    "f1|die Sprechstunde": {
+      "file": "f1/4f9ff7863e73c697.mp3",
+      "text": "die Sprechstunde",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 11904
+    },
+    "m1|die Tradition": {
+      "file": "m1/be32963c51593dc8.mp3",
+      "text": "die Tradition",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9984
+    },
+    "f1|die Verspätung": {
+      "file": "f1/58dc386790a9bc8c.mp3",
+      "text": "die Verspätung",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10944
+    },
+    "m1|die Wanderung": {
+      "file": "m1/4e64aa46a494090e.mp3",
+      "text": "die Wanderung",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8640
+    },
+    "f1|die Wolle": {
+      "file": "f1/28ce96db7fb8bbe0.mp3",
+      "text": "die Wolle",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8064
+    },
+    "m1|die Zutat": {
+      "file": "m1/9b628433065cd637.mp3",
+      "text": "die Zutat",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 9024
+    },
+    "f1|einpacken": {
+      "file": "f1/464384b092c006c4.mp3",
+      "text": "einpacken",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9024
+    },
+    "m1|einziehen": {
+      "file": "m1/94f71856bfe02125.mp3",
+      "text": "einziehen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7296
+    },
+    "f1|entdecken": {
+      "file": "f1/0aa80854b84b59d8.mp3",
+      "text": "entdecken",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8448
+    },
+    "m1|erleben": {
+      "file": "m1/df295225744f575a.mp3",
+      "text": "erleben",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7104
+    },
+    "f1|erreichen": {
+      "file": "f1/f8c2ebc8f86c4aec.mp3",
+      "text": "erreichen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|erzählen": {
+      "file": "m1/c7ce96576c3c4534.mp3",
+      "text": "erzählen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|fit": {
+      "file": "f1/8f46681d36c0e337.mp3",
+      "text": "fit",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 6336
+    },
+    "m1|fotografieren": {
+      "file": "m1/ae02cc98c73db91c.mp3",
+      "text": "fotografieren",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 10560
+    },
+    "f1|gemeinsam": {
+      "file": "f1/39610b2ff98dd0bf.mp3",
+      "text": "gemeinsam",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9216
+    },
+    "m1|geräumig": {
+      "file": "m1/6f47cccf2cb35626.mp3",
+      "text": "geräumig",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8064
+    },
+    "f1|glauben": {
+      "file": "f1/5900b782518ccce5.mp3",
+      "text": "glauben",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 7104
+    },
+    "m1|glücklich": {
+      "file": "m1/2f248f55c86623b2.mp3",
+      "text": "glücklich",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7104
+    },
+    "f1|gratulieren": {
+      "file": "f1/736c89284ac4e6e8.mp3",
+      "text": "gratulieren",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9984
+    },
+    "m1|herrlich": {
+      "file": "m1/4d4b23224de906c2.mp3",
+      "text": "herrlich",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 6912
+    },
+    "f1|herunterladen": {
+      "file": "f1/2b511fa8b54c9a70.mp3",
+      "text": "herunterladen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 11328
+    },
+    "m1|hoffen": {
+      "file": "m1/41fe7812b0b7c316.mp3",
+      "text": "hoffen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 5952
+    },
+    "f1|höflich": {
+      "file": "f1/56a669a6817438bd.mp3",
+      "text": "höflich",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|kürzlich": {
+      "file": "m1/01281b2b417e39b7.mp3",
+      "text": "kürzlich",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|mitbringen": {
+      "file": "f1/fd4bbd8d8111df64.mp3",
+      "text": "mitbringen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|modisch": {
+      "file": "m1/28a99f24178237c0.mp3",
+      "text": "modisch",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7104
+    },
+    "f1|notwendig": {
+      "file": "f1/7d29c7ed9420fffb.mp3",
+      "text": "notwendig",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10368
+    },
+    "m1|nützlich": {
+      "file": "m1/961aa1b84bf78c08.mp3",
+      "text": "nützlich",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7488
+    },
+    "f1|passieren": {
+      "file": "f1/ab9b8e66da3df9d8.mp3",
+      "text": "passieren",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8832
+    },
+    "m1|plötzlich": {
+      "file": "m1/afa11f6b84c3be9e.mp3",
+      "text": "plötzlich",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7872
+    },
+    "f1|renovieren": {
+      "file": "f1/ff9c7f1760d6fc3c.mp3",
+      "text": "renovieren",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9792
+    },
+    "m1|schick": {
+      "file": "m1/d4b05817f0f8c5a7.mp3",
+      "text": "schick",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 5760
+    },
+    "f1|sich erholen": {
+      "file": "f1/fc64a491e88c8739.mp3",
+      "text": "sich erholen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10944
+    },
+    "m1|sich ärgern": {
+      "file": "m1/f0359dfe27914720.mp3",
+      "text": "sich ärgern",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8448
+    },
+    "f1|speichern": {
+      "file": "f1/950160a067c32f5a.mp3",
+      "text": "speichern",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8640
+    },
+    "m1|traurig": {
+      "file": "m1/7f32437606e960ec.mp3",
+      "text": "traurig",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|umtauschen": {
+      "file": "f1/d48d06ad4862935a.mp3",
+      "text": "umtauschen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 9792
+    },
+    "m1|untersuchen": {
+      "file": "m1/90ad5b7fb7ec7652.mp3",
+      "text": "untersuchen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8640
+    },
+    "f1|verbinden": {
+      "file": "f1/4f1a80db58d8ef47.mp3",
+      "text": "verbinden",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8832
+    },
+    "m1|vergessen": {
+      "file": "m1/f659f458adfafdfe.mp3",
+      "text": "vergessen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|verlieren": {
+      "file": "f1/f6b489135dd6a5d3.mp3",
+      "text": "verlieren",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8832
+    },
+    "m1|vorgestern": {
+      "file": "m1/e7c3f5c83b0e839c.mp3",
+      "text": "vorgestern",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8832
+    },
+    "f1|wütend": {
+      "file": "f1/46567ceac377ea5e.mp3",
+      "text": "wütend",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8448
+    },
+    "m1|zufrieden": {
+      "file": "m1/dc9d48aba1cc459c.mp3",
+      "text": "zufrieden",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8064
+    },
+    "f1|zurückkommen": {
+      "file": "f1/6b676aca4726e9b2.mp3",
+      "text": "zurückkommen",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 10176
+    },
+    "m1|zustimmen": {
+      "file": "m1/9b2430c8030e1373.mp3",
+      "text": "zustimmen",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 7680
+    },
+    "f1|Ärgere dich nicht über kleine Fehler!": {
+      "file": "f1/124f3adfe4503eed.mp3",
+      "text": "Ärgere dich nicht über kleine Fehler!",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 20928
+    },
+    "m1|Ärztin: Gut, dass Sie sich erholt haben. Sie sollen noch zwei Tage Tee trinken.": {
+      "file": "m1/c61c943b3879f9d1.mp3",
+      "text": "Ärztin: Gut, dass Sie sich erholt haben. Sie sollen noch zwei Tage Tee trinken.",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 44160
+    },
+    "f1|Ärztin: Guten Tag! Wie fühlen Sie sich heute?": {
+      "file": "f1/0e9c8176ad536712.mp3",
+      "text": "Ärztin: Guten Tag! Wie fühlen Sie sich heute?",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 33024
+    },
+    "m1|übernachten": {
+      "file": "m1/4db3de99923b5906.mp3",
+      "text": "übernachten",
+      "voice": "m1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-H",
+      "bytes": 8256
+    },
+    "f1|überrascht": {
+      "file": "f1/fddd1a5ed949ad09.mp3",
+      "text": "überrascht",
+      "voice": "f1",
+      "provider": "google",
+      "voice_id": "de-DE-Neural2-G",
+      "bytes": 8832
     }
   }
 }

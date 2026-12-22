@@ -12,8 +12,10 @@ import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/content_repository.dart';
 import '../data/lesson_progress_provider.dart';
+import '../data/level_progression.dart';
 import '../domain/curriculum_models.dart';
 import '../domain/exercise_localizer.dart';
+import '../domain/unit_test_engine.dart';
 import 'widgets/grammar_lesson_widget.dart';
 import 'widgets/learn_card_widget.dart';
 import 'widgets/pronunciation_coach_widget.dart';
@@ -52,7 +54,8 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
   // State for Grammar lessons
   bool _grammarReadingComplete = false;
 
-  // Caches for shuffled options so positions remain stable during rebuilds in a session
+  // Caches for shuffled options and dynamic unit-test question pools per attempt
+  List<CurriculumExercise>? _sessionExercises;
   final Map<int, List<String>> _shuffledExerciseOptions = {};
   final Map<int, List<String>> _shuffledTextOptions = {};
   final Map<int, List<String>> _shuffledStoryOptions = {};
@@ -147,7 +150,10 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
       type: LessonType.vocabulary,
     );
 
-    final exercises = repo.getExercisesForLesson(widget.lessonId);
+    final exercises = _sessionExercises ??= UnitTestEngine.buildSessionExercises(
+      repo: repo,
+      lesson: lesson,
+    );
 
     // Specialized curriculum lesson views
     if (lesson.type == LessonType.grammar && !_grammarReadingComplete) {
@@ -183,7 +189,15 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
 
     // Results screen
     if (_currentIndex >= exercises.length) {
-      return _buildResultsScreen(context, exercises.length, isDark, isArabic, languageCode);
+      final passPercent = (UnitTestEngine.effectivePassThreshold(lesson) * 100).round();
+      return _buildResultsScreen(
+        context,
+        exercises.length,
+        isDark,
+        isArabic,
+        languageCode,
+        passThresholdPercent: passPercent,
+      );
     }
 
     final exercise = exercises[_currentIndex];
@@ -1971,9 +1985,20 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
     );
   }
 
-  Widget _buildResultsScreen(BuildContext context, int total, bool isDark, bool isArabic, String languageCode) {
+  Widget _buildResultsScreen(
+    BuildContext context,
+    int total,
+    bool isDark,
+    bool isArabic,
+    String languageCode, {
+    int passThresholdPercent = 70,
+  }) {
     final percentage = (total > 0 ? (_score / total * 100) : 0).round();
-    final passed = percentage >= 70;
+    final passed = percentage >= passThresholdPercent;
+
+    final lesson =
+        ref.read(contentRepositoryProvider).getLessonById(widget.lessonId);
+    final isGateTest = lesson?.type == LessonType.levelTest;
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.surfaceDark : Colors.white,
@@ -2002,7 +2027,9 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                 const SizedBox(height: 24),
                 Text(
                   passed
-                      ? t(context, Str.lessonCompletedTitle)
+                      ? (isGateTest
+                          ? t(context, Str.gatePassedTitle)
+                          : t(context, Str.lessonCompletedTitle))
                       : t(context, Str.lessonCompletedSub),
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -2020,6 +2047,19 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                     color: AppColors.primary,
                   ),
                 ),
+                if (isGateTest && passed && lesson != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    t(context, Str.levelCourseCompleted,
+                        args: [lesson.level]),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white70 : Colors.black54,
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 8),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -2042,6 +2082,25 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                     onPressed: () {
                       if (passed) {
                         ref.read(lessonProgressProvider.notifier).markLessonCompleted(widget.lessonId);
+                        // Only the canonical gate test (the level's final
+                        // level_test lesson) advances level progression —
+                        // intermediate checkpoints just mark completion.
+                        if (isGateTest && lesson != null) {
+                          final repo = ref.read(contentRepositoryProvider);
+                          final canonicalGate =
+                              repo.getGateTestForLevel(lesson.level);
+                          if (canonicalGate != null &&
+                              canonicalGate.id == lesson.id) {
+                            final progression = ref
+                                .read(levelProgressionProvider.notifier)
+                                .recordGatePass(lesson.level);
+                            // ignore: unawaited_futures
+                            ref.read(authServiceProvider).syncLevelProgress(
+                                  studyingLevel: progression.studyingLevel,
+                                  passedLevel: progression.passedLevel,
+                                );
+                          }
+                        }
                       }
                       context.pop();
                     },
