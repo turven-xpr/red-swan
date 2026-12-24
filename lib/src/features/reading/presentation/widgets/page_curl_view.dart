@@ -2,13 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Interactive physical page-curl widget ported from the perpendicular-bisector
-/// fold geometry of `BookCardDemo`.
+/// Book reader page-turn widget with a smooth **inward page curl** effect.
 ///
-/// Drag horizontally from the right to peel the current page forward, or from
-/// the left to curl the previous page back. Includes dynamic cast shadows on
-/// both the revealed page underneath and the folded underside flap, plus a
-/// subtle corner-peek hint on first mount.
+/// As a page turns forward or backward, its trailing edge bows gently inward
+/// with a cylindrical highlight-and-shadow gradient and casts a soft shadow
+/// onto the revealed page underneath — without showing a harsh folded flap.
+///
+/// Supports both interactive drag gestures and smooth programmatic auto-flips
+/// when [currentPage] updates during synced audiobook playback.
 class PageCurlView extends StatefulWidget {
   const PageCurlView({
     super.key,
@@ -39,24 +40,28 @@ class _PageCurlViewState extends State<PageCurlView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
-  /// Normalized corner position in `(w, h)` space where:
-  /// - `(w, h)` = flat closed page (no curl)
-  /// - `(-w, h)` = completely turned to reveal the next page
-  Offset? _corner;
-  Offset? _animStart;
-  Offset? _animEnd;
+  /// Normalized turn progress in `[0.0, 1.0]`:
+  /// - `0.0` = top page sits flat covering the view
+  /// - `1.0` = top page has curled completely off to the left
+  double _progress = 0.0;
+  double _animStart = 0.0;
+  double _animEnd = 0.0;
   bool _animCompleteTurn = false;
-  bool _animForward = true;
+  bool _isTurning = false;
 
   bool _dragging = false;
   bool _dragForward = true;
-  Offset _dragStartGlobal = Offset.zero;
+  double _dragStartX = 0.0;
+  double _dragStartProgress = 0.0;
+  double _dragNormalizedY = 0.5;
   Size _lastSize = Size.zero;
-  bool _hintScheduled = false;
-  bool _interacted = false;
 
-  static const Duration _turnDuration = Duration(milliseconds: 580);
-  static const Cubic _turnCurve = Cubic(0.3, 0.1, 0.2, 1.0);
+  int? _autoFromPage;
+  int? _autoToPage;
+  int? _lastCommittedPage;
+
+  static const Duration _turnDuration = Duration(milliseconds: 480);
+  static const Cubic _turnCurve = Cubic(0.25, 0.9, 0.3, 1.0);
 
   @override
   void initState() {
@@ -67,6 +72,36 @@ class _PageCurlViewState extends State<PageCurlView>
   }
 
   @override
+  void didUpdateWidget(covariant PageCurlView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentPage != widget.currentPage &&
+        !_dragging &&
+        _lastSize.width > 0) {
+      // Ignore the echo from our own manual drag completion.
+      if (_lastCommittedPage == widget.currentPage) {
+        _lastCommittedPage = null;
+        return;
+      }
+      _lastCommittedPage = null;
+      if (_controller.isAnimating) {
+        _controller.stop();
+      }
+      final forward = widget.currentPage > oldWidget.currentPage;
+      _autoFromPage = oldWidget.currentPage;
+      _autoToPage = widget.currentPage;
+      _dragForward = forward;
+      _dragNormalizedY = 0.5;
+      _isTurning = true;
+      _animCompleteTurn = true;
+      _animStart = forward ? 0.0 : 1.0;
+      _animEnd = forward ? 1.0 : 0.0;
+      _progress = _animStart;
+      _controller.duration = _turnDuration;
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
   void dispose() {
     _controller.removeListener(_onTick);
     _controller.removeStatusListener(_onAnimStatus);
@@ -74,99 +109,63 @@ class _PageCurlViewState extends State<PageCurlView>
     super.dispose();
   }
 
-  void _scheduleHintIfNeeded() {
-    if (!widget.showHint ||
-        _hintScheduled ||
-        _interacted ||
-        widget.itemCount < 2 ||
-        widget.currentPage >= widget.itemCount - 1) {
-      return;
-    }
-    _hintScheduled = true;
-    Future<void>.delayed(const Duration(milliseconds: 650), () {
-      if (!mounted || _interacted || _dragging || _controller.isAnimating) {
-        return;
-      }
-      final w = _lastSize.width;
-      final h = _lastSize.height;
-      if (w <= 0 || h <= 0) return;
-
-      _animForward = true;
-      _animCompleteTurn = false;
-      _animStart = Offset(w, h);
-      _animEnd = Offset(w - 58, h - 42);
-      _controller.duration = const Duration(milliseconds: 420);
-      _controller.forward(from: 0).then((_) {
-        if (!mounted || _interacted || _dragging) return;
-        Future<void>.delayed(const Duration(milliseconds: 220), () {
-          if (!mounted || _interacted || _dragging) return;
-          _animStart = Offset(w - 58, h - 42);
-          _animEnd = Offset(w, h);
-          _controller.duration = const Duration(milliseconds: 420);
-          _controller.forward(from: 0);
-        });
-      });
-    });
-  }
-
   void _onTick() {
-    final start = _animStart;
-    final end = _animEnd;
-    if (start == null || end == null) return;
     final t = _turnCurve.transform(_controller.value);
-    final nextX = start.dx + (end.dx - start.dx) * t;
-    final baseY = start.dy + (end.dy - start.dy) * t;
-    // Slight arc lift when completing a turn so the curl looks organic.
-    final lift = _animCompleteTurn
-        ? math.sin(t * math.pi) * (_lastSize.height * 0.14)
-        : 0.0;
     setState(() {
-      _corner = Offset(nextX, baseY - lift);
+      _progress = _animStart + (_animEnd - _animStart) * t;
     });
   }
 
   void _onAnimStatus(AnimationStatus status) {
     if (status != AnimationStatus.completed) return;
-    if (_animCompleteTurn) {
-      final targetPage = _animForward
+    final wasAuto = _autoToPage != null;
+    final completedForward = _dragForward;
+    final shouldCommit = _animCompleteTurn;
+
+    setState(() {
+      _isTurning = false;
+      _progress = 0.0;
+      _animCompleteTurn = false;
+      _autoFromPage = null;
+      _autoToPage = null;
+    });
+
+    if (!wasAuto && shouldCommit) {
+      final target = completedForward
           ? (widget.currentPage + 1).clamp(0, widget.itemCount - 1)
           : (widget.currentPage - 1).clamp(0, widget.itemCount - 1);
-      setState(() {
-        _corner = null;
-        _animStart = null;
-        _animEnd = null;
-        _animCompleteTurn = false;
-      });
-      if (targetPage != widget.currentPage) {
-        widget.onPageChanged(targetPage);
+      if (target != widget.currentPage) {
+        _lastCommittedPage = target;
+        widget.onPageChanged(target);
       }
-    } else if (_animEnd != null && (_animEnd!.dx - _lastSize.width).abs() < 1) {
-      setState(() {
-        _corner = null;
-        _animStart = null;
-        _animEnd = null;
-      });
     }
   }
 
   void _onHorizontalDragStart(DragStartDetails details) {
-    _interacted = true;
-    _controller.stop();
+    if (_controller.isAnimating) {
+      _controller.stop();
+    }
     final w = _lastSize.width;
     final h = _lastSize.height;
     if (w <= 0 || h <= 0) return;
 
-    _dragStartGlobal = details.globalPosition;
-    // Decide direction from touch position: left third turns back if possible.
-    final startFromLeft = details.localPosition.dx < w * 0.35;
-    if (startFromLeft && widget.currentPage > 0) {
+    _dragStartX = details.globalPosition.dx;
+    _dragNormalizedY = (details.localPosition.dy / h).clamp(0.18, 0.82);
+    _autoFromPage = null;
+    _autoToPage = null;
+
+    if (details.localPosition.dx < w * 0.35 && widget.currentPage > 0) {
       _dragForward = false;
       _dragging = true;
-      setState(() => _corner = Offset(-w, h));
+      _isTurning = true;
+      _dragStartProgress = 1.0;
+      setState(() => _progress = 1.0);
     } else if (widget.currentPage < widget.itemCount - 1) {
       _dragForward = true;
       _dragging = true;
-      setState(() => _corner = Offset(w, h));
+      _isTurning = true;
+      _dragStartProgress = 0.0;
+      setState(() => _progress = 0.0);
     } else {
       _dragging = false;
     }
@@ -178,60 +177,33 @@ class _PageCurlViewState extends State<PageCurlView>
     final h = _lastSize.height;
     if (w <= 0 || h <= 0) return;
 
-    final delta = details.globalPosition - _dragStartGlobal;
-    final rawX = _dragForward ? (w + delta.dx * 1.35) : (-w + delta.dx * 1.35);
-    // Gentle vertical lift as user drags sideways.
-    final progress = _dragForward
-        ? ((w - rawX) / (2 * w)).clamp(0.0, 1.0)
-        : ((rawX + w) / (2 * w)).clamp(0.0, 1.0);
-    final rawY = (h + delta.dy * 0.55 - math.sin(progress * math.pi) * 28)
-        .clamp(h * 0.45, h);
-
+    final dx = details.globalPosition.dx - _dragStartX;
+    final nextProgress = (_dragStartProgress - (dx / w)).clamp(0.0, 1.0);
+    final nextY = (details.localPosition.dy / h).clamp(0.18, 0.82);
     setState(() {
-      _corner = _constrain(rawX, rawY, w, h);
+      _progress = nextProgress;
+      _dragNormalizedY = nextY;
     });
   }
 
   void _onHorizontalDragEnd(DragEndDetails details) {
     if (!_dragging) return;
     _dragging = false;
-    final w = _lastSize.width;
-    final h = _lastSize.height;
-    final current = _corner ?? Offset(w, h);
+
     final vx = details.velocity.pixelsPerSecond.dx;
-
-    final shouldComplete = _dragForward
-        ? (current.dx < w * 0.42 || vx < -320)
-        : (current.dx > -w * 0.42 || vx > 320);
-
-    _animForward = _dragForward;
-    _animCompleteTurn = shouldComplete;
-    _animStart = current;
+    final bool shouldComplete;
     if (_dragForward) {
-      _animEnd = shouldComplete ? Offset(-w, h) : Offset(w, h);
+      shouldComplete = _progress > 0.32 || vx < -320;
+      _animEnd = shouldComplete ? 1.0 : 0.0;
     } else {
-      _animEnd = shouldComplete ? Offset(w, h) : Offset(-w, h);
+      shouldComplete = _progress < 0.68 || vx > 320;
+      _animEnd = shouldComplete ? 0.0 : 1.0;
     }
+
+    _animStart = _progress;
+    _animCompleteTurn = shouldComplete;
     _controller.duration = _turnDuration;
     _controller.forward(from: 0);
-  }
-
-  /// Constrains the dragged corner to valid physical book-page bounds.
-  static Offset _constrain(double rawX, double rawY, double w, double h) {
-    var x = rawX;
-    var y = math.min(rawY, h);
-    final distBottom = math.sqrt(x * x + (y - h) * (y - h));
-    if (distBottom > w && distBottom > 0) {
-      x = (x / distBottom) * w;
-      y = h + ((y - h) / distBottom) * w;
-    }
-    final diagonal = math.sqrt(w * w + h * h);
-    final distTop = math.sqrt(x * x + y * y);
-    if (distTop > diagonal && distTop > 0) {
-      x = (x / distTop) * diagonal;
-      y = (y / distTop) * diagonal;
-    }
-    return Offset(x, y);
   }
 
   @override
@@ -239,34 +211,45 @@ class _PageCurlViewState extends State<PageCurlView>
     return LayoutBuilder(
       builder: (context, constraints) {
         _lastSize = constraints.biggest;
-        if (constraints.maxWidth > 0 && constraints.maxHeight > 0) {
-          _scheduleHintIfNeeded();
+        final w = constraints.maxWidth;
+        final h = constraints.maxHeight;
+
+        final isAutoTurn = _autoFromPage != null && _autoToPage != null;
+        final int topIndex;
+        final int underIndex;
+
+        if (_isTurning) {
+          if (isAutoTurn) {
+            topIndex = _dragForward ? _autoFromPage! : _autoToPage!;
+            underIndex = _dragForward ? _autoToPage! : _autoFromPage!;
+          } else {
+            topIndex = _dragForward
+                ? widget.currentPage
+                : widget.currentPage - 1;
+            underIndex = _dragForward
+                ? widget.currentPage + 1
+                : widget.currentPage;
+          }
+        } else {
+          topIndex = widget.currentPage;
+          underIndex = widget.currentPage;
         }
-
-        final activeCorner = _corner;
-        final isCurling = activeCorner != null &&
-            (_dragging || _controller.isAnimating) &&
-            (activeCorner.dx - constraints.maxWidth).abs() > 0.5;
-
-        // Determine which page is on top (curling) and which is revealed below.
-        final topIndex = isCurling
-            ? (_dragForward ? widget.currentPage : widget.currentPage - 1)
-            : widget.currentPage;
-        final underIndex = isCurling
-            ? (_dragForward ? widget.currentPage + 1 : widget.currentPage)
-            : widget.currentPage;
 
         final validTop = topIndex.clamp(0, widget.itemCount - 1);
         final validUnder = underIndex.clamp(0, widget.itemCount - 1);
 
-        final fold = isCurling
-            ? _FoldGeometry.compute(
-                activeCorner.dx,
-                activeCorner.dy,
-                constraints.maxWidth,
-                constraints.maxHeight,
-              )
-            : null;
+        // Bell-shaped intensity curve peaking in the middle of the turn.
+        final curlIntensity =
+            _isTurning ? math.sin(_progress * math.pi).clamp(0.0, 1.0) : 0.0;
+        // Edge x-position sweeping from right (w) to left (0).
+        final foldX = w * (1.0 - _progress);
+        // How deeply the trailing edge bows inward toward the spine.
+        final bowDepth = math.min(w * 0.11, 34.0) * curlIntensity;
+        // Subtle inward perspective tilt anchored on the left (spine) edge.
+        final inwardTilt = _isTurning ? (-_progress * 0.16 * curlIntensity) : 0.0;
+        // Width of the cylindrical paper curl shading band.
+        final curlBandWidth = math.max(18.0, math.min(54.0, w * 0.15)) *
+            (0.45 + 0.55 * curlIntensity);
 
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
@@ -274,53 +257,77 @@ class _PageCurlViewState extends State<PageCurlView>
           onHorizontalDragStart: _onHorizontalDragStart,
           onHorizontalDragUpdate: _onHorizontalDragUpdate,
           onHorizontalDragEnd: _onHorizontalDragEnd,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // Revealed page underneath
-              if (isCurling && validUnder != validTop)
-                ColoredBox(
-                  color: widget.paperColor,
-                  child: widget.itemBuilder(context, validUnder),
-                ),
+          child: ClipRect(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                // Revealed page underneath (stays crisp and flat)
+                if (_isTurning && validUnder != validTop)
+                  ColoredBox(
+                    color: widget.paperColor,
+                    child: widget.itemBuilder(context, validUnder),
+                  ),
 
-              // Shadow cast by the curled page onto the page underneath
-              if (fold != null)
-                IgnorePointer(
-                  child: CustomPaint(
-                    painter: _FoldShadowPainter(
-                      fold: fold,
-                      isUnderShadow: true,
+                // Soft shadow cast onto the revealed page by the inward curl
+                if (_isTurning && curlIntensity > 0.01)
+                  IgnorePointer(
+                    child: CustomPaint(
+                      size: Size(w, h),
+                      painter: _InwardCurlShadowPainter(
+                        foldX: foldX,
+                        bowDepth: bowDepth,
+                        controlY: h * _dragNormalizedY,
+                        intensity: curlIntensity,
+                        shadowWidth: math.min(44.0, w * 0.12),
+                      ),
                     ),
                   ),
-                ),
 
-              // Front page (clipped along the fold line when curling)
-              if (fold != null)
-                ClipPath(
-                  clipper: _PolygonClipper(fold.coverPolygon),
-                  child: ColoredBox(
+                // Top page clipped with an inward-curving edge + cylinder shading
+                if (_isTurning)
+                  ClipPath(
+                    clipper: _InwardCurlClipper(
+                      foldX: foldX,
+                      bowDepth: bowDepth,
+                      controlY: h * _dragNormalizedY,
+                    ),
+                    child: Transform(
+                      alignment: Alignment.centerLeft,
+                      transform: Matrix4.identity()
+                        ..setEntry(3, 2, 0.00085)
+                        ..rotateY(inwardTilt),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          ColoredBox(
+                            color: widget.paperColor,
+                            child: widget.itemBuilder(context, validTop),
+                          ),
+                          // Cylindrical inward-curl shading & highlight ridge
+                          IgnorePointer(
+                            child: CustomPaint(
+                              size: Size(w, h),
+                              painter: _InwardCurlShadingPainter(
+                                foldX: foldX,
+                                bowDepth: bowDepth,
+                                controlY: h * _dragNormalizedY,
+                                intensity: curlIntensity,
+                                bandWidth: curlBandWidth,
+                                flapColor: widget.flapColor,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                else
+                  ColoredBox(
                     color: widget.paperColor,
                     child: widget.itemBuilder(context, validTop),
                   ),
-                )
-              else
-                ColoredBox(
-                  color: widget.paperColor,
-                  child: widget.itemBuilder(context, validTop),
-                ),
-
-              // Backside flap of the curled page + crease shading
-              if (fold != null && fold.flapPolygon.length >= 3)
-                IgnorePointer(
-                  child: CustomPaint(
-                    painter: _FlapPainter(
-                      fold: fold,
-                      flapColor: widget.flapColor,
-                    ),
-                  ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -328,204 +335,185 @@ class _PageCurlViewState extends State<PageCurlView>
   }
 }
 
-class _FoldGeometry {
-  const _FoldGeometry({
-    required this.coverPolygon,
-    required this.flapPolygon,
-    required this.nx,
-    required this.ny,
-    required this.k,
-    required this.depth,
-  });
+Path _buildInwardEdgePath(
+  Size size,
+  double foldX,
+  double bowDepth,
+  double controlY,
+) {
+  final w = size.width;
+  final h = size.height;
+  // Slightly inset top/bottom corners; the middle bows further inward (left).
+  final edgeTop = (foldX + bowDepth * 0.25).clamp(0.0, w);
+  final edgeBottom = (foldX + bowDepth * 0.25).clamp(0.0, w);
+  final edgePeak = (foldX - bowDepth).clamp(0.0, w);
 
-  final List<Offset> coverPolygon;
-  final List<Offset> flapPolygon;
-  final double nx;
-  final double ny;
-  final double k;
-  final double depth;
-
-  static _FoldGeometry? compute(double rawX, double rawY, double w, double h) {
-    final c = _PageCurlViewState._constrain(rawX, rawY, w, h);
-    final vx = w - c.dx;
-    final vy = h - c.dy;
-    final distance = math.sqrt(vx * vx + vy * vy);
-    if (distance < 0.5) return null;
-
-    final nx = vx / distance;
-    final ny = vy / distance;
-    final k = ((w + c.dx) / 2) * nx + ((h + c.dy) / 2) * ny;
-
-    final page = <Offset>[
-      Offset.zero,
-      Offset(w, 0),
-      Offset(w, h),
-      Offset(0, h),
-    ];
-
-    final cover = _clipHalf(page, nx, ny, k, keepCorner: false);
-    final corner = _clipHalf(page, nx, ny, k, keepCorner: true);
-    final flap = corner.map((p) {
-      final s = p.dx * nx + p.dy * ny - k;
-      return Offset(p.dx - 2 * s * nx, p.dy - 2 * s * ny);
-    }).toList();
-
-    final depth = (distance / 90.0).clamp(0.0, 1.0);
-    return _FoldGeometry(
-      coverPolygon: cover,
-      flapPolygon: flap,
-      nx: nx,
-      ny: ny,
-      k: k,
-      depth: depth,
-    );
-  }
-
-  static List<Offset> _clipHalf(
-    List<Offset> polygon,
-    double nx,
-    double ny,
-    double k, {
-    required bool keepCorner,
-  }) {
-    double side(Offset p) => p.dx * nx + p.dy * ny - k;
-    bool inside(double v) => keepCorner ? v > 0 : v <= 0;
-
-    final out = <Offset>[];
-    for (var i = 0; i < polygon.length; i++) {
-      final a = polygon[i];
-      final b = polygon[(i + 1) % polygon.length];
-      final sa = side(a);
-      final sb = side(b);
-      if (inside(sa)) out.add(a);
-      if (inside(sa) != inside(sb)) {
-        final t = sa / (sa - sb);
-        out.add(Offset(a.dx + (b.dx - a.dx) * t, a.dy + (b.dy - a.dy) * t));
-      }
-    }
-    return out;
-  }
+  return Path()
+    ..moveTo(0, 0)
+    ..lineTo(edgeTop, 0)
+    ..quadraticBezierTo(edgePeak, controlY, edgeBottom, h)
+    ..lineTo(0, h)
+    ..close();
 }
 
-class _PolygonClipper extends CustomClipper<Path> {
-  _PolygonClipper(this.points);
+class _InwardCurlClipper extends CustomClipper<Path> {
+  _InwardCurlClipper({
+    required this.foldX,
+    required this.bowDepth,
+    required this.controlY,
+  });
 
-  final List<Offset> points;
+  final double foldX;
+  final double bowDepth;
+  final double controlY;
 
   @override
   Path getClip(Size size) {
-    final path = Path();
-    if (points.length < 3) return path;
-    path.moveTo(points.first.dx, points.first.dy);
-    for (var i = 1; i < points.length; i++) {
-      path.lineTo(points[i].dx, points[i].dy);
-    }
-    path.close();
-    return path;
+    return _buildInwardEdgePath(size, foldX, bowDepth, controlY);
   }
 
   @override
-  bool shouldReclip(covariant _PolygonClipper oldClipper) => true;
+  bool shouldReclip(covariant _InwardCurlClipper oldClipper) {
+    return oldClipper.foldX != foldX ||
+        oldClipper.bowDepth != bowDepth ||
+        oldClipper.controlY != controlY;
+  }
 }
 
-class _FoldShadowPainter extends CustomPainter {
-  _FoldShadowPainter({
-    required this.fold,
-    required this.isUnderShadow,
+/// Draws the soft cast shadow onto the revealed page right beyond the curl edge.
+class _InwardCurlShadowPainter extends CustomPainter {
+  _InwardCurlShadowPainter({
+    required this.foldX,
+    required this.bowDepth,
+    required this.controlY,
+    required this.intensity,
+    required this.shadowWidth,
   });
 
-  final _FoldGeometry fold;
-  final bool isUnderShadow;
+  final double foldX;
+  final double bowDepth;
+  final double controlY;
+  final double intensity;
+  final double shadowWidth;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final start = Offset(fold.nx * fold.k, fold.ny * fold.k);
-    final dir = Offset(fold.nx, fold.ny);
-    final end = start + dir * 42;
+    final h = size.height;
+    final edgeTop = (foldX + bowDepth * 0.25).clamp(0.0, size.width);
+    final edgeBottom = (foldX + bowDepth * 0.25).clamp(0.0, size.width);
+    final edgePeak = (foldX - bowDepth).clamp(0.0, size.width);
+
+    final shadowPath = Path()
+      ..moveTo(edgeTop, 0)
+      ..lineTo(edgeTop + shadowWidth, 0)
+      ..quadraticBezierTo(
+        edgePeak + shadowWidth,
+        controlY,
+        edgeBottom + shadowWidth,
+        h,
+      )
+      ..lineTo(edgeBottom, h)
+      ..quadraticBezierTo(edgePeak, controlY, edgeTop, 0)
+      ..close();
+
+    final rect = Rect.fromLTWH(
+      (edgePeak).clamp(0.0, size.width),
+      0,
+      shadowWidth + bowDepth * 1.25,
+      h,
+    );
 
     final paint = Paint()
       ..shader = LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
         colors: [
-          Colors.black.withValues(alpha: 0.28 * fold.depth),
-          Colors.black.withValues(alpha: 0.0),
+          Colors.black.withValues(alpha: 0.24 * intensity),
+          Colors.black.withValues(alpha: 0.09 * intensity),
+          Colors.transparent,
         ],
-      ).createShader(Rect.fromPoints(start, end));
+        stops: const [0.0, 0.35, 1.0],
+      ).createShader(rect);
 
-    final remaining = _FoldGeometry._clipHalf(
-      [
-        Offset.zero,
-        Offset(size.width, 0),
-        Offset(size.width, size.height),
-        Offset(0, size.height),
-      ],
-      fold.nx,
-      fold.ny,
-      fold.k,
-      keepCorner: true,
-    );
-    if (remaining.length < 3) return;
-    final path = Path()..moveTo(remaining.first.dx, remaining.first.dy);
-    for (var i = 1; i < remaining.length; i++) {
-      path.lineTo(remaining[i].dx, remaining[i].dy);
-    }
-    path.close();
-    canvas.drawPath(path, paint);
+    canvas.drawPath(shadowPath, paint);
   }
 
   @override
-  bool shouldRepaint(covariant _FoldShadowPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _InwardCurlShadowPainter oldDelegate) {
+    return oldDelegate.foldX != foldX ||
+        oldDelegate.bowDepth != bowDepth ||
+        oldDelegate.controlY != controlY ||
+        oldDelegate.intensity != intensity;
+  }
 }
 
-class _FlapPainter extends CustomPainter {
-  _FlapPainter({
-    required this.fold,
+/// Draws the cylindrical inward-curl shading and glossy ridge on the top page.
+class _InwardCurlShadingPainter extends CustomPainter {
+  _InwardCurlShadingPainter({
+    required this.foldX,
+    required this.bowDepth,
+    required this.controlY,
+    required this.intensity,
+    required this.bandWidth,
     required this.flapColor,
   });
 
-  final _FoldGeometry fold;
+  final double foldX;
+  final double bowDepth;
+  final double controlY;
+  final double intensity;
+  final double bandWidth;
   final Color flapColor;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final pts = fold.flapPolygon;
-    if (pts.length < 3) return;
+    final h = size.height;
+    final leftX = (foldX - bowDepth - bandWidth).clamp(0.0, size.width);
+    final rightX = (foldX + bowDepth * 0.25 + 2.0).clamp(0.0, size.width);
+    if (rightX <= leftX) return;
 
-    final path = Path()..moveTo(pts.first.dx, pts.first.dy);
-    for (var i = 1; i < pts.length; i++) {
-      path.lineTo(pts[i].dx, pts[i].dy);
-    }
-    path.close();
-
-    // Soft drop shadow beneath the lifted flap.
-    canvas.drawShadow(
-      path,
-      Colors.black.withValues(alpha: 0.35 * fold.depth),
-      12 * fold.depth,
-      true,
-    );
-
-    // Underside paper fill.
-    canvas.drawPath(path, Paint()..color = flapColor);
-
-    // Gradient shading curving away from the fold crease.
-    final start = Offset(fold.nx * fold.k, fold.ny * fold.k);
-    final end = start - Offset(fold.nx, fold.ny) * 68;
+    final rect = Rect.fromLTRB(leftX, 0, rightX, h);
     final shadePaint = Paint()
       ..shader = LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
         colors: [
-          Colors.black.withValues(alpha: 0.22 * fold.depth),
-          Colors.white.withValues(alpha: 0.14 * fold.depth),
-          Colors.black.withValues(alpha: 0.04 * fold.depth),
+          Colors.transparent,
+          Colors.black.withValues(alpha: 0.08 * intensity),
+          Colors.white.withValues(alpha: 0.28 * intensity),
+          flapColor.withValues(alpha: 0.32 * intensity),
+          Colors.black.withValues(alpha: 0.20 * intensity),
         ],
-        stops: const [0.0, 0.28, 1.0],
-      ).createShader(Rect.fromPoints(start, end));
+        stops: const [0.0, 0.35, 0.62, 0.84, 1.0],
+      ).createShader(rect);
 
-    canvas.save();
-    canvas.clipPath(path);
-    canvas.drawRect(Offset.zero & size, shadePaint);
-    canvas.restore();
+    canvas.drawRect(rect, shadePaint);
+
+    // Subtle crisp edge line following the curved trailing border
+    final edgeTop = (foldX + bowDepth * 0.25).clamp(0.0, size.width);
+    final edgeBottom = (foldX + bowDepth * 0.25).clamp(0.0, size.width);
+    final edgePeak = (foldX - bowDepth).clamp(0.0, size.width);
+
+    final edgePath = Path()
+      ..moveTo(edgeTop, 0)
+      ..quadraticBezierTo(edgePeak, controlY, edgeBottom, h);
+
+    canvas.drawPath(
+      edgePath,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.1
+        ..color = Colors.black.withValues(alpha: 0.14 * intensity),
+    );
   }
 
   @override
-  bool shouldRepaint(covariant _FlapPainter oldDelegate) => true;
+  bool shouldRepaint(covariant _InwardCurlShadingPainter oldDelegate) {
+    return oldDelegate.foldX != foldX ||
+        oldDelegate.bowDepth != bowDepth ||
+        oldDelegate.controlY != controlY ||
+        oldDelegate.intensity != intensity ||
+        oldDelegate.bandWidth != bandWidth ||
+        oldDelegate.flapColor != flapColor;
+  }
 }

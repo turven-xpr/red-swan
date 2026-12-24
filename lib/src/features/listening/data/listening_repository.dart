@@ -145,7 +145,8 @@ class ListeningRepository {
     return rawList
         .whereType<Map>()
         .map((e) => ListeningTrack.fromJson(Map<String, dynamic>.from(e)))
-        .where((t) => t.audioUrl.isNotEmpty)
+        .where((t) =>
+            t.audioUrl.isNotEmpty && !t.id.toLowerCase().startsWith('books/'))
         .toList();
   }
 

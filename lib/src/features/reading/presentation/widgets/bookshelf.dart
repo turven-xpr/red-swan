@@ -12,6 +12,7 @@ class BookshelfBook {
     required this.color,
     this.author,
     this.badge,
+    this.coverImageUrl,
     this.textColor,
     this.thickness = 44,
   });
@@ -20,6 +21,7 @@ class BookshelfBook {
   final String title;
   final String? author;
   final String? badge;
+  final String? coverImageUrl;
   final Color color;
   final Color? textColor;
   final double thickness;
@@ -517,6 +519,18 @@ class _CoverFace extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
+          if (book.coverImageUrl != null && book.coverImageUrl!.isNotEmpty)
+            Image.network(
+              book.coverImageUrl!,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => _buildTypesetCover(),
+              loadingBuilder: (context, child, progress) {
+                if (progress == null) return child;
+                return _buildTypesetCover();
+              },
+            )
+          else
+            _buildTypesetCover(),
           // Book hinge shading along the spine edge
           const DecoratedBox(
             decoration: BoxDecoration(
@@ -533,57 +547,60 @@ class _CoverFace extends StatelessWidget {
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 18, 16, 18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (book.badge != null && book.badge!.isNotEmpty)
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: textColor.withValues(alpha: 0.16),
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Text(
-                      book.badge!,
-                      style: TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.9,
-                        color: textColor,
-                      ),
-                    ),
-                  ),
-                const SizedBox(height: 16),
-                Text(
-                  book.title,
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
-                    fontFamily: 'serif',
-                    height: 1.18,
-                    color: textColor,
-                  ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTypesetCover() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 18, 16, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (book.badge != null && book.badge!.isNotEmpty)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(
+                color: textColor.withValues(alpha: 0.16),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                book.badge!,
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.9,
+                  color: textColor,
                 ),
-                const Spacer(),
-                if (book.author != null && book.author!.isNotEmpty)
-                  Text(
-                    book.author!.toUpperCase(),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 1.3,
-                      color: textColor.withValues(alpha: 0.78),
-                    ),
-                  ),
-              ],
+              ),
+            ),
+          const SizedBox(height: 16),
+          Text(
+            book.title,
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 19,
+              fontWeight: FontWeight.w700,
+              fontFamily: 'serif',
+              height: 1.18,
+              color: textColor,
             ),
           ),
+          const Spacer(),
+          if (book.author != null && book.author!.isNotEmpty)
+            Text(
+              book.author!.toUpperCase(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 1.3,
+                color: textColor.withValues(alpha: 0.78),
+              ),
+            ),
         ],
       ),
     );

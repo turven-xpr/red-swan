@@ -2,8 +2,9 @@
  * Cloudflare Worker that exposes the `german-audio` R2 bucket to Deutschy.
  *
  * Endpoints:
- *   GET /tracks       -> Lists all .mp3 files in R2 paired with matching .json/.vtt/.srt captions
- *   GET /file/<key>   -> Streams an audio or caption file from R2 (supports Range requests + CORS)
+ *   GET /tracks       -> Lists all .mp3 files in R2 (excluding books/) paired with captions
+ *   GET /books        -> Lists all books under books/ paired with .json, .mp3, and .srt
+ *   GET /file/<key>   -> Streams an audio, book, or caption file from R2 (Range + CORS)
  *
  * Required R2 binding in Cloudflare Dashboard / wrangler.toml:
  *   Binding name: GERMAN_AUDIO
@@ -41,6 +42,10 @@ export default {
       return handleListTracks(request, url, env);
     }
 
+    if (path === '/books') {
+      return handleListBooks(request, url, env);
+    }
+
     if (path.startsWith('/file/')) {
       const key = decodeURIComponent(path.slice('/file/'.length));
       if (!key) {
@@ -72,6 +77,7 @@ async function handleListTracks(request, url, env) {
 
   const tracks = [];
   for (const obj of objects) {
+    if (obj.key.toLowerCase().startsWith('books/')) continue;
     if (!/\.(mp3|m4a|ogg|wav)$/i.test(obj.key)) continue;
 
     const baseKey = obj.key.replace(/\.[^.]+$/, '');
@@ -97,6 +103,77 @@ async function handleListTracks(request, url, env) {
   tracks.sort((a, b) => a.id.localeCompare(b.id));
 
   return jsonResponse({ tracks });
+}
+
+async function handleListBooks(request, url, env) {
+  const prefix = url.searchParams.get('prefix') || 'books/';
+  const objects = [];
+  let cursor;
+
+  do {
+    const listed = await env.GERMAN_AUDIO.list({ prefix, cursor });
+    objects.push(...listed.objects);
+    cursor = listed.truncated ? listed.cursor : undefined;
+  } while (cursor);
+
+  const byKey = new Map(objects.map((o) => [o.key, o]));
+  const baseOrigin = (env.PUBLIC_BASE_URL || url.origin).replace(/\/+$/, '');
+  const fileUrl = (key) =>
+    env.PUBLIC_BASE_URL
+      ? `${baseOrigin}/${encodePath(key)}`
+      : `${baseOrigin}/file/${encodePath(key)}`;
+
+  // Group files under books/ by base key (filename without extension)
+  const baseKeys = new Set();
+  for (const obj of objects) {
+    if (!/\.(json|mp3|m4a|ogg|wav|srt|vtt|jpg|jpeg|webp|png)$/i.test(obj.key)) continue;
+    baseKeys.add(obj.key.replace(/\.[^.]+$/, ''));
+  }
+
+  const books = [];
+  for (const baseKey of baseKeys) {
+    const jsonKey = byKey.has(`${baseKey}.json`) ? `${baseKey}.json` : null;
+    if (!jsonKey) continue; // Only include entries that have a book JSON
+
+    const audioKey = findFirstMatch(baseKey, byKey, ['.mp3', '.m4a', '.ogg', '.wav']);
+    const srtKey = findFirstMatch(baseKey, byKey, ['.srt', '.vtt']);
+    const coverKey = findFirstMatch(baseKey, byKey, ['.webp', '.jpg', '.jpeg', '.png']);
+    const jsonObj = byKey.get(jsonKey);
+    const audioObj = audioKey ? byKey.get(audioKey) : null;
+
+    books.push({
+      id: baseKey,
+      title: formatTitle(baseKey),
+      level: extractLevel(baseKey),
+      jsonKey,
+      jsonUrl: fileUrl(jsonKey),
+      audioKey,
+      audioUrl: audioKey ? fileUrl(audioKey) : null,
+      srtKey,
+      srtUrl: srtKey ? fileUrl(srtKey) : null,
+      coverKey,
+      coverUrl: coverKey ? fileUrl(coverKey) : null,
+      size: audioObj ? audioObj.size : jsonObj?.size ?? 0,
+      uploaded: jsonObj?.uploaded ? jsonObj.uploaded.toISOString() : null,
+    });
+  }
+
+  books.sort((a, b) => a.id.localeCompare(b.id));
+  return jsonResponse({ books });
+}
+
+function findFirstMatch(baseKey, byKey, exts) {
+  for (const ext of exts) {
+    const candidate = `${baseKey}${ext}`;
+    if (byKey.has(candidate)) return candidate;
+  }
+  return null;
+}
+
+function extractLevel(baseKey) {
+  const match = baseKey.match(/\b(A0|A1|A2|B1|B2|C1|C2)\b/i);
+  if (match) return match[1].toUpperCase();
+  return 'A1';
 }
 
 function findCaptionKey(baseKey, byKey) {
@@ -175,6 +252,9 @@ function guessContentType(key) {
   if (lower.endsWith('.json')) return 'application/json; charset=utf-8';
   if (lower.endsWith('.vtt')) return 'text/vtt; charset=utf-8';
   if (lower.endsWith('.srt')) return 'text/plain; charset=utf-8';
+  if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+  if (lower.endsWith('.webp')) return 'image/webp';
+  if (lower.endsWith('.png')) return 'image/png';
   return 'application/octet-stream';
 }
 
