@@ -1,12 +1,8 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/audio/tts_service.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
-import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/reading_repository.dart';
 import 'book_reader_screen.dart';
@@ -110,14 +106,58 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   ];
 
   String? _openBookId;
+  int _activeShelfIndex = 0;
+  final List<GlobalKey> _shelfKeys = [];
+  final ScrollController _scrollController = ScrollController();
   bool _openingRemote = false;
-  bool _isSpeaking = false;
-  StreamSubscription<TtsState>? _ttsSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_onScroll);
+  }
 
   @override
   void dispose() {
-    _ttsSub?.cancel();
+    _scrollController.removeListener(_onScroll);
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (_shelfKeys.isEmpty) return;
+
+    // Pick the shelf closest to the upper reading zone of the viewport so the
+    // airplane glides smoothly as the user scrolls through the shelves.
+    final renderViewport = _scrollController.hasClients;
+    if (!renderViewport) return;
+
+    const anchorY = 180.0;
+    int bestIndex = _activeShelfIndex;
+    double bestDist = double.infinity;
+
+    for (var i = 0; i < _shelfKeys.length; i++) {
+      final ctx = _shelfKeys[i].currentContext;
+      if (ctx == null) continue;
+      final box = ctx.findRenderObject() as RenderBox?;
+      if (box == null || !box.hasSize) continue;
+      final topY = box.localToGlobal(Offset.zero).dy;
+      final dist = (topY - anchorY).abs();
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIndex = i;
+      }
+    }
+
+    // If scrolled all the way to the bottom, land on the last shelf.
+    final pos = _scrollController.position;
+    if (pos.maxScrollExtent > 0 && pos.pixels >= pos.maxScrollExtent - 24) {
+      bestIndex = _shelfKeys.length - 1;
+    }
+
+    if (bestIndex != _activeShelfIndex && mounted) {
+      setState(() => _activeShelfIndex = bestIndex);
+    }
   }
 
   List<_ShelfEntry> _buildEntries(List<R2BookSummary> r2Books) {
@@ -147,23 +187,15 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     return null;
   }
 
-  Future<void> _onBookChanged(String? id) async {
-    if (_isSpeaking) {
-      await ref.read(ttsServiceProvider).stop();
-    }
+  void _onBookChanged(String? id) {
     if (!mounted) return;
     setState(() {
       _openBookId = id;
-      _isSpeaking = false;
     });
   }
 
   Future<void> _openFullReader(_ShelfEntry entry) async {
     if (_openingRemote) return;
-    if (_isSpeaking) {
-      await ref.read(ttsServiceProvider).stop();
-      if (mounted) setState(() => _isSpeaking = false);
-    }
 
     ReaderBook readerBook;
     if (entry.isRemote) {
@@ -211,20 +243,19 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     );
   }
 
-  Future<void> _toggleSpeak(String text) async {
-    final tts = ref.read(ttsServiceProvider);
-    if (_isSpeaking) {
-      await tts.stop();
-      if (mounted) setState(() => _isSpeaking = false);
-      return;
+  String _shelfDescription(BuildContext context, String level) {
+    switch (level) {
+      case 'A1':
+        return t(context, Str.readingShelfDescA1);
+      case 'A2':
+        return t(context, Str.readingShelfDescA2);
+      case 'B1':
+        return t(context, Str.readingShelfDescB1);
+      case 'B2':
+        return t(context, Str.readingShelfDescB2);
+      default:
+        return t(context, Str.readingShelfDescDefault);
     }
-    await _ttsSub?.cancel();
-    _ttsSub = tts.state.listen((state) {
-      if (mounted) {
-        setState(() => _isSpeaking = state == TtsState.playing);
-      }
-    });
-    await tts.speak(text);
   }
 
   @override
@@ -236,18 +267,17 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     final entries = _buildEntries(r2Books);
 
     final selectedId = _openBookId ?? (entries.isNotEmpty ? entries.first.id : null);
-    final selected = _findEntry(entries, selectedId);
 
-    // If the selected book is from R2, pre-load its content to show the real title!
-    final selectedContentAsync = (selected != null && selected.isRemote)
-        ? ref.watch(r2BookContentProvider(selected.r2Summary!))
-        : null;
-
+    // Load each R2 book's JSON content (cached by Riverpod) so every spine
+    // shows the real title from inside the JSON (e.g. "Die falsche Tasche")
+    // instead of the raw filename.
     final books = entries.map((e) {
       String title = e.title;
-      if (e.isRemote && selected?.id == e.id) {
-        final loaded = selectedContentAsync?.value;
-        if (loaded != null) title = loaded.displayTitle;
+      if (e.isRemote) {
+        final loaded = ref.watch(r2BookContentProvider(e.r2Summary!)).value;
+        if (loaded != null && loaded.displayTitle.trim().isNotEmpty) {
+          title = loaded.displayTitle.trim();
+        }
       }
       return BookshelfBook(
         id: e.id,
@@ -260,12 +290,40 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
       );
     }).toList();
 
+    // Build dynamic shelf titles & short descriptions (4 books per shelf)
+    const perShelf = 4;
+    final shelfCount = (books.length / perShelf).ceil();
+    while (_shelfKeys.length < shelfCount) {
+      _shelfKeys.add(GlobalKey());
+    }
+    final shelfTitles = <String>[];
+    final shelfSubtitles = <String>[];
+    for (var s = 0; s < shelfCount; s++) {
+      final start = s * perShelf;
+      final end = (start + perShelf).clamp(0, books.length);
+      final slice = books.sublist(start, end);
+      final levels = slice
+          .map((b) => b.badge)
+          .whereType<String>()
+          .toSet()
+          .toList();
+      final levelLabel = levels.isNotEmpty ? levels.join(' · ') : '';
+      final primaryLevel = levels.isNotEmpty ? levels.first.toUpperCase() : '';
+      shelfTitles.add(
+        levelLabel.isNotEmpty
+            ? '$levelLabel — Shelf ${s + 1}'
+            : 'Shelf ${s + 1}',
+      );
+      shelfSubtitles.add(_shelfDescription(context, primaryLevel));
+    }
+
     return Scaffold(
       backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF8F9FD),
       body: SafeArea(
         child: Stack(
           children: [
             ListView(
+              controller: _scrollController,
               padding: const EdgeInsets.only(bottom: 24),
               children: [
                 Padding(
@@ -309,7 +367,28 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                 Bookshelf(
                   books: books,
                   value: selectedId,
-                  onValueChange: _onBookChanged,
+                  shelfTitles: shelfTitles,
+                  shelfSubtitles: shelfSubtitles,
+                  activeShelfIndex: _activeShelfIndex.clamp(
+                    0,
+                    shelfCount > 0 ? shelfCount - 1 : 0,
+                  ),
+                  onShelfTap: (idx) {
+                    setState(() => _activeShelfIndex = idx);
+                  },
+                  shelfKeys: _shelfKeys,
+                  onValueChange: (id) {
+                    if (id != null) {
+                      final idx = books.indexWhere((b) => b.id == id);
+                      if (idx >= 0) {
+                        final shelfIdx = idx ~/ perShelf;
+                        if (shelfIdx != _activeShelfIndex) {
+                          setState(() => _activeShelfIndex = shelfIdx);
+                        }
+                      }
+                    }
+                    _onBookChanged(id);
+                  },
                   onBookDoubleTap: (id) {
                     final target = _findEntry(entries, id);
                     if (target != null) _openFullReader(target);
@@ -328,33 +407,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                     ),
                   ),
                 ),
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 280),
-                  switchInCurve: Curves.easeOutCubic,
-                  switchOutCurve: Curves.easeInCubic,
-                  child: selected == null
-                      ? const SizedBox.shrink(key: ValueKey('empty'))
-                      : _OpenBookPreviewCard(
-                          key: ValueKey(selected.id),
-                          entry: selected,
-                          loadedContent: selectedContentAsync?.value,
-                          isLoadingContent:
-                              selectedContentAsync?.isLoading ?? false,
-                          isSpeaking: _isSpeaking,
-                          onToggleSpeak: () {
-                            final loaded = selectedContentAsync?.value;
-                            final text = loaded != null
-                                ? loaded.allSentences
-                                    .take(4)
-                                    .map((s) => s.de)
-                                    .join(' ')
-                                : (selected.fallbackPages?.first ?? '');
-                            _toggleSpeak(text);
-                          },
-                          onOpenBook: () => _openFullReader(selected),
-                          onClose: () => _onBookChanged(null),
-                        ),
-                ),
               ],
             ),
             if (_openingRemote)
@@ -364,174 +416,6 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
               ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _OpenBookPreviewCard extends StatelessWidget {
-  const _OpenBookPreviewCard({
-    super.key,
-    required this.entry,
-    required this.loadedContent,
-    required this.isLoadingContent,
-    required this.isSpeaking,
-    required this.onToggleSpeak,
-    required this.onOpenBook,
-    required this.onClose,
-  });
-
-  final _ShelfEntry entry;
-  final R2BookContent? loadedContent;
-  final bool isLoadingContent;
-  final bool isSpeaking;
-  final VoidCallback onToggleSpeak;
-  final VoidCallback onOpenBook;
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final title = loadedContent?.displayTitle ?? entry.title;
-    final previewText = loadedContent != null
-        ? loadedContent!.allSentences.take(4).map((s) => s.de).join(' ')
-        : (entry.fallbackPages?.first ?? '');
-
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E24) : Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: entry.color.withValues(alpha: isDark ? 0.55 : 0.28),
-          width: 1.4,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: entry.color.withValues(alpha: 0.12),
-            blurRadius: 18,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: entry.color.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(
-                  entry.level,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? Colors.white : entry.color,
-                  ),
-                ),
-              ),
-              if (entry.r2Summary?.audioUrl != null) ...[
-                const SizedBox(width: 6),
-                Icon(Icons.headphones_rounded, size: 16, color: entry.color),
-              ],
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: isDark ? Colors.white : Colors.black87,
-                  ),
-                ),
-              ),
-              IconButton(
-                tooltip: t(context, Str.readingCloseBook),
-                icon: Icon(
-                  Icons.close_rounded,
-                  size: 20,
-                  color: isDark ? Colors.white54 : Colors.black45,
-                ),
-                onPressed: onClose,
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (isLoadingContent && previewText.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 12),
-              child: Center(
-                child: SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-              ),
-            )
-          else
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Text(
-                previewText,
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 15.5,
-                  height: 1.6,
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.9)
-                      : Colors.black87,
-                ),
-              ),
-            ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: isDark ? Colors.white : entry.color,
-                  side: BorderSide(
-                    color: entry.color.withValues(alpha: 0.45),
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: onToggleSpeak,
-                icon: Icon(
-                  isSpeaking ? Icons.stop_rounded : Icons.volume_up_rounded,
-                  size: 18,
-                ),
-                label: Text(
-                  isSpeaking
-                      ? t(context, Str.readingStopAudio)
-                      : t(context, Str.readingReadAloud),
-                ),
-              ),
-              const Spacer(),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: entry.color,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: onOpenBook,
-                icon: const Icon(Icons.menu_book_rounded, size: 18),
-                label: Text(t(context, Str.readingOpenBook)),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }

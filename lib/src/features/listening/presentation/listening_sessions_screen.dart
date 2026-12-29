@@ -9,8 +9,8 @@ import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../streak/data/streak_provider.dart';
 import '../data/listening_repository.dart';
-import 'widgets/listening_level_stepper.dart';
 
 /// Built-in fallback sentence item when `kListeningApiUrl` is not configured.
 class ListeningSentence {
@@ -66,46 +66,6 @@ class _ListeningSessionsScreenState
   int _elapsedSeconds = 0;
 
   // R2 1-minute MP3 + synced captions state.
-  static const List<({String id, String badge, String labelKey, String r2Hint, IconData icon})>
-      _levelTabs = [
-    (
-      id: 'basics',
-      badge: '0',
-      labelKey: Str.listeningLevelBasics,
-      r2Hint: 'German Basics/',
-      icon: Icons.auto_awesome_rounded,
-    ),
-    (
-      id: 'a1',
-      badge: 'A1',
-      labelKey: Str.listeningLevelA1,
-      r2Hint: 'A1 level/',
-      icon: Icons.headphones_rounded,
-    ),
-    (
-      id: 'a2',
-      badge: 'A2',
-      labelKey: Str.listeningLevelA2,
-      r2Hint: 'A2 level/',
-      icon: Icons.record_voice_over_rounded,
-    ),
-    (
-      id: 'b1',
-      badge: 'B1',
-      labelKey: Str.listeningLevelB1,
-      r2Hint: 'B1 level/',
-      icon: Icons.forum_rounded,
-    ),
-    (
-      id: 'b2',
-      badge: 'B2',
-      labelKey: Str.listeningLevelB2,
-      r2Hint: 'B2 level/',
-      icon: Icons.workspace_premium_rounded,
-    ),
-  ];
-
-  int _selectedLevelTab = 1; // Default to A1 Listening (current audios)
   ListeningTrack? _selectedR2Track;
   List<ListeningCaption> _r2Captions = const [];
   List<GlobalKey> _captionKeys = const [];
@@ -246,6 +206,7 @@ class _ListeningSessionsScreenState
     });
     _completeSub = _mp3Player.onPlayerComplete.listen((_) {
       if (!mounted) return;
+      ref.read(streakProvider.notifier).recordBrick(BrickSource.listening);
       setState(() {
         _isPlaying = false;
         _position = Duration.zero;
@@ -654,118 +615,79 @@ class _ListeningSessionsScreenState
     bool isDark,
     bool isArabic,
   ) {
-    final currentTab = _levelTabs[_selectedLevelTab];
-    final currentTabLabel = t(context, currentTab.labelKey);
-    final allTracks = tracksAsync.value ?? const <ListeningTrack>[];
-
-    final steps = List.generate(_levelTabs.length, (i) {
-      final tab = _levelTabs[i];
-      final count =
-          allTracks.where((track) => _levelTabIndexForTrack(track) == i).length;
-      return ListeningLevelStep(
-        id: tab.id,
-        shortBadge: tab.badge,
-        title: t(context, tab.labelKey),
-        subtitle: t(context, Str.listeningTrackCount, args: ['$count']),
-        icon: tab.icon,
-      );
-    });
-
-    return Column(
-      children: [
-        ListeningLevelStepper(
-          steps: steps,
-          selectedIndex: _selectedLevelTab,
-          onChanged: (idx) => setState(() => _selectedLevelTab = idx),
-          stepCounterLabelBuilder: (current, total) => t(
-            context,
-            Str.listeningLevelStepLabel,
-            args: ['$current', '$total'],
-          ),
-          hintText: t(context, Str.listeningLevelSwipeHint),
-          primaryColor: AppColors.primary,
-          goldColor: const Color(0xFFF0B90B),
-        ),
-        Expanded(
-          child: tracksAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (err, _) => Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.cloud_off_rounded,
-                        size: 40, color: Colors.orange),
-                    const SizedBox(height: 12),
-                    Text(
-                      'Could not load audio library ($err)',
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 13),
-                    ),
-                    const SizedBox(height: 12),
-                    ElevatedButton.icon(
-                      onPressed: () => ref.invalidate(listeningTracksProvider),
-                      icon: const Icon(Icons.refresh_rounded),
-                      label: Text(t(context, Str.retryButton)),
-                    ),
-                  ],
-                ),
+    return tracksAsync.when(
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (err, _) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.cloud_off_rounded,
+                  size: 40, color: Colors.orange),
+              const SizedBox(height: 12),
+              Text(
+                'Could not load audio library ($err)',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 13),
               ),
-            ),
-            data: (tracksData) {
-              final tracks = tracksData
-                  .where((t) => _levelTabIndexForTrack(t) == _selectedLevelTab)
-                  .toList();
+              const SizedBox(height: 12),
+              ElevatedButton.icon(
+                onPressed: () => ref.invalidate(listeningTracksProvider),
+                icon: const Icon(Icons.refresh_rounded),
+                label: Text(t(context, Str.retryButton)),
+              ),
+            ],
+          ),
+        ),
+      ),
+      data: (tracksData) {
+        // Show all audios in one unified list ordered from Intro/Basics -> B2.
+        final tracks = [...tracksData]..sort((a, b) {
+            final lvlCmp = _levelTabIndexForTrack(a)
+                .compareTo(_levelTabIndexForTrack(b));
+            if (lvlCmp != 0) return lvlCmp;
+            return a.title.toLowerCase().compareTo(b.title.toLowerCase());
+          });
 
-              if (tracks.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.headphones_rounded,
-                          size: 42,
-                          color: isDark ? Colors.white24 : Colors.black26,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          t(context, Str.listeningLevelNoTracks,
-                              args: [currentTabLabel]),
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w700,
-                            color: isDark ? Colors.white70 : Colors.black87,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          '${currentTab.r2Hint} (R2)',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 12.5,
-                            color: isDark ? Colors.white54 : Colors.black45,
-                          ),
-                        ),
-                      ],
+        if (tracks.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.headphones_rounded,
+                    size: 42,
+                    color: isDark ? Colors.white24 : Colors.black26,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    t(context, Str.listeningLevelNoTracks, args: ['']),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white70 : Colors.black87,
                     ),
                   ),
-                );
-              }
+                ],
+              ),
+            ),
+          );
+        }
 
-              return RefreshIndicator(
-                onRefresh: () async => ref.invalidate(listeningTracksProvider),
-                child: ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
-                  itemCount: tracks.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final track = tracks[index];
-                    final folder = _extractFolderLabel(track);
-                    final sizeText = _formatSize(track.sizeBytes);
+        return RefreshIndicator(
+          onRefresh: () async => ref.invalidate(listeningTracksProvider),
+          child: ListView.separated(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            itemCount: tracks.length,
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              final track = tracks[index];
+              final folder = _extractFolderLabel(track);
+              final sizeText = _formatSize(track.sizeBytes);
                     final hasCaptions = track.captionsUrl != null;
 
                     return InkWell(
@@ -876,10 +798,7 @@ class _ListeningSessionsScreenState
                 ),
               );
             },
-          ),
-        ),
-      ],
-    );
+          );
   }
 
   Widget _buildR2CaptionsList(

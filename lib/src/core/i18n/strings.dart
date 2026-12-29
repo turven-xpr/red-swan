@@ -284,4 +284,44 @@ class Str {
   static const String readingCloseBook = 'readingCloseBook';
   static const String readingOpenBook = 'readingOpenBook';
   static const String readingPageOf = 'readingPageOf';
+  static const String readingShelfDescA1 = 'readingShelfDescA1';
+  static const String readingShelfDescA2 = 'readingShelfDescA2';
+  static const String readingShelfDescB1 = 'readingShelfDescB1';
+  static const String readingShelfDescB2 = 'readingShelfDescB2';
+  static const String readingShelfDescDefault = 'readingShelfDescDefault';
+
+  // Streak Page
+  static const String streakTitle = 'streakTitle';
+  static const String streakSubtitle = 'streakSubtitle';
+  static const String streakBest = 'streakBest';
+  static const String streakTotalDays = 'streakTotalDays';
+  static const String streakThisWeek = 'streakThisWeek';
+  static const String streakCheckIn = 'streakCheckIn';
+  static const String streakCheckedIn = 'streakCheckedIn';
+  static const String streakKeepGoing = 'streakKeepGoing';
+  static const String streakWallTitle = 'streakWallTitle';
+  static const String streakHowToEarn = 'streakHowToEarn';
+  static const String streakTaskListen = 'streakTaskListen';
+  static const String streakTaskRead = 'streakTaskRead';
+  static const String streakTaskStudy = 'streakTaskStudy';
+  static const String streakBrickLaid = 'streakBrickLaid';
+  static const String streakBricksUnit = 'streakBricksUnit';
+  static const String streakTierClassic = 'streakTierClassic';
+  static const String streakTierFire = 'streakTierFire';
+  static const String streakTierCold = 'streakTierCold';
+  static const String streakTierSilver = 'streakTierSilver';
+  static const String streakTierGold = 'streakTierGold';
+  static const String streakTierZomorod = 'streakTierZomorod';
+  static const String streakTierElectro = 'streakTierElectro';
+  static const String streakTierGreen = 'streakTierGreen';
+  static const String streakFrozenBanner = 'streakFrozenBanner';
+  static const String streakNextTierIn = 'streakNextTierIn';
+  static const String streakMaxTierReached = 'streakMaxTierReached';
+  static const String streakMilestoneCongrats = 'streakMilestoneCongrats';
+  static const String streakMilestoneUnlocked = 'streakMilestoneUnlocked';
+  static const String streakMilestoneSubtitle = 'streakMilestoneSubtitle';
+  static const String streakMilestoneContinue = 'streakMilestoneContinue';
+  static const String streakDailyPromptTitle = 'streakDailyPromptTitle';
+  static const String streakDailyPromptBody = 'streakDailyPromptBody';
+  static const String streakDailyPromptLater = 'streakDailyPromptLater';
 }

@@ -20,6 +20,7 @@ import '../../features/study/presentation/study_screen.dart';
 import '../../features/study/presentation/lesson_player_screen.dart';
 import '../../features/listening/presentation/listening_sessions_screen.dart';
 import '../../features/tests/presentation/tests_screen.dart';
+import '../../features/streak/presentation/streak_screen.dart';
 import '../../features/ai_tutor/presentation/ai_tutor_screen.dart';
 import '../../features/games/presentation/games_home_screen.dart';
 import '../../features/games/presentation/memory_match_screen.dart';
@@ -95,6 +96,10 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/listening',
             builder: (_, _) => const ListeningSessionsScreen(),
+          ),
+          GoRoute(
+            path: '/streak',
+            builder: (_, _) => const StreakScreen(),
           ),
           GoRoute(
             path: '/tests',

@@ -9,6 +9,7 @@ import '../../../core/config/app_locale.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../../../core/providers.dart';
+import '../../streak/data/streak_provider.dart';
 import '../data/reading_repository.dart';
 import 'widgets/page_curl_view.dart';
 
@@ -703,6 +704,9 @@ class _BookReaderScreenState extends ConsumerState<BookReaderScreen> {
                           onTap: () =>
                               setState(() => _showChrome = !_showChrome),
                           onPageChanged: (idx) {
+                            ref
+                                .read(streakProvider.notifier)
+                                .recordBrick(BrickSource.reading);
                             if (_isSpeaking) {
                               ref.read(ttsServiceProvider).stop();
                             }

@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_flutter/lucide_flutter.dart';
 
 import '../../core/config/app_locale.dart';
 import '../../core/config/onboarding_pref.dart';
 import '../../core/i18n/bidi_utils.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/i18n/translations.dart';
-import '../../core/theme/app_theme.dart';
+import '../../core/theme/design_system.dart';
 import '../../features/monetization/ad_widgets.dart';
+import '../../features/streak/data/streak_provider.dart';
+import '../../features/streak/presentation/widgets/daily_streak_celebration.dart';
+import '../../features/streak/presentation/widgets/daily_streak_prompt_dialog.dart';
 
-/// Persistent shell with top bar (Streak + Level + XP) and bottom navigation (Study, Listening, Tests, Reading, Profile).
+/// Persistent app shell with a clean top header (Brand, Level, Streak, XP)
+/// and a unified Lucide-powered bottom navigation bar.
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.child});
   final Widget child;
@@ -26,40 +31,35 @@ class _AppShellState extends ConsumerState<AppShell> {
       label: 'Study',
       labelAr: 'دراسة',
       labelEs: 'Estudio',
-      icon: Icons.school_outlined,
-      activeIcon: Icons.school_rounded,
+      icon: LucideIcons.graduationCap,
     ),
     _TabSpec(
       route: '/listening',
       label: 'Listening',
       labelAr: 'استماع',
       labelEs: 'Escucha',
-      icon: Icons.headphones_outlined,
-      activeIcon: Icons.headphones_rounded,
+      icon: LucideIcons.headphones,
     ),
     _TabSpec(
-      route: '/tests',
-      label: 'Tests',
-      labelAr: 'اختبارات',
-      labelEs: 'Exámenes',
-      icon: Icons.assignment_outlined,
-      activeIcon: Icons.assignment_rounded,
+      route: '/streak',
+      label: 'Streak',
+      labelAr: 'السلسلة',
+      labelEs: 'Racha',
+      icon: LucideIcons.flame,
     ),
     _TabSpec(
       route: '/reading',
       label: 'Reading',
       labelAr: 'قراءة',
       labelEs: 'Lectura',
-      icon: Icons.menu_book_outlined,
-      activeIcon: Icons.menu_book_rounded,
+      icon: LucideIcons.bookOpen,
     ),
     _TabSpec(
       route: '/profile',
       label: 'Profile',
       labelAr: 'حسابي',
       labelEs: 'Perfil',
-      icon: Icons.person_outline_rounded,
-      activeIcon: Icons.person_rounded,
+      icon: LucideIcons.user,
     ),
   ];
 
@@ -81,14 +81,39 @@ class _AppShellState extends ConsumerState<AppShell> {
         .uri
         .toString();
     final index = _currentIndex;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     final locale = ref.watch(appLocaleProvider);
     final isArabic = locale.languageCode == 'ar';
     final onboarding = ref.watch(onboardingPrefsProvider);
     final rawLevel = onboarding.startLevel?.name.toUpperCase() ?? 'INTRO';
     final levelCode = rawLevel == 'A0' ? 'INTRO' : rawLevel;
+    final streak = ref.watch(streakProvider);
 
-    // Show top streak navbar on main tabs
+    ref.listen<StreakState>(streakProvider, (prev, next) {
+      final wasPending = prev?.pendingDailyCelebration ?? false;
+      if (!wasPending && next.pendingDailyCelebration) {
+        final wasThawed = next.pendingWasThawed;
+        ref.read(streakProvider.notifier).dismissDailyCelebration();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          showDailyStreakCelebration(
+            context,
+            streak: next,
+            wasThawed: wasThawed,
+          );
+        });
+        return;
+      }
+
+      final wasPrompting = prev?.shouldShowDailyPrompt ?? false;
+      if (!wasPrompting && next.shouldShowDailyPrompt) {
+        ref.read(streakProvider.notifier).markDailyPromptShown();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          showDailyStreakPromptDialog(context, streak: next);
+        });
+      }
+    });
+
     final isMainTab = _tabs.any((t) => loc == t.route || loc == '${t.route}/');
 
     return BackButtonListener(
@@ -104,129 +129,106 @@ class _AppShellState extends ConsumerState<AppShell> {
         return false;
       },
       child: Scaffold(
-        backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF7F8FA),
+        backgroundColor: DS.background(context),
         appBar: isMainTab
             ? PreferredSize(
                 preferredSize: const Size.fromHeight(56),
                 child: SafeArea(
                   bottom: false,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: DS.s16,
+                      vertical: DS.s8,
+                    ),
                     decoration: BoxDecoration(
-                      color: isDark ? AppColors.surfaceDark : Colors.white,
+                      color: DS.surface(context),
                       border: Border(
                         bottom: BorderSide(
-                          color: isDark ? const Color(0xFF222228) : const Color(0xFFEFEFF4),
+                          color: DS.border(context),
                           width: 1,
                         ),
                       ),
                     ),
                     child: Row(
                       children: [
-                        // Left: App Brand & Current Level Badge
+                        // Brand wordmark
                         Text(
                           'Deutschy',
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : AppColors.secondary,
-                            letterSpacing: -0.4,
+                          style: DS.subheading(context).copyWith(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.5,
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: DS.s8),
+
+                        // Neutral level chip (no competing orange)
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: DS.s8,
+                            vertical: 3,
+                          ),
                           decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF222228) : const Color(0xFFF2F2F5),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: const Text(
-                            'DE',
-                            style: TextStyle(fontSize: 12),
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            levelCode,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              color: AppColors.primary,
+                            color: DS.surfaceMuted(context),
+                            borderRadius: BorderRadius.circular(DS.rSm),
+                            border: Border.all(
+                              color: DS.border(context),
+                              width: 1,
                             ),
                           ),
+                          child: Text(
+                            'DE · $levelCode',
+                            style: DS.label(
+                              context,
+                              color: DS.textSecondary(context),
+                            ).copyWith(fontSize: 10.5),
+                          ),
                         ),
+
                         const Spacer(),
 
-                        // Right: Streak Counter System Pill
+                        // Focused primary streak badge
                         Tooltip(
                           message: t(context, Str.streakActiveTooltip),
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(20),
-                            onTap: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(t(context, Str.streakExtendedToast)),
-                                  duration: const Duration(seconds: 2),
-                                ),
-                              );
-                            },
+                            borderRadius: BorderRadius.circular(DS.rXl),
+                            onTap: () => context.go('/streak'),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: DS.s12,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
-                                color: AppColors.primary.withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(20),
+                                color: DS.primary.withValues(alpha: 0.10),
+                                borderRadius: BorderRadius.circular(DS.rXl),
                                 border: Border.all(
-                                  color: AppColors.primary.withValues(alpha: 0.35),
-                                  width: 1.2,
+                                  color: DS.primary.withValues(alpha: 0.28),
+                                  width: 1,
                                 ),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Text('🔥', style: TextStyle(fontSize: 14)),
-                                  const SizedBox(width: 4),
+                                  const Icon(
+                                    LucideIcons.flame,
+                                    size: 14,
+                                    color: DS.primary,
+                                  ),
+                                  const SizedBox(width: DS.s4),
                                   Text(
-                                    BidiUtils.formatStreakDays(0, isArabic, locale.languageCode),
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 13,
-                                      color: isDark ? Colors.white : AppColors.secondary,
+                                    BidiUtils.formatStreakDays(
+                                      streak.currentStreak,
+                                      isArabic,
+                                      locale.languageCode,
                                     ),
+                                    style: DS.caption(
+                                      context,
+                                      color: DS.textPrimary(context),
+                                    ).copyWith(fontWeight: FontWeight.w700),
                                   ),
                                 ],
                               ),
                             ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-
-                        // Right: XP Counter
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: isDark ? const Color(0xFF222228) : const Color(0xFFF2F2F5),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Text('⚡', style: TextStyle(fontSize: 13)),
-                              const SizedBox(width: 4),
-                              Text(
-                                t(context, Str.xpPoints, args: ['0']),
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 12.5,
-                                  color: isDark ? Colors.white70 : Colors.black87,
-                                ),
-                              ),
-                            ],
                           ),
                         ),
                       ],
@@ -242,73 +244,32 @@ class _AppShellState extends ConsumerState<AppShell> {
             const AdsStrip(),
             Container(
               decoration: BoxDecoration(
-                color: isDark ? AppColors.surfaceDark : Colors.white,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-                border: Border.all(
-                  color: isDark ? const Color(0xFF282C38) : const Color(0xFFE2E5EB),
-                  width: 1.2,
+                color: DS.surface(context),
+                border: Border(
+                  top: BorderSide(
+                    color: DS.border(context),
+                    width: 1,
+                  ),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.08),
-                    blurRadius: 20,
-                    offset: const Offset(0, -6),
-                  ),
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: isDark ? 0.20 : 0.03),
-                    blurRadius: 4,
-                    offset: const Offset(0, -1),
-                  ),
-                ],
               ),
-              child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-                child: NavigationBarTheme(
-                  data: NavigationBarThemeData(
-                    height: 70,
-                    backgroundColor: isDark ? AppColors.surfaceDark : Colors.white,
-                    elevation: 0,
-                    indicatorColor: isDark
-                        ? AppColors.primary.withValues(alpha: 0.22)
-                        : AppColors.primary.withValues(alpha: 0.14),
-                    iconTheme: WidgetStateProperty.resolveWith((states) {
-                      if (states.contains(WidgetState.selected)) {
-                        return const IconThemeData(color: AppColors.primary);
-                      }
-                      return IconThemeData(
-                        color: isDark ? Colors.white60 : Colors.black54,
-                      );
-                    }),
-                    labelTextStyle: WidgetStateProperty.resolveWith((states) {
-                      if (states.contains(WidgetState.selected)) {
-                        return const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.primary,
-                        );
-                      }
-                      return TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: isDark ? Colors.white60 : Colors.black54,
-                      );
-                    }),
-                  ),
-                  child: NavigationBar(
-                    backgroundColor: Colors.transparent,
-                    elevation: 0,
-                    selectedIndex: index,
-                    onDestinationSelected: (i) {
-                      if (i != index) {
-                        context.go(_tabs[i].route);
-                      }
-                    },
-                    destinations: [
-                      for (final t in _tabs)
-                        NavigationDestination(
-                          label: t.localizedLabel(locale.languageCode),
-                          icon: Icon(t.icon),
-                          selectedIcon: Icon(t.activeIcon),
+              child: SafeArea(
+                top: false,
+                child: SizedBox(
+                  height: 64,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < _tabs.length; i++)
+                        Expanded(
+                          child: _NavItem(
+                            icon: _tabs[i].icon,
+                            label: _tabs[i].localizedLabel(locale.languageCode),
+                            selected: i == index,
+                            onTap: () {
+                              if (i != index) {
+                                context.go(_tabs[i].route);
+                              }
+                            },
+                          ),
                         ),
                     ],
                   ),
@@ -322,6 +283,58 @@ class _AppShellState extends ConsumerState<AppShell> {
   }
 }
 
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected ? DS.primary : DS.textSecondary(context);
+
+    return InkWell(
+      onTap: onTap,
+      splashColor: DS.primary.withValues(alpha: 0.08),
+      highlightColor: Colors.transparent,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            padding: const EdgeInsets.symmetric(horizontal: DS.s12, vertical: DS.s4),
+            decoration: BoxDecoration(
+              color: selected
+                  ? DS.primary.withValues(alpha: 0.12)
+                  : Colors.transparent,
+              borderRadius: BorderRadius.circular(DS.rXl),
+            ),
+            child: Icon(icon, size: 20, color: color),
+          ),
+          const SizedBox(height: DS.s4),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: DS.label(context, color: color).copyWith(
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              letterSpacing: 0.1,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _TabSpec {
   const _TabSpec({
     required this.route,
@@ -329,14 +342,12 @@ class _TabSpec {
     required this.labelAr,
     required this.labelEs,
     required this.icon,
-    required this.activeIcon,
   });
   final String route;
   final String label;
   final String labelAr;
   final String labelEs;
   final IconData icon;
-  final IconData activeIcon;
 
   String localizedLabel(String languageCode) {
     if (languageCode == 'ar') return labelAr;

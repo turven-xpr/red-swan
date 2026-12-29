@@ -1,8 +1,10 @@
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
 import 'book_sounds.dart';
+import 'flight_path_rail.dart';
 
 /// Data model for a single book rendered on [Bookshelf].
 class BookshelfBook {
@@ -50,6 +52,12 @@ class Bookshelf extends StatefulWidget {
     this.coverRatio = 0.68,
     this.gap = 5,
     this.openGap = 18,
+    this.booksPerShelf = 4,
+    this.shelfTitles,
+    this.shelfSubtitles,
+    this.activeShelfIndex = 0,
+    this.onShelfTap,
+    this.shelfKeys,
     this.sound = true,
     this.semanticLabel = 'Bookshelf',
   });
@@ -63,6 +71,12 @@ class Bookshelf extends StatefulWidget {
   final double coverRatio;
   final double gap;
   final double openGap;
+  final int booksPerShelf;
+  final List<String>? shelfTitles;
+  final List<String>? shelfSubtitles;
+  final int activeShelfIndex;
+  final ValueChanged<int>? onShelfTap;
+  final List<GlobalKey>? shelfKeys;
   final bool sound;
   final String semanticLabel;
 
@@ -70,12 +84,30 @@ class Bookshelf extends StatefulWidget {
   State<Bookshelf> createState() => _BookshelfState();
 }
 
-class _BookshelfState extends State<Bookshelf> {
-  String? _uncontrolledId;
+class _BookshelfState extends State<Bookshelf>
+    with SingleTickerProviderStateMixin {
+  /// Tracks which book is pulled out (showing its cover) on each shelf index.
+  /// Defaults to the first book on every shelf.
+  final Map<int, String?> _openPerShelf = {};
   String? _hoveredId;
   BookSounds? _sounds;
+  late final AnimationController _planeAnim;
+  double _planePos = 0;
+  double _planeFrom = 0;
+  double _planeTo = 0;
+  int _planeDir = 1;
 
-  String? get _openId => widget.value ?? _uncontrolledId;
+  String? _openIdForShelf(int shelfIndex, List<BookshelfBook> shelfBooks) {
+    if (shelfBooks.isEmpty) return null;
+    if (_openPerShelf.containsKey(shelfIndex)) {
+      final saved = _openPerShelf[shelfIndex];
+      if (saved == null || shelfBooks.any((b) => b.id == saved)) {
+        return saved;
+      }
+    }
+    // Default: first book on every shelf shows its front cover
+    return shelfBooks.first.id;
+  }
 
   BookSounds? _ensureSounds() {
     if (!widget.sound) return null;
@@ -85,7 +117,17 @@ class _BookshelfState extends State<Bookshelf> {
   @override
   void initState() {
     super.initState();
-    _uncontrolledId = widget.defaultValue;
+    _planePos = widget.activeShelfIndex.toDouble();
+    _planeTo = _planePos;
+    _planeAnim = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 520),
+    )..addListener(() {
+        final t = Curves.easeInOutCubic.transform(_planeAnim.value);
+        setState(() {
+          _planePos = _planeFrom + (_planeTo - _planeFrom) * t;
+        });
+      });
   }
 
   @override
@@ -95,20 +137,30 @@ class _BookshelfState extends State<Bookshelf> {
       _sounds?.dispose();
       _sounds = null;
     }
+    if (widget.activeShelfIndex != oldWidget.activeShelfIndex) {
+      final target = widget.activeShelfIndex.toDouble();
+      if ((target - _planePos).abs() > 0.01) {
+        _planeDir = target < _planePos ? -1 : 1;
+      }
+      _planeFrom = _planePos;
+      _planeTo = target;
+      _planeAnim.forward(from: 0);
+    }
   }
 
   @override
   void dispose() {
+    _planeAnim.dispose();
     _sounds?.dispose();
     _sounds = null;
     super.dispose();
   }
 
-  void _toggleBook(String id) {
-    final next = _openId == id ? null : id;
-    if (widget.value == null) {
-      setState(() => _uncontrolledId = next);
-    }
+  void _toggleBook(int shelfIndex, String id, String? currentOpenId) {
+    final next = currentOpenId == id ? null : id;
+    setState(() {
+      _openPerShelf[shelfIndex] = next;
+    });
     if (next == null) {
       _ensureSounds()?.push();
     } else {
@@ -121,87 +173,261 @@ class _BookshelfState extends State<Bookshelf> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final coverWidth = (widget.height * widget.coverRatio).roundToDouble();
-    final books = widget.books;
-    final openId = _openId;
+    final allBooks = widget.books;
+    final perShelf = widget.booksPerShelf < 1 ? 1 : widget.booksPerShelf;
+
+    final shelves = <List<BookshelfBook>>[];
+    for (var i = 0; i < allBooks.length; i += perShelf) {
+      final end = (i + perShelf).clamp(0, allBooks.length);
+      shelves.add(allBooks.sublist(i, end));
+    }
+
+    final hasFlightPath =
+        widget.shelfTitles != null && widget.shelfTitles!.isNotEmpty;
+    final pageBg = isDark ? const Color(0xFF141418) : const Color(0xFFF8F9FD);
+    final planeColor = isDark ? Colors.white : const Color(0xFF171717);
+    final lineVisited = isDark ? const Color(0xFF52525B) : const Color(0xFFA1A1AA);
+    final lineFuture = isDark ? const Color(0xFF3F3F46) : const Color(0xFFD4D4D8);
+    final contrailColor = isDark ? const Color(0xFFF4F4F5) : const Color(0xFF18181B);
+    final nodeVisited = isDark ? const Color(0xFF71717A) : const Color(0xFF71717A);
+    final nodeFuture = isDark ? const Color(0xFF52525B) : const Color(0xFFA1A1AA);
 
     return Semantics(
       label: widget.semanticLabel,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-            child: Directionality(
-              textDirection: TextDirection.ltr,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  for (var i = 0; i < books.length; i++) ...[
-                    if (i > 0)
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 380),
-                        curve: const Cubic(0.16, 1, 0.3, 1),
-                        width: (books[i].id == openId || books[i - 1].id == openId)
-                            ? widget.openGap
-                            : widget.gap,
+          for (var s = 0; s < shelves.length; s++)
+            Container(
+              key: (widget.shelfKeys != null && s < widget.shelfKeys!.length)
+                  ? widget.shelfKeys![s]
+                  : null,
+              child: hasFlightPath
+                  ? IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // Left vertical flight-path rail connecting shelves
+                          SizedBox(
+                            width: 30,
+                            child: CustomPaint(
+                              painter: ShelfFlightPathPainter(
+                                isFirst: s == 0,
+                                isLast: s == shelves.length - 1,
+                                waypointY: 18.0,
+                                shelfIndex: s,
+                                planeShelfPos: _planePos,
+                                direction: _planeDir,
+                                planeColor: planeColor,
+                                lineVisited: lineVisited,
+                                lineFuture: lineFuture,
+                                contrailColor: contrailColor,
+                                nodeVisited: nodeVisited,
+                                nodeFuture: nodeFuture,
+                                nodeFillColor: pageBg,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                bottom: s < shelves.length - 1 ? 18 : 0,
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  InkWell(
+                                    borderRadius: BorderRadius.circular(8),
+                                    onTap: () => widget.onShelfTap?.call(s),
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        4,
+                                        6,
+                                        16,
+                                        2,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  s < widget.shelfTitles!.length
+                                                      ? widget.shelfTitles![s]
+                                                      : 'Shelf ${s + 1}',
+                                                  style: TextStyle(
+                                                    fontSize: 15,
+                                                    fontWeight: s ==
+                                                            widget
+                                                                .activeShelfIndex
+                                                        ? FontWeight.w800
+                                                        : FontWeight.w600,
+                                                    letterSpacing: -0.2,
+                                                    color: s ==
+                                                            widget
+                                                                .activeShelfIndex
+                                                        ? (isDark
+                                                            ? Colors.white
+                                                            : const Color(
+                                                                0xFF171717,
+                                                              ))
+                                                        : (isDark
+                                                            ? Colors.white60
+                                                            : const Color(
+                                                                0xFF737373,
+                                                              )),
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                '${shelves[s].length}',
+                                                style: TextStyle(
+                                                  fontSize: 11.5,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: isDark
+                                                      ? Colors.white38
+                                                      : Colors.black45,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          if (widget.shelfSubtitles != null &&
+                                              s < widget.shelfSubtitles!.length)
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.only(top: 2),
+                                              child: Text(
+                                                widget.shelfSubtitles![s],
+                                                maxLines: 2,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  height: 1.3,
+                                                  color: isDark
+                                                      ? Colors.white54
+                                                      : const Color(0xFF737373),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  _buildShelfRow(
+                                    shelfIndex: s,
+                                    books: shelves[s],
+                                    openId: _openIdForShelf(s, shelves[s]),
+                                    coverWidth: coverWidth,
+                                    isDark: isDark,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    _BookItem(
-                      book: books[i],
-                      isOpen: books[i].id == openId,
-                      isHovered: _hoveredId == books[i].id,
-                      height: widget.height,
-                      coverWidth: coverWidth,
-                      onTap: () => _toggleBook(books[i].id),
-                      onDoubleTap: widget.onBookDoubleTap == null
-                          ? null
-                          : () {
-                              _ensureSounds()?.pull();
-                              widget.onBookDoubleTap!.call(books[i].id);
-                            },
-                      onHoverChanged: (hovering) {
-                        if (hovering && books[i].id != openId) {
-                          _ensureSounds()?.tap();
-                        }
-                        setState(() {
-                          if (hovering) {
-                            _hoveredId = books[i].id;
-                          } else if (_hoveredId == books[i].id) {
-                            _hoveredId = null;
-                          }
-                        });
-                      },
+                    )
+                  : Padding(
+                      padding: EdgeInsets.only(top: s > 0 ? 18 : 0),
+                      child: _buildShelfRow(
+                        shelfIndex: s,
+                        books: shelves[s],
+                        openId: _openIdForShelf(s, shelves[s]),
+                        coverWidth: coverWidth,
+                        isDark: isDark,
+                      ),
                     ),
-                  ],
-                ],
-              ),
             ),
-          ),
-          // Subtle wooden/neutral shelf ledge beneath the books
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16),
-            height: 10,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(6),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: isDark
-                    ? const [Color(0xFF33333D), Color(0xFF222229)]
-                    : const [Color(0xFFE6DFD5), Color(0xFFD2C7B8)],
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.14),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildShelfRow({
+    required int shelfIndex,
+    required List<BookshelfBook> books,
+    required String? openId,
+    required double coverWidth,
+    required bool isDark,
+  }) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (var i = 0; i < books.length; i++) ...[
+                  if (i > 0)
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 380),
+                      curve: const Cubic(0.16, 1, 0.3, 1),
+                      width: (books[i].id == openId || books[i - 1].id == openId)
+                          ? widget.openGap
+                          : widget.gap,
+                    ),
+                  _BookItem(
+                    book: books[i],
+                    isOpen: books[i].id == openId,
+                    isHovered: _hoveredId == books[i].id,
+                    height: widget.height,
+                    coverWidth: coverWidth,
+                    onTap: () => _toggleBook(shelfIndex, books[i].id, openId),
+                    onDoubleTap: widget.onBookDoubleTap == null
+                        ? null
+                        : () {
+                            _ensureSounds()?.pull();
+                            widget.onBookDoubleTap!.call(books[i].id);
+                          },
+                    onHoverChanged: (hovering) {
+                      if (hovering && books[i].id != openId) {
+                        _ensureSounds()?.tap();
+                      }
+                      setState(() {
+                        if (hovering) {
+                          _hoveredId = books[i].id;
+                        } else if (_hoveredId == books[i].id) {
+                          _hoveredId = null;
+                        }
+                      });
+                    },
+                  ),
+                ],
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        // Subtle wooden/neutral shelf ledge beneath the books
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 16),
+          height: 10,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(6),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: isDark
+                  ? const [Color(0xFF33333D), Color(0xFF222229)]
+                  : const [Color(0xFFE6DFD5), Color(0xFFD2C7B8)],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isDark ? 0.45 : 0.14),
+                blurRadius: 10,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
@@ -384,6 +610,9 @@ class _SpineFace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasCover =
+        book.coverImageUrl != null && book.coverImageUrl!.isNotEmpty;
+
     return Container(
       decoration: BoxDecoration(
         color: book.color,
@@ -393,6 +622,21 @@ class _SpineFace extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
+          // Derive the spine's exact color directly from its cover artwork
+          // (blurred so zero cover text leaks through).
+          if (hasCover)
+            ImageFiltered(
+              imageFilter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+              child: Image.network(
+                book.coverImageUrl!,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => ColoredBox(color: book.color),
+                loadingBuilder: (_, child, progress) {
+                  if (progress == null) return child;
+                  return ColoredBox(color: book.color);
+                },
+              ),
+            ),
           // Rounded cloth highlight + edge shade
           const DecoratedBox(
             decoration: BoxDecoration(
@@ -409,76 +653,47 @@ class _SpineFace extends StatelessWidget {
               ),
             ),
           ),
-          // Top and bottom embossed cloth bands
+          // Subtle top and bottom embossed bands
           Positioned(
             top: 10,
             left: 0,
             right: 0,
             height: 1,
-            child: Container(color: textColor.withValues(alpha: 0.30)),
+            child: Container(color: Colors.white.withValues(alpha: 0.22)),
           ),
           Positioned(
             bottom: 10,
             left: 0,
             right: 0,
             height: 1,
-            child: Container(color: textColor.withValues(alpha: 0.30)),
+            child: Container(color: Colors.white.withValues(alpha: 0.22)),
           ),
+          // Book title only on the spine (vertical)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 18),
-            child: Column(
-              children: [
-                if (book.badge != null && book.badge!.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Text(
-                      book.badge!,
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.8,
-                        color: textColor.withValues(alpha: 0.85),
+            padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 4),
+            child: Center(
+              child: RotatedBox(
+                quarterTurns: 1,
+                child: Text(
+                  book.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: 'serif',
+                    color: Colors.white,
+                    height: 1.0,
+                    shadows: [
+                      Shadow(
+                        color: Color(0x99000000),
+                        blurRadius: 4,
+                        offset: Offset(0, 1),
                       ),
-                    ),
-                  ),
-                Expanded(
-                  child: Center(
-                    child: RotatedBox(
-                      quarterTurns: 1,
-                      child: Text(
-                        book.title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          fontFamily: 'serif',
-                          color: textColor,
-                          height: 1.0,
-                        ),
-                      ),
-                    ),
+                    ],
                   ),
                 ),
-                if (book.author != null && book.author!.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: RotatedBox(
-                      quarterTurns: 1,
-                      child: Text(
-                        book.author!.toUpperCase(),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 9.5,
-                          letterSpacing: 1.2,
-                          fontWeight: FontWeight.w600,
-                          color: textColor.withValues(alpha: 0.72),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
+              ),
             ),
           ),
         ],

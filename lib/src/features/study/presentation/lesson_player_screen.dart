@@ -12,6 +12,7 @@ import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/content_repository.dart';
 import '../data/lesson_progress_provider.dart';
+import '../../streak/data/streak_provider.dart';
 import '../data/level_progression.dart';
 import '../domain/curriculum_models.dart';
 import '../domain/exercise_localizer.dart';
@@ -1008,6 +1009,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                       });
                     } else {
                       ref.read(lessonProgressProvider.notifier).markLessonCompleted(lesson.id);
+                      ref.read(streakProvider.notifier).recordBrick(BrickSource.study);
                       context.pop();
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
@@ -1445,6 +1447,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                 ),
                 onPressed: () {
                   ref.read(lessonProgressProvider.notifier).markLessonCompleted(lesson.id);
+                  ref.read(streakProvider.notifier).recordBrick(BrickSource.study);
                   context.pop();
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -1814,6 +1817,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                 ),
                 onPressed: () {
                   ref.read(lessonProgressProvider.notifier).markLessonCompleted(lesson.id);
+                  ref.read(streakProvider.notifier).recordBrick(BrickSource.study);
                   _storyTimer?.cancel();
                   context.pop();
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -2082,6 +2086,7 @@ class _LessonPlayerScreenState extends ConsumerState<LessonPlayerScreen> {
                     onPressed: () {
                       if (passed) {
                         ref.read(lessonProgressProvider.notifier).markLessonCompleted(widget.lessonId);
+                        ref.read(streakProvider.notifier).recordBrick(BrickSource.study);
                         // Only the canonical gate test (the level's final
                         // level_test lesson) advances level progression —
                         // intermediate checkpoints just mark completion.

@@ -29,6 +29,9 @@ class ListeningLevelStepper extends StatefulWidget {
     required this.onChanged,
     required this.stepCounterLabelBuilder,
     this.hintText,
+    this.showCards = true,
+    this.footer,
+    this.margin = const EdgeInsets.fromLTRB(16, 4, 16, 8),
     this.primaryColor = const Color(0xFFFF6B35),
     this.goldColor = const Color(0xFFF0B90B),
   });
@@ -38,6 +41,9 @@ class ListeningLevelStepper extends StatefulWidget {
   final ValueChanged<int> onChanged;
   final String Function(int current, int total) stepCounterLabelBuilder;
   final String? hintText;
+  final bool showCards;
+  final Widget? footer;
+  final EdgeInsetsGeometry margin;
   final Color primaryColor;
   final Color goldColor;
 
@@ -48,6 +54,9 @@ class ListeningLevelStepper extends StatefulWidget {
 class _ListeningLevelStepperState extends State<ListeningLevelStepper>
     with SingleTickerProviderStateMixin {
   late final PageController _pageController;
+  late final AnimationController _knobController;
+  double _knobFrom = 0;
+  double _knobTo = 0;
   late double _pageOffset;
   bool _isAnimatingProgrammatically = false;
 
@@ -58,6 +67,17 @@ class _ListeningLevelStepperState extends State<ListeningLevelStepper>
   void initState() {
     super.initState();
     _pageOffset = widget.selectedIndex.toDouble();
+    _knobFrom = _pageOffset;
+    _knobTo = _pageOffset;
+    _knobController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 340),
+    )..addListener(() {
+        if (!widget.showCards) {
+          final t = Curves.easeOutCubic.transform(_knobController.value);
+          setState(() => _pageOffset = _knobFrom + (_knobTo - _knobFrom) * t);
+        }
+      });
     _pageController = PageController(
       initialPage: widget.selectedIndex,
       viewportFraction: 0.78,
@@ -67,18 +87,23 @@ class _ListeningLevelStepperState extends State<ListeningLevelStepper>
   @override
   void didUpdateWidget(covariant ListeningLevelStepper oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.selectedIndex != widget.selectedIndex &&
-        !_isAnimatingProgrammatically &&
-        _pageController.hasClients) {
-      final currentPage = _pageController.page?.round() ?? widget.selectedIndex;
-      if (currentPage != widget.selectedIndex) {
-        _animateToPage(widget.selectedIndex);
+    if (oldWidget.selectedIndex != widget.selectedIndex) {
+      if (!widget.showCards) {
+        _knobFrom = _pageOffset;
+        _knobTo = widget.selectedIndex.toDouble();
+        _knobController.forward(from: 0);
+      } else if (!_isAnimatingProgrammatically && _pageController.hasClients) {
+        final currentPage =
+            _pageController.page?.round() ?? widget.selectedIndex;
+        if (currentPage != widget.selectedIndex) {
+          _animateToPage(widget.selectedIndex);
+        }
       }
     }
   }
 
   void _onPageScroll() {
-    if (!_pageController.hasClients) return;
+    if (!widget.showCards || !_pageController.hasClients) return;
     final p = _pageController.page;
     if (p != null) {
       setState(() => _pageOffset = p);
@@ -86,7 +111,7 @@ class _ListeningLevelStepperState extends State<ListeningLevelStepper>
   }
 
   Future<void> _animateToPage(int index) async {
-    if (!_pageController.hasClients) return;
+    if (!widget.showCards || !_pageController.hasClients) return;
     _isAnimatingProgrammatically = true;
     await _pageController.animateToPage(
       index,
@@ -99,11 +124,18 @@ class _ListeningLevelStepperState extends State<ListeningLevelStepper>
   void _selectStep(int index) {
     if (index < 0 || index >= widget.steps.length) return;
     widget.onChanged(index);
-    _animateToPage(index);
+    if (!widget.showCards) {
+      _knobFrom = _pageOffset;
+      _knobTo = index.toDouble();
+      _knobController.forward(from: 0);
+    } else {
+      _animateToPage(index);
+    }
   }
 
   @override
   void dispose() {
+    _knobController.dispose();
     _pageController.removeListener(_onPageScroll);
     _pageController.dispose();
     super.dispose();
@@ -125,8 +157,10 @@ class _ListeningLevelStepperState extends State<ListeningLevelStepper>
     final activeIdx = widget.selectedIndex.clamp(0, steps.length - 1);
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+      margin: widget.margin,
+      padding: widget.showCards
+          ? const EdgeInsets.fromLTRB(12, 12, 12, 10)
+          : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
@@ -292,12 +326,13 @@ class _ListeningLevelStepperState extends State<ListeningLevelStepper>
             ),
           ),
 
-          const SizedBox(height: 6),
+          if (widget.showCards) ...[
+            const SizedBox(height: 6),
 
-          // Swipeable 3D-perspective level cards
-          SizedBox(
-            height: 98,
-            child: PageView.builder(
+            // Swipeable 3D-perspective level cards
+            SizedBox(
+              height: 98,
+              child: PageView.builder(
               controller: _pageController,
               itemCount: steps.length,
               onPageChanged: (index) {
@@ -451,15 +486,20 @@ class _ListeningLevelStepperState extends State<ListeningLevelStepper>
             ),
           ),
 
-          if (widget.hintText != null && widget.hintText!.isNotEmpty) ...[
-            const SizedBox(height: 4),
-            Text(
-              widget.hintText!,
-              style: TextStyle(
-                fontSize: 11,
-                color: isDark ? Colors.white38 : Colors.black45,
+            if (widget.hintText != null && widget.hintText!.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(
+                widget.hintText!,
+                style: TextStyle(
+                  fontSize: 11,
+                  color: isDark ? Colors.white38 : Colors.black45,
+                ),
               ),
-            ),
+            ],
+          ],
+          if (widget.footer != null) ...[
+            const SizedBox(height: 8),
+            widget.footer!,
           ],
         ],
       ),

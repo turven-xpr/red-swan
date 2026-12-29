@@ -44,6 +44,7 @@ dependencies:
   # French, Arabic copies of every visible string) ships without any
   # codegen step.  See `lib/src/core/i18n/strings.dart`.
   supabase_flutter: ^2.18.3
+  lucide_flutter: ^1.96.0
 
 dev_dependencies:
   flutter_test:
@@ -58,6 +59,14 @@ flutter:
     - assets/brand/logo.png
     - assets/brand/google_logo.png
     - assets/brand/intro.png
+    - assets/brand/brick.png
+    - assets/brand/gold.png
+    - assets/brand/silver.png
+    - assets/brand/green.png
+    - assets/brand/electro.png
+    - assets/brand/zomorod.png
+    - assets/brand/fire.png
+    - assets/brand/cold.png
     - assets/splash/splash_logo.png
     - assets/deutschy_content.db
     - assets/deutschy_content.json

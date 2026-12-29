@@ -7,6 +7,7 @@ import '../../../core/i18n/bidi_utils.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../listening/presentation/widgets/listening_level_stepper.dart';
 import '../data/content_repository.dart';
 import '../data/lesson_progress_provider.dart';
 import '../data/level_progression.dart';
@@ -537,22 +538,12 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
   };
 
   final Set<int> _expandedUnits = {3}; // Unit 3 (our prototype) expanded by default
+  int? _selectedLevelIndex;
 
   @override
   void dispose() {
     _scrollController.dispose();
     super.dispose();
-  }
-
-  void _scrollToLevel(String level) {
-    final key = _levelKeys[level];
-    if (key?.currentContext != null) {
-      Scrollable.ensureVisible(
-        key!.currentContext!,
-        duration: const Duration(milliseconds: 500),
-        curve: Curves.easeInOutCubic,
-      );
-    }
   }
 
   void _toggleUnit(int unitNumber) {
@@ -575,133 +566,102 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     return Scaffold(
       backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF7F8FA),
       body: SafeArea(
-        child: Column(
-          children: [
-            // Quick Jump Level Ribbon
-            _buildQuickJumpRibbon(isDark, isArabic),
-
-            // Continuous Duolingo-style learning path
-            Expanded(
-              child: contentInit.when(
-                loading: () => const Center(
-                  child: CircularProgressIndicator(color: AppColors.primary),
-                ),
-                error: (err, _) => Center(
-                  child: Text('Error loading curriculum: $err'),
-                ),
-                data: (_) => _buildContinuousPath(context, isDark, isArabic, locale.languageCode),
-              ),
-            ),
-          ],
+        child: contentInit.when(
+          loading: () => const Center(
+            child: CircularProgressIndicator(color: AppColors.primary),
+          ),
+          error: (err, _) => Center(
+            child: Text('Error loading curriculum: $err'),
+          ),
+          data: (_) => _buildContinuousPath(context, isDark, isArabic, locale.languageCode),
         ),
       ),
     );
   }
 
-  /// Compact, sticky quick-jump pill ribbon at the top
+  int _resolvedSelectedIndex() {
+    if (_selectedLevelIndex != null) {
+      return _selectedLevelIndex!.clamp(0, _syllabusLevels.length - 1);
+    }
+    final studyingLevel = ref.read(effectiveStudyingLevelProvider);
+    final idx = _syllabusLevels.indexWhere((s) => s.level == studyingLevel);
+    return idx >= 0 ? idx : 0;
+  }
+
+  /// Gamified wavy-path level stepper isolating one CEFR level at a time.
   Widget _buildQuickJumpRibbon(bool isDark, bool isArabic) {
-    final studyingLevel = ref.watch(effectiveStudyingLevelProvider);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
-        color: isDark ? AppColors.surfaceDark : Colors.white,
-        border: Border(
-          bottom: BorderSide(
-            color: isDark ? Colors.white10 : Colors.black.withValues(alpha: 0.06),
-          ),
+    final languageCode = ref.watch(appLocaleProvider).languageCode;
+    final activeIdx = _resolvedSelectedIndex();
+    final activeSection = _syllabusLevels[activeIdx];
+
+    final steps = _syllabusLevels.map((section) {
+      final badge = section.level == 'Intro' ? '0' : section.level;
+      final icon = section.badgeIcon ?? Icons.auto_awesome_rounded;
+      return ListeningLevelStep(
+        id: section.level,
+        shortBadge: badge,
+        title: section.localizedTitle(languageCode),
+        subtitle: section.localizedSubtitle(languageCode),
+        icon: icon,
+      );
+    }).toList();
+
+    return ListeningLevelStepper(
+      steps: steps,
+      selectedIndex: activeIdx,
+      onChanged: (idx) {
+        setState(() => _selectedLevelIndex = idx);
+        if (_scrollController.hasClients) {
+          _scrollController.animateTo(
+            0,
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+          );
+        }
+      },
+      stepCounterLabelBuilder: (current, total) => t(
+        context,
+        Str.listeningLevelStepLabel,
+        args: ['$current', '$total'],
+      ),
+      hintText: t(context, Str.listeningLevelSwipeHint),
+      showCards: false,
+      margin: const EdgeInsets.only(bottom: 14),
+      footer: Container(
+        key: _levelKeys[activeSection.level],
+        child: _buildSectionBanner(
+          activeSection,
+          isDark,
+          isArabic,
+          languageCode,
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
-      child: Row(
-        children: [
-          Text(
-            t(context, Str.learningPath),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white60 : Colors.black54,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: ['Intro', 'A1', 'A2', 'B1', 'B2'].map((lvl) {
-                  final isStudying = lvl == studyingLevel;
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    child: InkWell(
-                      onTap: () => _scrollToLevel(lvl),
-                      borderRadius: BorderRadius.circular(16),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(
-                          color: isStudying
-                              ? AppColors.primary.withValues(alpha: 0.12)
-                              : (isDark ? Colors.white10 : const Color(0xFFF0F2F5)),
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: isStudying
-                                ? AppColors.primary
-                                : Colors.transparent,
-                            width: 1.2,
-                          ),
-                        ),
-                        child: Text(
-                          lvl,
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            color: isStudying
-                                ? AppColors.primary
-                                : (isDark ? Colors.white70 : Colors.black87),
-                          ),
-                        ),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
-          ),
-        ],
-      ),
+      primaryColor: AppColors.primary,
+      goldColor: const Color(0xFFF0B90B),
     );
   }
 
-  /// Single continuous scroll view showing Intro -> A1 -> A2 -> B1 -> B2 in one fluid path
+  /// Isolated view showing only the currently selected level's units and checkpoint.
   Widget _buildContinuousPath(BuildContext context, bool isDark, bool isArabic, String languageCode) {
     final repo = ref.watch(contentRepositoryProvider);
+    final section = _syllabusLevels[_resolvedSelectedIndex()];
 
     return ListView(
       controller: _scrollController,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
       children: [
-        for (final section in _syllabusLevels) ...[
-          // Section Level Banner (Intro, A1, A2...)
-          Container(
-            key: _levelKeys[section.level],
-            child: _buildSectionBanner(section, isDark, isArabic, languageCode),
-          ),
-          const SizedBox(height: 14),
+        // Scrollable wavy-path level stepper + level brief banner
+        _buildQuickJumpRibbon(isDark, isArabic),
 
-          // Units in this section
-          for (final unitDef in section.units) ...[
-            _buildUnitNode(context, unitDef, repo, isDark, isArabic, languageCode),
-            const SizedBox(height: 12),
-          ],
-
-          // End-of-Level Gate Test Checkpoint
-          _buildLevelGateCheckpoint(context, section, repo, isDark, isArabic),
-          const SizedBox(height: 36),
+        // Units in this section
+        for (final unitDef in section.units) ...[
+          _buildUnitNode(context, unitDef, repo, isDark, isArabic, languageCode),
+          const SizedBox(height: 12),
         ],
+
+        // End-of-Level Gate Test Checkpoint
+        _buildLevelGateCheckpoint(context, section, repo, isDark, isArabic),
+        const SizedBox(height: 24),
       ],
     );
   }
@@ -787,24 +747,9 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
                       ),
                       const SizedBox(height: 12),
 
-                      // Meta Info Row (Star rating, Unit count, Level pill)
+                      // Meta Info Row (Unit count, Level pill)
                       Row(
                         children: [
-                          Icon(
-                            Icons.star_rounded,
-                            size: 16,
-                            color: isDark ? Colors.amber : section.textColor,
-                          ),
-                          const SizedBox(width: 3),
-                          Text(
-                            '4.9',
-                            style: TextStyle(
-                              color: primaryTextColor,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
                           Icon(
                             Icons.layers_rounded,
                             size: 14,
