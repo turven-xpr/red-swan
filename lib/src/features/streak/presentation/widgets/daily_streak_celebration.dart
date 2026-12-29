@@ -6,7 +6,6 @@ import '../../../../core/i18n/strings.dart';
 import '../../../../core/i18n/translations.dart';
 import '../../data/streak_provider.dart';
 import '../../data/streak_tiers.dart';
-import 'brick_milestone_dialog.dart';
 
 /// Shows the vibrant full-screen Duolingo-style streak celebration overlay
 /// with haptic vibration right after the learner places a daily brick.
@@ -87,8 +86,6 @@ class _DailyStreakCelebrationViewState
   Widget build(BuildContext context) {
     final streak = widget.streak;
     final tier = streak.currentTier;
-    final brickAsset =
-        widget.wasThawed ? BrickTier.fire.assetPath : tier.assetPath;
     final lang = AppLocale.localeOf(context).languageCode;
 
     final now = DateTime.now();
@@ -131,20 +128,20 @@ class _DailyStreakCelebrationViewState
               children: [
                 const Spacer(flex: 2),
 
-                // Pulsing glowing brick artwork
+                // Pulsing glowing fire icon
                 AnimatedBuilder(
                   animation: _pulseController,
                   builder: (context, child) {
                     final s = 1.0 + _pulseController.value * 0.08;
                     return SizedBox(
                       width: 210,
-                      height: 150,
+                      height: 155,
                       child: Stack(
                         alignment: Alignment.center,
                         children: [
                           Container(
                             width: 175 * s,
-                            height: 140 * s,
+                            height: 145 * s,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               gradient: RadialGradient(
@@ -161,12 +158,17 @@ class _DailyStreakCelebrationViewState
                       ),
                     );
                   },
-                  child: Image.asset(
-                    brickAsset,
-                    width: 175,
-                    height: 98,
-                    fit: BoxFit.contain,
-                    filterQuality: FilterQuality.high,
+                  child: Icon(
+                    Icons.local_fire_department_rounded,
+                    size: 126,
+                    color: Colors.white,
+                    shadows: [
+                      Shadow(
+                        color: const Color(0xFFFF5722).withValues(alpha: 0.45),
+                        blurRadius: 24,
+                        offset: const Offset(0, 6),
+                      ),
+                    ],
                   ),
                 ),
 
@@ -215,13 +217,15 @@ class _DailyStreakCelebrationViewState
 
                 Text(
                   widget.wasThawed
-                      ? t(context, Str.streakTierFire)
-                      : t(context, brickTierLabelKey(tier)),
+                      ? 'Streak restored'
+                      : (streak.currentStreak == 1
+                          ? 'day streak'
+                          : 'days streak'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 14,
+                    fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Colors.white.withValues(alpha: 0.88),
+                    color: Colors.white.withValues(alpha: 0.9),
                   ),
                 ),
 

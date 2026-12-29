@@ -3,14 +3,19 @@ import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_flutter/lucide_flutter.dart';
 
 import '../../../core/config/app_locale.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/design_system.dart';
 import '../../streak/data/streak_provider.dart';
+import '../data/listening_offline_store.dart';
 import '../data/listening_repository.dart';
+import 'widgets/listening_blueprint_board.dart';
+import 'widgets/tree_nav_captions.dart';
 
 /// Built-in fallback sentence item when `kListeningApiUrl` is not configured.
 class ListeningSentence {
@@ -191,6 +196,11 @@ class _ListeningSessionsScreenState
   @override
   void initState() {
     super.initState();
+    Future.microtask(() {
+      if (mounted) {
+        ref.read(listeningPlayerOpenProvider.notifier).setOpen(false);
+      }
+    });
     _posSub = _mp3Player.onPositionChanged.listen((pos) {
       if (!mounted) return;
       setState(() => _position = pos);
@@ -206,6 +216,10 @@ class _ListeningSessionsScreenState
     });
     _completeSub = _mp3Player.onPlayerComplete.listen((_) {
       if (!mounted) return;
+      final completed = _selectedR2Track;
+      if (completed != null) {
+        ref.read(listeningOfflineProvider.notifier).markListened(completed.id);
+      }
       ref.read(streakProvider.notifier).recordBrick(BrickSource.listening);
       setState(() {
         _isPlaying = false;
@@ -249,6 +263,8 @@ class _ListeningSessionsScreenState
 
   Future<void> _openR2Track(ListeningTrack track) async {
     await _mp3Player.stop();
+    ref.read(listeningPlayerOpenProvider.notifier).setOpen(true);
+    ref.read(listeningOfflineProvider.notifier).markListened(track.id);
     setState(() {
       _selectedR2Track = track;
       _r2Captions = const [];
@@ -267,9 +283,13 @@ class _ListeningSessionsScreenState
 
     if (track.captionsUrl != null) {
       try {
-        final payload = await ref
-            .read(listeningRepositoryProvider)
-            .fetchCaptions(track.captionsUrl!);
+        final offlineRaw = await ref
+            .read(listeningOfflineProvider.notifier)
+            .getLocalCaptionsRaw(track.id);
+        final repo = ref.read(listeningRepositoryProvider);
+        final payload = (offlineRaw != null && offlineRaw.trim().isNotEmpty)
+            ? repo.parseCaptionsRaw(offlineRaw)
+            : await repo.fetchCaptions(track.captionsUrl!);
         if (!mounted || _selectedR2Track?.id != track.id) return;
         setState(() {
           _r2Captions = payload.captions;
@@ -295,6 +315,7 @@ class _ListeningSessionsScreenState
 
   Future<void> _closeR2Track() async {
     await _mp3Player.stop();
+    ref.read(listeningPlayerOpenProvider.notifier).setOpen(false);
     setState(() {
       _selectedR2Track = null;
       _r2Captions = const [];
@@ -306,6 +327,16 @@ class _ListeningSessionsScreenState
       _mp3Loaded = false;
       _isPlaying = false;
     });
+  }
+
+  Future<Source> _sourceForTrack(ListeningTrack track) async {
+    final localPath = await ref
+        .read(listeningOfflineProvider.notifier)
+        .getLocalAudioPath(track.id);
+    if (localPath != null) {
+      return DeviceFileSource(localPath);
+    }
+    return UrlSource(track.audioUrl);
   }
 
   Future<void> _toggleR2PlayPause() async {
@@ -320,7 +351,8 @@ class _ListeningSessionsScreenState
     try {
       await _mp3Player.setPlaybackRate(_playbackSpeed);
       if (!_mp3Loaded) {
-        await _mp3Player.play(UrlSource(track.audioUrl));
+        final src = await _sourceForTrack(track);
+        await _mp3Player.play(src);
         _mp3Loaded = true;
       } else {
         await _mp3Player.resume();
@@ -338,7 +370,8 @@ class _ListeningSessionsScreenState
     _lastAutoScrolledIdx = -1;
     if (!_mp3Loaded) {
       await _mp3Player.setPlaybackRate(_playbackSpeed);
-      await _mp3Player.play(UrlSource(track.audioUrl), position: target);
+      final src = await _sourceForTrack(track);
+      await _mp3Player.play(src, position: target);
       _mp3Loaded = true;
     } else {
       await _mp3Player.seek(target);
@@ -351,13 +384,19 @@ class _ListeningSessionsScreenState
   int _activeR2CaptionIndex() {
     if (_r2Captions.isEmpty) return -1;
     final posMs = _position.inMilliseconds;
+    // Stay on the most recent caption during natural pauses between sentences
+    // so the marker and accent rail never jump back to zero.
+    int lastStarted = -1;
     for (var i = 0; i < _r2Captions.length; i++) {
       final c = _r2Captions[i];
       if (posMs >= c.startMs && posMs < c.endMs) {
         return i;
       }
+      if (posMs >= c.startMs) {
+        lastStarted = i;
+      }
     }
-    return -1;
+    return lastStarted;
   }
 
   // --- Fallback TTS playlist controls ---
@@ -450,14 +489,6 @@ class _ListeningSessionsScreenState
     return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
   }
 
-  String _extractFolderLabel(ListeningTrack track) {
-    if (track.level != null && track.level!.isNotEmpty) return track.level!;
-    if (track.id.contains('/')) {
-      return track.id.split('/').first;
-    }
-    return 'A1 level';
-  }
-
   int _levelTabIndexForTrack(ListeningTrack track) {
     final hint = '${track.level ?? ''} ${track.id}'.toLowerCase();
     if (hint.contains('basic') || hint.contains('a0')) return 0;
@@ -465,13 +496,6 @@ class _ListeningSessionsScreenState
     if (hint.contains('b1')) return 3;
     if (hint.contains('b2')) return 4;
     return 1; // Default to A1 Listening
-  }
-
-  String _formatSize(int? bytes) {
-    if (bytes == null || bytes <= 0) return '';
-    final kb = bytes / 1024;
-    if (kb < 1024) return '${kb.toStringAsFixed(0)} KB';
-    return '${(kb / 1024).toStringAsFixed(1)} MB';
   }
 
   @override
@@ -488,19 +512,36 @@ class _ListeningSessionsScreenState
     final showLibrary = repo.isConfigured && !inPlayerMode;
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF8F9FD),
+      backgroundColor: DS.background(context),
       body: SafeArea(
         child: Column(
           children: [
-            // Screen Header Bar
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 12, 14, 6),
+            // Screen Header Bar (solid white/surface bar in player mode)
+            Container(
+              padding: inPlayerMode
+                  ? const EdgeInsets.fromLTRB(DS.s8, DS.s8, DS.s8, DS.s8)
+                  : const EdgeInsets.fromLTRB(DS.s16, DS.s12, DS.s12, DS.s8),
+              decoration: inPlayerMode
+                  ? BoxDecoration(
+                      color: DS.surface(context),
+                      border: Border(
+                        bottom: BorderSide(
+                          color: DS.border(context),
+                          width: 1,
+                        ),
+                      ),
+                    )
+                  : null,
               child: Row(
                 children: [
                   if (inPlayerMode)
                     IconButton(
                       tooltip: 'Back to Audio Library',
-                      icon: const Icon(Icons.arrow_back_rounded),
+                      icon: Icon(
+                        LucideIcons.arrowLeft,
+                        size: 20,
+                        color: DS.textPrimary(context),
+                      ),
                       onPressed: _closeR2Track,
                     ),
                   Expanded(
@@ -513,30 +554,31 @@ class _ListeningSessionsScreenState
                               : t(context, Str.listeningSessions),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
-                            color: isDark ? Colors.white : AppColors.secondary,
-                            letterSpacing: -0.3,
-                          ),
+                          style: inPlayerMode
+                              ? DS.subheading(context).copyWith(
+                                  fontSize: 17,
+                                  fontWeight: FontWeight.w700,
+                                )
+                              : DS.heading(context),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          inPlayerMode
-                              ? _extractFolderLabel(_selectedR2Track!)
-                              : t(context, Str.listeningSubtitle),
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: isDark ? Colors.white60 : Colors.black54,
+                        if (!inPlayerMode) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            t(context, Str.listeningSubtitle),
+                            style: DS.caption(context),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ),
                   if (showLibrary)
                     IconButton(
                       tooltip: 'Refresh R2 library',
-                      icon: const Icon(Icons.refresh_rounded),
+                      icon: Icon(
+                        LucideIcons.refreshCw,
+                        size: 18,
+                        color: DS.textSecondary(context),
+                      ),
                       onPressed: () => ref.invalidate(listeningTracksProvider),
                     ),
                   if (!showLibrary)
@@ -544,10 +586,12 @@ class _ListeningSessionsScreenState
                       tooltip: t(context, Str.toggleTranslations),
                       icon: Icon(
                         _showTranslation
-                            ? Icons.subtitles_rounded
-                            : Icons.subtitles_off_rounded,
-                        color:
-                            _showTranslation ? AppColors.primary : Colors.grey,
+                            ? LucideIcons.captions
+                            : LucideIcons.captionsOff,
+                        size: 20,
+                        color: _showTranslation
+                            ? DS.primary
+                            : DS.textSecondary(context),
                       ),
                       onPressed: () =>
                           setState(() => _showTranslation = !_showTranslation),
@@ -616,25 +660,33 @@ class _ListeningSessionsScreenState
     bool isArabic,
   ) {
     return tracksAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const Center(
+        child: CircularProgressIndicator(color: DS.primary),
+      ),
       error: (err, _) => Center(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(DS.s24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.cloud_off_rounded,
-                  size: 40, color: Colors.orange),
-              const SizedBox(height: 12),
+              const Icon(LucideIcons.cloudOff, size: 36, color: DS.primary),
+              const SizedBox(height: DS.s12),
               Text(
                 'Could not load audio library ($err)',
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 13),
+                style: DS.body(context),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: DS.s12),
               ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: DS.primary,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(DS.rMd),
+                  ),
+                ),
                 onPressed: () => ref.invalidate(listeningTracksProvider),
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const Icon(LucideIcons.refreshCw, size: 16),
                 label: Text(t(context, Str.retryButton)),
               ),
             ],
@@ -642,163 +694,100 @@ class _ListeningSessionsScreenState
         ),
       ),
       data: (tracksData) {
-        // Show all audios in one unified list ordered from Intro/Basics -> B2.
-        final tracks = [...tracksData]..sort((a, b) {
-            final lvlCmp = _levelTabIndexForTrack(a)
-                .compareTo(_levelTabIndexForTrack(b));
-            if (lvlCmp != 0) return lvlCmp;
-            return a.title.toLowerCase().compareTo(b.title.toLowerCase());
-          });
+        final specs = [
+          (
+            id: 'basics',
+            badge: '0',
+            labelKey: Str.listeningLevelBasics,
+            subtitleKey: Str.listeningLevelDescBasics,
+            icon: LucideIcons.penLine,
+            accent: DS.primary,
+          ),
+          (
+            id: 'a1',
+            badge: 'A1',
+            labelKey: Str.listeningLevelA1,
+            subtitleKey: Str.listeningLevelDescA1,
+            icon: LucideIcons.headphones,
+            accent: const Color(0xFF2563EB),
+          ),
+          (
+            id: 'a2',
+            badge: 'A2',
+            labelKey: Str.listeningLevelA2,
+            subtitleKey: Str.listeningLevelDescA2,
+            icon: LucideIcons.audioLines,
+            accent: const Color(0xFF0D9488),
+          ),
+          (
+            id: 'b1',
+            badge: 'B1',
+            labelKey: Str.listeningLevelB1,
+            subtitleKey: Str.listeningLevelDescB1,
+            icon: LucideIcons.messageSquare,
+            accent: const Color(0xFF7C3AED),
+          ),
+          (
+            id: 'b2',
+            badge: 'B2',
+            labelKey: Str.listeningLevelB2,
+            subtitleKey: Str.listeningLevelDescB2,
+            icon: LucideIcons.award,
+            accent: const Color(0xFFD97706),
+          ),
+        ];
 
-        if (tracks.isEmpty) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.headphones_rounded,
-                    size: 42,
-                    color: isDark ? Colors.white24 : Colors.black26,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    t(context, Str.listeningLevelNoTracks, args: ['']),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      color: isDark ? Colors.white70 : Colors.black87,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+        final levels = List<ListeningBlueprintLevel>.generate(specs.length, (i) {
+          final spec = specs[i];
+          final levelTracks = tracksData
+              .where((track) => _levelTabIndexForTrack(track) == i)
+              .toList()
+            ..sort((a, b) =>
+                a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+          final levelTitle = t(context, spec.labelKey);
+
+          return ListeningBlueprintLevel(
+            id: spec.id,
+            badge: spec.badge,
+            title: levelTitle,
+            subtitle: t(context, spec.subtitleKey),
+            icon: spec.icon,
+            tracks: levelTracks,
+            emptyLabel: t(context, Str.listeningLevelNoTracks, args: [levelTitle]),
+            accent: spec.accent,
           );
-        }
+        });
 
-        return RefreshIndicator(
-          onRefresh: () async => ref.invalidate(listeningTracksProvider),
-          child: ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-            itemCount: tracks.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 12),
-            itemBuilder: (context, index) {
-              final track = tracks[index];
-              final folder = _extractFolderLabel(track);
-              final sizeText = _formatSize(track.sizeBytes);
-                    final hasCaptions = track.captionsUrl != null;
+        final offline = ref.watch(listeningOfflineProvider);
 
-                    return InkWell(
-                      borderRadius: BorderRadius.circular(18),
-                      onTap: () => _openR2Track(track),
-                      child: Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color:
-                              isDark ? const Color(0xFF1E1E22) : Colors.white,
-                          borderRadius: BorderRadius.circular(18),
-                          border: Border.all(
-                            color: isDark
-                                ? Colors.white10
-                                : Colors.black.withValues(alpha: 0.06),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.04),
-                              blurRadius: 10,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color:
-                                    AppColors.primary.withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(14),
-                              ),
-                              child: const Icon(
-                                Icons.play_arrow_rounded,
-                                color: AppColors.primary,
-                                size: 30,
-                              ),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8, vertical: 3),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.primary
-                                              .withValues(alpha: 0.12),
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                        ),
-                                        child: Text(
-                                          folder,
-                                          style: const TextStyle(
-                                            fontSize: 10.5,
-                                            fontWeight: FontWeight.w800,
-                                            color: AppColors.primary,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      if (hasCaptions)
-                                        const Icon(
-                                          Icons.subtitles_rounded,
-                                          size: 15,
-                                          color: Colors.teal,
-                                        ),
-                                      const Spacer(),
-                                      if (sizeText.isNotEmpty)
-                                        Text(
-                                          sizeText,
-                                          style: const TextStyle(
-                                            fontSize: 11,
-                                            color: Colors.grey,
-                                          ),
-                                        ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Text(
-                                    track.title,
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w800,
-                                      color: isDark
-                                          ? Colors.white
-                                          : Colors.black87,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Icon(
-                              Icons.chevron_right_rounded,
-                              color: isDark ? Colors.white38 : Colors.black38,
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              );
-            },
-          );
+        return ListeningBlueprintBoard(
+          levels: levels,
+          onTrackTap: _openR2Track,
+          onRefresh: () async {
+            ref.invalidate(listeningTrackTitleProvider);
+            ref.invalidate(listeningTracksProvider);
+          },
+          countLabelBuilder: (count) => '$count',
+          listenedIds: offline.listenedIds,
+          downloadedIds: offline.downloadedIds,
+          downloadingIds: offline.downloadingIds,
+          onDownloadTap: (track) {
+            ref.read(listeningOfflineProvider.notifier).downloadTrack(track);
+          },
+          titleBuilder: (track) {
+            final url = track.captionsUrl;
+            if (url != null && url.isNotEmpty) {
+              final jsonTitle =
+                  ref.watch(listeningTrackTitleProvider(url)).value;
+              if (jsonTitle != null && jsonTitle.isNotEmpty) {
+                return jsonTitle;
+              }
+            }
+            return track.title;
+          },
+        );
+      },
+    );
   }
 
   Widget _buildR2CaptionsList(
@@ -822,121 +811,13 @@ class _ListeningSessionsScreenState
       );
     }
 
-    return ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      itemCount: _r2Captions.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 10),
-      itemBuilder: (context, index) {
-        final item = _r2Captions[index];
-        final isCurrent = index == activeIdx;
-        final translated = item.localized(languageCode);
-
-        return Container(
-          key: index < _captionKeys.length ? _captionKeys[index] : null,
-          child: GestureDetector(
-            onTap: () => _seekToMs(item.startMs),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 220),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: isCurrent
-                    ? (isDark
-                        ? AppColors.primary.withValues(alpha: 0.2)
-                        : const Color(0xFFFFF3ED))
-                    : (isDark ? const Color(0xFF1E1E22) : Colors.white),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: isCurrent
-                      ? AppColors.primary
-                      : (isDark
-                          ? Colors.white10
-                          : Colors.black.withValues(alpha: 0.05)),
-                  width: isCurrent ? 2 : 1,
-                ),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: 34,
-                    height: 34,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: isCurrent
-                          ? AppColors.primary
-                          : (isDark
-                              ? Colors.white10
-                              : Colors.black.withValues(alpha: 0.05)),
-                    ),
-                    child: Icon(
-                      isCurrent && _isPlaying
-                          ? Icons.volume_up_rounded
-                          : Icons.play_arrow_rounded,
-                      size: 18,
-                      color: isCurrent ? Colors.white : Colors.grey,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            if (item.speaker.isNotEmpty)
-                              Text(
-                                item.speaker,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.bold,
-                                  color: isCurrent
-                                      ? AppColors.primary
-                                      : Colors.grey,
-                                ),
-                              ),
-                            const Spacer(),
-                            Text(
-                              _formatTime(item.startMs ~/ 1000),
-                              style: const TextStyle(
-                                  fontSize: 10.5, color: Colors.grey),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Directionality(
-                          textDirection: TextDirection.ltr,
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              item.de,
-                              style: TextStyle(
-                                fontSize: 15.5,
-                                fontWeight:
-                                    isCurrent ? FontWeight.w800 : FontWeight.w600,
-                                color: isDark ? Colors.white : Colors.black87,
-                              ),
-                            ),
-                          ),
-                        ),
-                        if (_showTranslation && translated.isNotEmpty) ...[
-                          const SizedBox(height: 6),
-                          Text(
-                            translated,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: isDark ? Colors.white60 : Colors.black54,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
+    return TreeNavCaptionsList(
+      captions: _r2Captions,
+      activeIndex: activeIdx,
+      languageCode: languageCode,
+      showTranslation: _showTranslation,
+      onSeekMs: _seekToMs,
+      formatTime: _formatTime,
     );
   }
 
@@ -948,72 +829,83 @@ class _ListeningSessionsScreenState
     required List<ListeningTrack> r2Tracks,
     required String activeCaptionText,
   }) {
+    final maxMs = _duration.inMilliseconds.clamp(1, 1 << 30).toDouble();
+    final curMs = _position.inMilliseconds
+        .clamp(0, _duration.inMilliseconds.clamp(1, 1 << 30))
+        .toDouble();
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      margin: const EdgeInsets.fromLTRB(DS.s12, DS.s4, DS.s12, DS.s8),
+      padding: const EdgeInsets.fromLTRB(DS.s12, DS.s8 + 2, DS.s12, DS.s8 + 2),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E22) : Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
-          ),
-        ],
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        color: DS.surface(context),
+        borderRadius: BorderRadius.circular(DS.rLg),
+        border: Border.all(color: DS.border(context), width: 1),
+        boxShadow: isDark
+            ? const []
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.06),
+                  blurRadius: 16,
+                  offset: const Offset(0, 6),
+                ),
+              ],
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (useR2)
-            SliderTheme(
-              data: SliderTheme.of(context).copyWith(
-                trackHeight: 3,
-                thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
-              ),
-              child: Slider(
-                value: _position.inMilliseconds
-                    .clamp(0, _duration.inMilliseconds.clamp(1, 1 << 30))
-                    .toDouble(),
-                max: _duration.inMilliseconds.clamp(1, 1 << 30).toDouble(),
-                activeColor: AppColors.primary,
-                onChanged: (val) => _seekToMs(val.round()),
-              ),
-            ),
-          Row(
-            children: [
-              Expanded(
-                child: Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Text(
-                    activeCaptionText,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                      color: isDark ? Colors.white : Colors.black87,
+          if (useR2) ...[
+            Row(
+              children: [
+                Text(
+                  _formatTime(_position.inSeconds),
+                  style: DS.label(
+                    context,
+                    color: DS.primary,
+                  ).copyWith(
+                    fontSize: 10.5,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+                const SizedBox(width: DS.s8),
+                Expanded(
+                  child: SliderTheme(
+                    data: SliderTheme.of(context).copyWith(
+                      trackHeight: 2.5,
+                      activeTrackColor: DS.primary,
+                      inactiveTrackColor: DS.border(context),
+                      thumbColor: DS.primary,
+                      thumbShape:
+                          const RoundSliderThumbShape(enabledThumbRadius: 5),
+                      overlayShape: SliderComponentShape.noOverlay,
+                    ),
+                    child: Slider(
+                      value: curMs,
+                      max: maxMs,
+                      onChanged: (val) => _seekToMs(val.round()),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                useR2
-                    ? '${_formatTime(_position.inSeconds)} / ${_formatTime(_duration.inSeconds)}'
-                    : _formatTime(_elapsedSeconds),
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
+                const SizedBox(width: DS.s8),
+                Text(
+                  _formatTime(_duration.inSeconds),
+                  style: DS.label(
+                    context,
+                    color: DS.textSecondary(context),
+                  ).copyWith(
+                    fontSize: 10.5,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
+              ],
+            ),
+            const SizedBox(height: DS.s8),
+          ],
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              GestureDetector(
+              // Speed chip
+              InkWell(
+                borderRadius: BorderRadius.circular(DS.rSm),
                 onTap: () async {
                   setState(() {
                     if (_playbackSpeed == 0.75) {
@@ -1029,61 +921,85 @@ class _ListeningSessionsScreenState
                   }
                 },
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: DS.s8,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
-                    color: isDark
-                        ? Colors.white10
-                        : Colors.black.withValues(alpha: 0.05),
-                    borderRadius: BorderRadius.circular(10),
+                    color: DS.surfaceMuted(context),
+                    borderRadius: BorderRadius.circular(DS.rSm),
+                    border: Border.all(color: DS.border(context), width: 1),
                   ),
                   child: Text(
                     '${_playbackSpeed}x',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 12,
-                      color: AppColors.primary,
+                    style: DS.label(
+                      context,
+                      color: DS.textPrimary(context),
+                    ).copyWith(fontSize: 11),
+                  ),
+                ),
+              ),
+              const Spacer(),
+              // Transport controls
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.all(6),
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                icon: Icon(
+                  LucideIcons.skipBack,
+                  size: 18,
+                  color: DS.textPrimary(context),
+                ),
+                onPressed: () => _skipPrevious(r2Tracks),
+              ),
+              const SizedBox(width: DS.s8),
+              GestureDetector(
+                onTap: _togglePlayPause,
+                child: Container(
+                  width: 42,
+                  height: 42,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: DS.primary,
+                  ),
+                  child: Center(
+                    child: Transform.translate(
+                      offset: _isPlaying ? Offset.zero : const Offset(1, 0),
+                      child: Icon(
+                        _isPlaying
+                            ? Icons.pause_rounded
+                            : Icons.play_arrow_rounded,
+                        size: 24,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
               ),
+              const SizedBox(width: DS.s8),
               IconButton(
-                icon: const Icon(Icons.skip_previous_rounded, size: 28),
-                onPressed: () => _skipPrevious(r2Tracks),
-              ),
-              GestureDetector(
-                onTap: _togglePlayPause,
-                child: Container(
-                  width: 58,
-                  height: 58,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.primary,
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primary.withValues(alpha: 0.35),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Icon(
-                    _isPlaying
-                        ? Icons.pause_rounded
-                        : Icons.play_arrow_rounded,
-                    size: 34,
-                    color: Colors.white,
-                  ),
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.all(6),
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                icon: Icon(
+                  LucideIcons.skipForward,
+                  size: 18,
+                  color: DS.textPrimary(context),
                 ),
-              ),
-              IconButton(
-                icon: const Icon(Icons.skip_next_rounded, size: 28),
                 onPressed: () => _skipNext(r2Tracks),
               ),
+              const Spacer(),
+              // Quick quiz button
               IconButton(
-                icon: const Icon(Icons.quiz_rounded,
-                    size: 24, color: Colors.teal),
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.all(6),
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                 tooltip: t(context, Str.comprehensionQuiz),
+                icon: Icon(
+                  LucideIcons.clipboardCheck,
+                  size: 18,
+                  color: DS.textSecondary(context),
+                ),
                 onPressed: () => _showQuickQuiz(context, isDark, isArabic),
               ),
             ],

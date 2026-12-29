@@ -156,6 +156,12 @@ class ListeningRepository {
       options: Options(responseType: ResponseType.plain),
     );
     final rawText = response.data?.toString() ?? '';
+    return parseCaptionsRaw(rawText);
+  }
+
+  /// Parses raw JSON, VTT/SRT, or plain-text captions (used for both network
+  /// responses and offline-cached caption files).
+  ListeningCaptionsPayload parseCaptionsRaw(String rawText) {
     if (rawText.trim().isEmpty) {
       return const ListeningCaptionsPayload(captions: []);
     }
@@ -178,14 +184,23 @@ class ListeningRepository {
     return body;
   }
 
+  String? _extractTopicTitle(List<ListeningCaption> captions) {
+    if (captions.isEmpty) return null;
+    final raw = captions.first.de.trim();
+    if (raw.isEmpty || raw.length > 60) return null;
+    return raw.replaceAll(RegExp(r'\.+$'), '').trim();
+  }
+
   ListeningCaptionsPayload _parseJsonCaptions(String raw) {
     final decoded = jsonDecode(raw);
     if (decoded is List) {
+      final captions = decoded
+          .whereType<Map>()
+          .map((e) => ListeningCaption.fromJson(Map<String, dynamic>.from(e)))
+          .toList();
       return ListeningCaptionsPayload(
-        captions: decoded
-            .whereType<Map>()
-            .map((e) => ListeningCaption.fromJson(Map<String, dynamic>.from(e)))
-            .toList(),
+        captions: captions,
+        title: _extractTopicTitle(captions),
       );
     }
     if (decoded is Map) {
@@ -197,9 +212,14 @@ class ListeningRepository {
                   ListeningCaption.fromJson(Map<String, dynamic>.from(e)))
               .toList()
           : <ListeningCaption>[];
+      final rawTitle =
+          (decoded['title'] ?? decoded['topic'] ?? decoded['name'])?.toString().trim();
+      final resolvedTitle = (rawTitle != null && rawTitle.isNotEmpty)
+          ? rawTitle
+          : _extractTopicTitle(captions);
       return ListeningCaptionsPayload(
         captions: captions,
-        title: decoded['title']?.toString(),
+        title: resolvedTitle,
         level: decoded['level']?.toString(),
         durationSec: (decoded['durationSec'] as num?)?.toInt(),
       );
@@ -308,4 +328,32 @@ final listeningRepositoryProvider = Provider<ListeningRepository>((ref) {
 final listeningTracksProvider = FutureProvider<List<ListeningTrack>>((ref) async {
   final repo = ref.watch(listeningRepositoryProvider);
   return repo.fetchTracks();
+});
+
+/// Tracks whether the Listening audio player view is currently open so the
+/// global [AppShell] header can hide to give captions more vertical space.
+class ListeningPlayerOpenNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void setOpen(bool value) => state = value;
+}
+
+final listeningPlayerOpenProvider =
+    NotifierProvider<ListeningPlayerOpenNotifier, bool>(
+  ListeningPlayerOpenNotifier.new,
+);
+
+/// Cached caption payload (including JSON topic `title`) for a single track URL.
+final listeningTrackTitleProvider =
+    FutureProvider.family<String?, String>((ref, captionsUrl) async {
+  if (captionsUrl.trim().isEmpty) return null;
+  final repo = ref.watch(listeningRepositoryProvider);
+  try {
+    final payload = await repo.fetchCaptions(captionsUrl);
+    final t = payload.title?.trim();
+    return (t != null && t.isNotEmpty) ? t : null;
+  } catch (_) {
+    return null;
+  }
 });

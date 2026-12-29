@@ -318,7 +318,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
     }
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF8F9FD),
+      backgroundColor: isDark ? AppColors.surfaceDark : Colors.white,
       body: SafeArea(
         child: Stack(
           children: [

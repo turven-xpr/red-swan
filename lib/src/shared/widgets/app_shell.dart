@@ -5,10 +5,10 @@ import 'package:lucide_flutter/lucide_flutter.dart';
 
 import '../../core/config/app_locale.dart';
 import '../../core/config/onboarding_pref.dart';
-import '../../core/i18n/bidi_utils.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/i18n/translations.dart';
 import '../../core/theme/design_system.dart';
+import '../../features/listening/data/listening_repository.dart';
 import '../../features/monetization/ad_widgets.dart';
 import '../../features/streak/data/streak_provider.dart';
 import '../../features/streak/presentation/widgets/daily_streak_celebration.dart';
@@ -115,6 +115,9 @@ class _AppShellState extends ConsumerState<AppShell> {
     });
 
     final isMainTab = _tabs.any((t) => loc == t.route || loc == '${t.route}/');
+    final isListeningPlayerOpen = ref.watch(listeningPlayerOpenProvider);
+    final showTopHeader =
+        isMainTab && !(loc.startsWith('/listening') && isListeningPlayerOpen);
 
     return BackButtonListener(
       onBackButtonPressed: () async {
@@ -130,18 +133,16 @@ class _AppShellState extends ConsumerState<AppShell> {
       },
       child: Scaffold(
         backgroundColor: DS.background(context),
-        appBar: isMainTab
+        appBar: showTopHeader
             ? PreferredSize(
-                preferredSize: const Size.fromHeight(56),
+                preferredSize: const Size.fromHeight(60),
                 child: SafeArea(
                   bottom: false,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: DS.s16,
-                      vertical: DS.s8,
-                    ),
+                    height: 60,
+                    padding: const EdgeInsets.symmetric(horizontal: DS.s16),
                     decoration: BoxDecoration(
-                      color: DS.surface(context),
+                      color: DS.surface(context).withValues(alpha: 0.94),
                       border: Border(
                         bottom: BorderSide(
                           color: DS.border(context),
@@ -151,82 +152,134 @@ class _AppShellState extends ConsumerState<AppShell> {
                     ),
                     child: Row(
                       children: [
-                        // Brand wordmark
+                        // Brand mark + wordmark (PillHeader style)
+                        Container(
+                          width: 28,
+                          height: 28,
+                          decoration: BoxDecoration(
+                            color: DS.textPrimary(context),
+                            borderRadius: BorderRadius.circular(DS.rSm),
+                          ),
+                          child: Icon(
+                            LucideIcons.sparkles,
+                            size: 14,
+                            color: DS.surface(context),
+                          ),
+                        ),
+                        const SizedBox(width: DS.s8),
                         Text(
                           'Deutschy',
                           style: DS.subheading(context).copyWith(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.5,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.4,
                           ),
                         ),
                         const SizedBox(width: DS.s8),
 
-                        // Neutral level chip (no competing orange)
+                        // Compact level pill badge (matches PillHeader badge)
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: DS.s8,
-                            vertical: 3,
+                            horizontal: 7,
+                            vertical: 2.5,
                           ),
                           decoration: BoxDecoration(
-                            color: DS.surfaceMuted(context),
-                            borderRadius: BorderRadius.circular(DS.rSm),
+                            color: DS.primary.withValues(alpha: 0.10),
+                            borderRadius: BorderRadius.circular(6),
                             border: Border.all(
-                              color: DS.border(context),
+                              color: DS.primary.withValues(alpha: 0.25),
                               width: 1,
                             ),
                           ),
                           child: Text(
-                            'DE · $levelCode',
-                            style: DS.label(
-                              context,
-                              color: DS.textSecondary(context),
-                            ).copyWith(fontSize: 10.5),
+                            levelCode,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.4,
+                              color: DS.primary,
+                            ),
                           ),
                         ),
 
                         const Spacer(),
 
-                        // Focused primary streak badge
+                        // Split streak counter pill (matches PillHeader star button)
                         Tooltip(
                           message: t(context, Str.streakActiveTooltip),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(DS.rXl),
-                            onTap: () => context.go('/streak'),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: DS.s12,
-                                vertical: 5,
+                          child: Material(
+                            color: DS.surface(context),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(DS.rSm + 2),
+                              side: BorderSide(
+                                color: DS.border(context),
+                                width: 1,
                               ),
-                              decoration: BoxDecoration(
-                                color: DS.primary.withValues(alpha: 0.10),
-                                borderRadius: BorderRadius.circular(DS.rXl),
-                                border: Border.all(
-                                  color: DS.primary.withValues(alpha: 0.28),
-                                  width: 1,
-                                ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(
-                                    LucideIcons.flame,
-                                    size: 14,
-                                    color: DS.primary,
-                                  ),
-                                  const SizedBox(width: DS.s4),
-                                  Text(
-                                    BidiUtils.formatStreakDays(
-                                      streak.currentStreak,
-                                      isArabic,
-                                      locale.languageCode,
+                            ),
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                              onTap: () => context.go('/streak'),
+                              child: SizedBox(
+                                height: 32,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Icon(
+                                            Icons.local_fire_department_rounded,
+                                            size: 14,
+                                            color: DS.primary,
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            isArabic
+                                                ? 'السلسلة'
+                                                : (locale.languageCode == 'de'
+                                                    ? 'Serie'
+                                                    : (locale.languageCode ==
+                                                            'es'
+                                                        ? 'Racha'
+                                                        : 'Streak')),
+                                            style: DS.caption(
+                                              context,
+                                              color: DS.textPrimary(context),
+                                            ).copyWith(
+                                              fontSize: 12.5,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    style: DS.caption(
-                                      context,
-                                      color: DS.textPrimary(context),
-                                    ).copyWith(fontWeight: FontWeight.w700),
-                                  ),
-                                ],
+                                    Container(
+                                      width: 1,
+                                      height: double.infinity,
+                                      color: DS.border(context),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 9,
+                                      ),
+                                      child: Text(
+                                        '${streak.currentStreak}',
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: DS.textSecondary(context),
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

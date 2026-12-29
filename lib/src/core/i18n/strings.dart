@@ -272,6 +272,11 @@ class Str {
   static const String listeningLevelA2 = 'listeningLevelA2';
   static const String listeningLevelB1 = 'listeningLevelB1';
   static const String listeningLevelB2 = 'listeningLevelB2';
+  static const String listeningLevelDescBasics = 'listeningLevelDescBasics';
+  static const String listeningLevelDescA1 = 'listeningLevelDescA1';
+  static const String listeningLevelDescA2 = 'listeningLevelDescA2';
+  static const String listeningLevelDescB1 = 'listeningLevelDescB1';
+  static const String listeningLevelDescB2 = 'listeningLevelDescB2';
   static const String listeningLevelStepLabel = 'listeningLevelStepLabel';
   static const String listeningLevelNoTracks = 'listeningLevelNoTracks';
   static const String listeningLevelSwipeHint = 'listeningLevelSwipeHint';

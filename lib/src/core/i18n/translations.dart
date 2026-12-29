@@ -1355,6 +1355,36 @@ const Map<String, _Group> _table = {
     es: 'B2 Escucha',
     ar: 'استماع B2',
   ),
+  Str.listeningLevelDescBasics: (
+    de: 'Grundlagen',
+    en: 'Start here',
+    es: 'Inicio',
+    ar: 'البداية',
+  ),
+  Str.listeningLevelDescA1: (
+    de: 'Anfänger',
+    en: 'Beginner',
+    es: 'Principiante',
+    ar: 'مبتدئ',
+  ),
+  Str.listeningLevelDescA2: (
+    de: 'Grundstufe',
+    en: 'Elementary',
+    es: 'Básico',
+    ar: 'أساسي',
+  ),
+  Str.listeningLevelDescB1: (
+    de: 'Mittelstufe',
+    en: 'Intermediate',
+    es: 'Intermedio',
+    ar: 'متوسط',
+  ),
+  Str.listeningLevelDescB2: (
+    de: 'Fortgeschritten',
+    en: 'Upper',
+    es: 'Avanzado',
+    ar: 'متقدم',
+  ),
   Str.listeningLevelStepLabel: (
     de: 'Stufe %s von %s',
     en: 'Level %s of %s',
