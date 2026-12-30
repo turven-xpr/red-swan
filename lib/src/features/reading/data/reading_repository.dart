@@ -47,6 +47,20 @@ class R2BookSummary {
     if (match != null) return match.group(1)!.toUpperCase();
     return 'A1';
   }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is R2BookSummary &&
+            other.id == id &&
+            other.jsonUrl == jsonUrl &&
+            other.audioUrl == audioUrl &&
+            other.srtUrl == srtUrl &&
+            other.coverUrl == coverUrl);
+  }
+
+  @override
+  int get hashCode => Object.hash(id, jsonUrl, audioUrl, srtUrl, coverUrl);
 }
 
 /// Optional word-level timing inside a [BookSentence] (from JSON timestamps).

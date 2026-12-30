@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/offline_state_view.dart';
+import '../data/reading_offline_store.dart';
 import '../data/reading_repository.dart';
 import 'book_reader_screen.dart';
 import 'widgets/bookshelf.dart';
@@ -208,7 +210,11 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
         if (!mounted) return;
         setState(() => _openingRemote = false);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not load book: $e')),
+          const SnackBar(
+            content: Text(
+              'You are offline. Download this book when online to read it offline.',
+            ),
+          ),
         );
         return;
       }
@@ -262,6 +268,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final repo = ref.watch(readingRepositoryProvider);
+    final offline = ref.watch(readingOfflineProvider);
     final r2BooksAsync = repo.isConfigured ? ref.watch(r2BooksProvider) : null;
     final r2Books = r2BooksAsync?.value ?? const <R2BookSummary>[];
     final entries = _buildEntries(r2Books);
@@ -287,6 +294,15 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
         coverImageUrl: e.r2Summary?.coverUrl,
         color: e.color,
         thickness: e.thickness,
+        isDownloaded: e.isRemote && offline.downloadedIds.contains(e.id),
+        isDownloading: e.isRemote && offline.downloadingIds.contains(e.id),
+        onDownloadTap: e.isRemote
+            ? () {
+                ref
+                    .read(readingOfflineProvider.notifier)
+                    .downloadBook(e.r2Summary!);
+              }
+            : null,
       );
     }).toList();
 
@@ -353,6 +369,15 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
                     ],
                   ),
                 ),
+                if (r2BooksAsync?.hasError ?? false)
+                  OfflineStateView(
+                    compact: true,
+                    retryLabel: t(context, Str.retryButton),
+                    onRetry: () {
+                      ref.invalidate(r2BookContentProvider);
+                      ref.invalidate(r2BooksProvider);
+                    },
+                  ),
                 if (r2BooksAsync?.isLoading ?? false)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 8),

@@ -11,6 +11,7 @@ import '../../../core/i18n/translations.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/design_system.dart';
+import '../../../shared/widgets/offline_state_view.dart';
 import '../../streak/data/streak_provider.dart';
 import '../data/listening_offline_store.dart';
 import '../data/listening_repository.dart';
@@ -663,35 +664,12 @@ class _ListeningSessionsScreenState
       loading: () => const Center(
         child: CircularProgressIndicator(color: DS.primary),
       ),
-      error: (err, _) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(DS.s24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(LucideIcons.cloudOff, size: 36, color: DS.primary),
-              const SizedBox(height: DS.s12),
-              Text(
-                'Could not load audio library ($err)',
-                textAlign: TextAlign.center,
-                style: DS.body(context),
-              ),
-              const SizedBox(height: DS.s12),
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: DS.primary,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(DS.rMd),
-                  ),
-                ),
-                onPressed: () => ref.invalidate(listeningTracksProvider),
-                icon: const Icon(LucideIcons.refreshCw, size: 16),
-                label: Text(t(context, Str.retryButton)),
-              ),
-            ],
-          ),
-        ),
+      error: (err, _) => OfflineStateView(
+        title: 'You are offline',
+        message:
+            'Connect to the internet to browse audio lessons, or play ones you already downloaded.',
+        retryLabel: t(context, Str.retryButton),
+        onRetry: () => ref.invalidate(listeningTracksProvider),
       ),
       data: (tracksData) {
         final specs = [

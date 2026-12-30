@@ -4,12 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_flutter/lucide_flutter.dart';
 
 import '../../core/config/app_locale.dart';
-import '../../core/config/onboarding_pref.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/i18n/translations.dart';
 import '../../core/theme/design_system.dart';
 import '../../features/listening/data/listening_repository.dart';
 import '../../features/monetization/ad_widgets.dart';
+import '../../features/reading/data/reading_repository.dart';
 import '../../features/streak/data/streak_provider.dart';
 import '../../features/streak/presentation/widgets/daily_streak_celebration.dart';
 import '../../features/streak/presentation/widgets/daily_streak_prompt_dialog.dart';
@@ -63,6 +63,81 @@ class _AppShellState extends ConsumerState<AppShell> {
     ),
   ];
 
+  bool _prefetched = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || _prefetched) return;
+      _prefetched = true;
+      _prefetchAppResources();
+    });
+  }
+
+  /// Automatically fetches and warms Listening tracks/titles and Reading
+  /// books/JSON/covers once on app open so switching tabs is instant and
+  /// never re-downloads resources.
+  Future<void> _prefetchAppResources() async {
+    // 1. Listening catalog + track topic titles from caption JSONs
+    final listeningRepo = ref.read(listeningRepositoryProvider);
+    if (listeningRepo.isConfigured) {
+      Future<void>(() async {
+        try {
+          final tracks = await ref.read(listeningTracksProvider.future);
+          final captionUrls = tracks
+              .map((t) => t.captionsUrl)
+              .whereType<String>()
+              .where((u) => u.trim().isNotEmpty)
+              .toList();
+          const batchSize = 6;
+          for (var i = 0; i < captionUrls.length; i += batchSize) {
+            if (!mounted) return;
+            final end = (i + batchSize).clamp(0, captionUrls.length);
+            final batch = captionUrls.sublist(i, end);
+            await Future.wait(
+              batch.map(
+                (url) => ref
+                    .read(listeningTrackTitleProvider(url).future)
+                    .catchError((_) => null),
+              ),
+            );
+          }
+        } catch (_) {
+          // Non-fatal: the Listening tab handles retries if offline.
+        }
+      });
+    }
+
+    // 2. Reading books catalog + JSON contents + cover images
+    final readingRepo = ref.read(readingRepositoryProvider);
+    if (readingRepo.isConfigured) {
+      Future<void>(() async {
+        try {
+          final books = await ref.read(r2BooksProvider.future);
+          for (final book in books) {
+            if (!mounted) return;
+            // Warm book content JSON + SRT
+            ref
+                .read(r2BookContentProvider(book).future)
+                .catchError((_) => R2BookContent(
+                      summary: book,
+                      pages: const {},
+                      pageNumbers: const [],
+                    ));
+            // Warm cover image into Flutter's ImageCache
+            final cover = book.coverUrl;
+            if (cover != null && cover.trim().isNotEmpty && mounted) {
+              precacheImage(NetworkImage(cover), context).catchError((_) {});
+            }
+          }
+        } catch (_) {
+          // Non-fatal: the Reading tab handles retries if offline.
+        }
+      });
+    }
+  }
+
   int get _currentIndex {
     final loc = GoRouter.of(context)
         .routerDelegate
@@ -83,9 +158,6 @@ class _AppShellState extends ConsumerState<AppShell> {
     final index = _currentIndex;
     final locale = ref.watch(appLocaleProvider);
     final isArabic = locale.languageCode == 'ar';
-    final onboarding = ref.watch(onboardingPrefsProvider);
-    final rawLevel = onboarding.startLevel?.name.toUpperCase() ?? 'INTRO';
-    final levelCode = rawLevel == 'A0' ? 'INTRO' : rawLevel;
     final streak = ref.watch(streakProvider);
 
     ref.listen<StreakState>(streakProvider, (prev, next) {
@@ -152,53 +224,21 @@ class _AppShellState extends ConsumerState<AppShell> {
                     ),
                     child: Row(
                       children: [
-                        // Brand mark + wordmark (PillHeader style)
-                        Container(
-                          width: 28,
-                          height: 28,
-                          decoration: BoxDecoration(
-                            color: DS.textPrimary(context),
-                            borderRadius: BorderRadius.circular(DS.rSm),
-                          ),
-                          child: Icon(
-                            LucideIcons.sparkles,
-                            size: 14,
-                            color: DS.surface(context),
-                          ),
+                        // Brand logo mark + wordmark (PillHeader style)
+                        Image.asset(
+                          'assets/brand/logo_nav.png',
+                          width: 30,
+                          height: 30,
+                          fit: BoxFit.contain,
+                          filterQuality: FilterQuality.medium,
                         ),
                         const SizedBox(width: DS.s8),
                         Text(
-                          'Deutschy',
+                          'CookeIT',
                           style: DS.subheading(context).copyWith(
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                             letterSpacing: -0.4,
-                          ),
-                        ),
-                        const SizedBox(width: DS.s8),
-
-                        // Compact level pill badge (matches PillHeader badge)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2.5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: DS.primary.withValues(alpha: 0.10),
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: DS.primary.withValues(alpha: 0.25),
-                              width: 1,
-                            ),
-                          ),
-                          child: Text(
-                            levelCode,
-                            style: const TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.4,
-                              color: DS.primary,
-                            ),
                           ),
                         ),
 

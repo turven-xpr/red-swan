@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
+import 'package:lucide_flutter/lucide_flutter.dart';
 
 import 'book_sounds.dart';
 import 'flight_path_rail.dart';
@@ -17,6 +18,9 @@ class BookshelfBook {
     this.coverImageUrl,
     this.textColor,
     this.thickness = 44,
+    this.isDownloaded = false,
+    this.isDownloading = false,
+    this.onDownloadTap,
   });
 
   final String id;
@@ -27,6 +31,9 @@ class BookshelfBook {
   final Color color;
   final Color? textColor;
   final double thickness;
+  final bool isDownloaded;
+  final bool isDownloading;
+  final VoidCallback? onDownloadTap;
 
   /// Picks a high-contrast foreground color from [color] luminance.
   Color get resolvedTextColor {
@@ -762,6 +769,55 @@ class _CoverFace extends StatelessWidget {
               ),
             ),
           ),
+          // Offline download button (visible only when the front cover is shown)
+          if (book.onDownloadTap != null)
+            Positioned(
+              right: 8,
+              bottom: 8,
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: book.isDownloading ? null : book.onDownloadTap,
+                child: Container(
+                  width: 30,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: book.isDownloaded
+                        ? const Color(0xFF16A34A)
+                        : Colors.black.withValues(alpha: 0.62),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.82),
+                      width: 1.2,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.28),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Center(
+                    child: book.isDownloading
+                        ? const SizedBox(
+                            width: 13,
+                            height: 13,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : Icon(
+                            book.isDownloaded
+                                ? LucideIcons.check
+                                : LucideIcons.download,
+                            size: 14,
+                            color: Colors.white,
+                          ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

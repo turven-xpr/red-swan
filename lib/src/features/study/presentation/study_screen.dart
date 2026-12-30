@@ -8,11 +8,9 @@ import '../../../core/i18n/translations.dart';
 import '../../../core/theme/app_theme.dart';
 import 'package:lucide_flutter/lucide_flutter.dart';
 import '../../../core/theme/design_system.dart';
-import '../../listening/presentation/widgets/listening_level_stepper.dart';
-import 'widgets/study_units_tree_menu.dart';
+import 'widgets/study_path_map.dart';
 import '../data/content_repository.dart';
 import '../data/lesson_progress_provider.dart';
-import '../data/level_progression.dart';
 import '../domain/curriculum_models.dart';
 
 /// Syllabus metadata for the complete A0-B2 Duolingo-style continuous scroll path.
@@ -531,15 +529,6 @@ class StudyScreen extends ConsumerStatefulWidget {
 
 class _StudyScreenState extends ConsumerState<StudyScreen> {
   final ScrollController _scrollController = ScrollController();
-  final Map<String, GlobalKey> _levelKeys = {
-    'Intro': GlobalKey(),
-    'A1': GlobalKey(),
-    'A2': GlobalKey(),
-    'B1': GlobalKey(),
-    'B2': GlobalKey(),
-  };
-
-  int? _selectedLevelIndex;
 
   @override
   void dispose() {
@@ -555,7 +544,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final contentInit = ref.watch(contentInitProvider);
 
     return Scaffold(
-      backgroundColor: isDark ? AppColors.surfaceDark : const Color(0xFFF7F8FA),
+      backgroundColor: DS.background(context),
       body: SafeArea(
         child: contentInit.when(
           loading: () => const Center(
@@ -567,68 +556,6 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
           data: (_) => _buildContinuousPath(context, isDark, isArabic, locale.languageCode),
         ),
       ),
-    );
-  }
-
-  int _resolvedSelectedIndex() {
-    if (_selectedLevelIndex != null) {
-      return _selectedLevelIndex!.clamp(0, _syllabusLevels.length - 1);
-    }
-    final studyingLevel = ref.read(effectiveStudyingLevelProvider);
-    final idx = _syllabusLevels.indexWhere((s) => s.level == studyingLevel);
-    return idx >= 0 ? idx : 0;
-  }
-
-  /// Gamified wavy-path level stepper isolating one CEFR level at a time.
-  Widget _buildQuickJumpRibbon(bool isDark, bool isArabic) {
-    final languageCode = ref.watch(appLocaleProvider).languageCode;
-    final activeIdx = _resolvedSelectedIndex();
-    final activeSection = _syllabusLevels[activeIdx];
-
-    final steps = _syllabusLevels.map((section) {
-      final badge = section.level == 'Intro' ? '0' : section.level;
-      final icon = section.badgeIcon ?? Icons.auto_awesome_rounded;
-      return ListeningLevelStep(
-        id: section.level,
-        shortBadge: badge,
-        title: section.localizedTitle(languageCode),
-        subtitle: section.localizedSubtitle(languageCode),
-        icon: icon,
-      );
-    }).toList();
-
-    return ListeningLevelStepper(
-      steps: steps,
-      selectedIndex: activeIdx,
-      onChanged: (idx) {
-        setState(() => _selectedLevelIndex = idx);
-        if (_scrollController.hasClients) {
-          _scrollController.animateTo(
-            0,
-            duration: const Duration(milliseconds: 260),
-            curve: Curves.easeOutCubic,
-          );
-        }
-      },
-      stepCounterLabelBuilder: (current, total) => t(
-        context,
-        Str.listeningLevelStepLabel,
-        args: ['$current', '$total'],
-      ),
-      hintText: t(context, Str.listeningLevelSwipeHint),
-      showCards: false,
-      margin: const EdgeInsets.only(bottom: 14),
-      footer: Container(
-        key: _levelKeys[activeSection.level],
-        child: _buildSectionBanner(
-          activeSection,
-          isDark,
-          isArabic,
-          languageCode,
-        ),
-      ),
-      primaryColor: AppColors.primary,
-      goldColor: const Color(0xFFF0B90B),
     );
   }
 
@@ -653,19 +580,11 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     }
   }
 
-  /// Isolated view showing only the currently selected level's units and checkpoint.
+  /// Full-bleed continuous vertical scroll map showing all CEFR levels (Intro -> B2)
+  /// without boxed containers or pastel level banner cards.
   Widget _buildContinuousPath(BuildContext context, bool isDark, bool isArabic, String languageCode) {
     final repo = ref.watch(contentRepositoryProvider);
     final completedLessonIds = ref.watch(lessonProgressProvider);
-    final section = _syllabusLevels[_resolvedSelectedIndex()];
-    const tones = [
-      DS.primary,
-      Color(0xFF2563EB),
-      Color(0xFF7C3AED),
-      Color(0xFF0D9488),
-      Color(0xFFD97706),
-      Color(0xFFE11D48),
-    ];
     const playableTypes = {
       LessonType.grammar,
       LessonType.text,
@@ -674,420 +593,129 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
       LessonType.levelTest,
     };
 
-    final treeSections = <StudyTreeUnitSection>[];
-    for (var i = 0; i < section.units.length; i++) {
-      final unitDef = section.units[i];
-      final realLessons = repo
-          .getLessonsForUnit(unitDef.unitNumber)
-          .where((l) =>
-              playableTypes.contains(l.type) ||
-              repo.getExercisesForLesson(l.id).isNotEmpty ||
-              repo.getLearnCardsForLesson(l.id).isNotEmpty)
-          .toList();
-      final nextIdx =
-          realLessons.indexWhere((l) => !completedLessonIds.contains(l.id));
-      final completedInUnit =
-          realLessons.where((l) => completedLessonIds.contains(l.id)).length;
+    final stations = <StudyMapStation>[];
+    bool assignedGlobalNext = false;
 
-      final items = List<StudyTreeLessonItem>.generate(realLessons.length, (j) {
-        final lesson = realLessons[j];
-        final isCompleted = completedLessonIds.contains(lesson.id);
-        final isNext = !isCompleted && j == nextIdx;
-        return StudyTreeLessonItem(
-          id: '${lesson.id}',
-          label: lesson.titleDe,
-          icon: _lucideForLessonType(lesson.type),
-          isCompleted: isCompleted,
-          isNext: isNext,
-          onTap: () => context.push('/study/lesson/${lesson.id}'),
+    for (final section in _syllabusLevels) {
+      for (var uIdx = 0; uIdx < section.units.length; uIdx++) {
+        final unitDef = section.units[uIdx];
+        final isFirstUnitOfLevel = uIdx == 0;
+        final realLessons = repo
+            .getLessonsForUnit(unitDef.unitNumber)
+            .where((l) =>
+                playableTypes.contains(l.type) ||
+                repo.getExercisesForLesson(l.id).isNotEmpty ||
+                repo.getLearnCardsForLesson(l.id).isNotEmpty)
+            .toList();
+        final nextIdx =
+            realLessons.indexWhere((l) => !completedLessonIds.contains(l.id));
+        final completedInUnit =
+            realLessons.where((l) => completedLessonIds.contains(l.id)).length;
+
+        final nodes = <StudyMapLessonNode>[];
+        if (realLessons.isEmpty) {
+          nodes.add(
+            StudyMapLessonNode(
+              id: 'locked-unit-${unitDef.unitNumber}',
+              title: t(context, Str.lessonsComingSoon),
+              icon: LucideIcons.lock,
+              accentColor: DS.textSecondary(context),
+              isCompleted: false,
+              isNext: false,
+              isLocked: true,
+              stepNumber: 1,
+              onTap: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(t(context, Str.lessonsComingSoon)),
+                    duration: const Duration(seconds: 2),
+                  ),
+                );
+              },
+            ),
+          );
+        } else {
+          for (var j = 0; j < realLessons.length; j++) {
+            final lesson = realLessons[j];
+            final isCompleted = completedLessonIds.contains(lesson.id);
+            final isGlobalNext =
+                !assignedGlobalNext && !isCompleted && j == nextIdx;
+            if (isGlobalNext) {
+              assignedGlobalNext = true;
+            }
+            const nodeColors = [
+              DS.primary, // Vibrant Orange
+              Color(0xFF2563EB), // Royal Blue
+              Color(0xFF7C3AED), // Violet
+              Color(0xFF0D9488), // Teal
+              Color(0xFFE11D48), // Rose
+              Color(0xFFF59E0B), // Amber
+              Color(0xFF4F46E5), // Indigo
+              Color(0xFF059669), // Emerald
+            ];
+            const vocabIcons = [
+              LucideIcons.languages,
+              LucideIcons.messageSquare,
+              LucideIcons.sparkles,
+              LucideIcons.compass,
+              LucideIcons.headphones,
+              LucideIcons.bookOpen,
+              LucideIcons.lightbulb,
+              LucideIcons.mic,
+            ];
+            final colorIdx = (unitDef.unitNumber * 3 + j) % nodeColors.length;
+            final nodeColor =
+                (lesson.type == LessonType.unitTest ||
+                        lesson.type == LessonType.levelTest)
+                    ? const Color(0xFFEA580C)
+                    : nodeColors[colorIdx];
+            final nodeIcon = lesson.type == LessonType.vocabulary
+                ? vocabIcons[(unitDef.unitNumber + j) % vocabIcons.length]
+                : _lucideForLessonType(lesson.type);
+
+            nodes.add(
+              StudyMapLessonNode(
+                id: '${lesson.id}',
+                title: lesson.titleDe,
+                icon: nodeIcon,
+                accentColor: nodeColor,
+                isCompleted: isCompleted,
+                isNext: isGlobalNext,
+                isLocked: false,
+                stepNumber: j + 1,
+                onTap: () => context.push('/study/lesson/${lesson.id}'),
+              ),
+            );
+          }
+        }
+
+        stations.add(
+          StudyMapStation(
+            unitNumber: unitDef.unitNumber,
+            label: '${section.level} · ${unitDef.titleDe}',
+            completedCount: completedInUnit,
+            totalCount: realLessons.length,
+            nodes: nodes,
+            levelBadge: isFirstUnitOfLevel ? section.level : null,
+            levelTitle: isFirstUnitOfLevel
+                ? section.localizedTitle(languageCode)
+                : null,
+            levelBrief: isFirstUnitOfLevel
+                ? section.localizedSubtitle(languageCode)
+                : null,
+          ),
         );
-      });
-
-      treeSections.add(
-        StudyTreeUnitSection(
-          unitNumber: unitDef.unitNumber,
-          title: unitDef.titleDe,
-          tone: tones[i % tones.length],
-          items: items,
-          completedCount: completedInUnit,
-          emptyLabel: t(context, Str.lessonsComingSoon),
-        ),
-      );
+      }
     }
 
-    return ListView(
+    return SingleChildScrollView(
       controller: _scrollController,
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-      children: [
-        // Scrollable wavy-path level stepper + level brief banner
-        _buildQuickJumpRibbon(isDark, isArabic),
-
-        // Curved-branch SidebarSubmenu-style units list
-        StudyUnitsTreeMenu(
-          levelKey: section.level,
-          sections: treeSections,
-        ),
-
-        const SizedBox(height: 16),
-
-        // End-of-Level Gate Test Checkpoint
-        _buildLevelGateCheckpoint(context, section, repo, isDark, isArabic),
-        const SizedBox(height: 24),
-      ],
-    );
-  }
-
-  /// Section Banner styled precisely like the modern Food Delivery card template:
-  /// - Soft pastel background matching level theme
-  /// - Bold colored title + subtitle
-  /// - Meta row: rating, units/time, level badge
-  /// - Outer & inner circular "dish" badge on the right (with intro.png for Intro)
-  Widget _buildSectionBanner(_SyllabusLevelDef section, bool isDark, bool isArabic, String languageCode) {
-    final bgColor = isDark ? section.cardDarkBgColor : section.cardBgColor;
-    final primaryTextColor = isDark ? Colors.white : section.textColor;
-    final secondaryTextColor = isDark ? Colors.white70 : section.textColor.withValues(alpha: 0.78);
-
-    return Container(
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: isDark ? Colors.white10 : section.textColor.withValues(alpha: 0.12),
-          width: 1,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: (isDark ? Colors.black38 : section.textColor.withValues(alpha: 0.08)),
-            blurRadius: 16,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        alignment: isArabic ? Alignment.centerLeft : Alignment.centerRight,
-        children: [
-          // Background ambient circular ring accent
-          Positioned(
-            right: isArabic ? null : -24,
-            left: isArabic ? -24 : null,
-            top: -24,
-            bottom: -24,
-            child: Container(
-              width: 140,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: (isDark ? Colors.white : Colors.white).withValues(alpha: 0.15),
-              ),
-            ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-            child: Row(
-              children: [
-                // Left Column: Content
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Level Title (Bold & Colored)
-                      Text(
-                        section.localizedTitle(languageCode),
-                        style: TextStyle(
-                          color: primaryTextColor,
-                          fontWeight: FontWeight.w900,
-                          fontSize: 19,
-                          letterSpacing: -0.3,
-                        ),
-                      ),
-                      const SizedBox(height: 3),
-
-                      // Subtitle / Description
-                      Text(
-                        section.localizedSubtitle(languageCode),
-                        style: TextStyle(
-                          color: secondaryTextColor,
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w500,
-                          height: 1.25,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      const SizedBox(height: 12),
-
-                      // Meta Info Row (Unit count, Level pill)
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.layers_rounded,
-                            size: 14,
-                            color: secondaryTextColor,
-                          ),
-                          const SizedBox(width: 3),
-                          Text(
-                            t(context, Str.unitsCount, args: [section.units.length.toString()]),
-                            style: TextStyle(
-                              color: secondaryTextColor,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: (isDark ? Colors.white12 : Colors.white.withValues(alpha: 0.7)),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              section.level,
-                              style: TextStyle(
-                                color: primaryTextColor,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-
-                const SizedBox(width: 14),
-
-                // Right Column: Circular "Plate" Badge (Template style)
-                Container(
-                  width: 84,
-                  height: 84,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: isDark ? const Color(0xFF1F1F24) : Colors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.10),
-                        blurRadius: 10,
-                        offset: const Offset(0, 4),
-                      ),
-                      BoxShadow(
-                        color: (isDark ? Colors.black26 : section.textColor.withValues(alpha: 0.08)),
-                        blurRadius: 3,
-                        offset: const Offset(0, 1),
-                      ),
-                    ],
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(5),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: isDark
-                            ? section.cardDarkBgColor
-                            : section.cardBgColor.withValues(alpha: 0.55),
-                      ),
-                      child: Center(
-                        child: section.badgeAsset != null
-                            ? ClipOval(
-                                child: Image.asset(
-                                  section.badgeAsset!,
-                                  width: 62,
-                                  height: 62,
-                                  fit: BoxFit.contain,
-                                  errorBuilder: (context, error, stackTrace) => Icon(
-                                    Icons.school_rounded,
-                                    size: 34,
-                                    color: section.accentColor,
-                                  ),
-                                ),
-                              )
-                            : Container(
-                                width: 54,
-                                height: 54,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: isDark
-                                      ? Colors.white.withValues(alpha: 0.08)
-                                      : Colors.white,
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: section.accentColor.withValues(alpha: 0.15),
-                                      blurRadius: 6,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Icon(
-                                  section.badgeIcon ?? Icons.translate_rounded,
-                                  size: 28,
-                                  color: section.accentColor,
-                                ),
-                              ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+      padding: const EdgeInsets.only(bottom: 24),
+      child: StudyPathMap(
+        levelKey: 'all-levels',
+        stations: stations,
       ),
     );
   }
 
-  /// Gate Checkpoint Banner at the end of each CEFR level.
-  ///
-  /// Resolves the level's canonical gate test from the content
-  /// repository — no hardcoded lesson ids.  Three states:
-  ///   * gate passed  → completed badge, retake allowed
-  ///   * gate exists  → start button routes to the gate lesson
-  ///   * no gate yet  → disabled button ("coming soon")
-  Widget _buildLevelGateCheckpoint(
-    BuildContext context,
-    _SyllabusLevelDef section,
-    ContentRepository repo,
-    bool isDark,
-    bool isArabic,
-  ) {
-    final isIntro = section.level == 'Intro';
-    final progression = ref.watch(levelProgressionProvider);
-    final passed = progression.isPassed(section.level);
-    final gateLesson = repo.getGateTestForLevel(section.level);
-
-    final title = passed
-        ? t(context, Str.levelCourseCompleted, args: [section.level])
-        : (isIntro
-            ? t(context, Str.checkpointIntro)
-            : t(context, Str.checkpointGate, args: [section.level]));
-    final subtitle = passed
-        ? t(context, Str.gatePassedCheckpointSub)
-        : (gateLesson == null
-            ? t(context, Str.gateTestComingSoon)
-            : (isIntro
-                ? t(context, Str.checkpointIntroSub)
-                : t(context, Str.checkpointGateSub)));
-    final buttonLabel = gateLesson == null
-        ? t(context, Str.gateTestComingSoon)
-        : (isIntro
-            ? t(context, Str.startIntroCheckpoint)
-            : t(context, Str.startGateTest, args: [section.level]));
-
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1E1E22) : Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.35),
-          width: 1.5,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.08),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: (passed ? const Color(0xFF10B981) : AppColors.primary)
-                      .withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  passed
-                      ? Icons.check_circle_rounded
-                      : Icons.workspace_premium_rounded,
-                  color: passed ? const Color(0xFF10B981) : AppColors.primary,
-                  size: 26,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? Colors.white : Colors.black87,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: isDark ? Colors.white60 : Colors.black54,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildSkillPill(Icons.headphones_rounded, t(context, Str.skillListen, args: ['25%']), Colors.blue),
-              _buildSkillPill(Icons.menu_book_rounded, t(context, Str.skillRead, args: ['25%']), Colors.teal),
-              _buildSkillPill(Icons.edit_note_rounded, t(context, Str.skillWrite, args: ['25%']), Colors.purple),
-              _buildSkillPill(Icons.record_voice_over_rounded, t(context, Str.skillSpeak, args: ['25%']), Colors.orange),
-            ],
-          ),
-          const SizedBox(height: 14),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: passed
-                  ? const Color(0xFF10B981)
-                  : AppColors.primary,
-              foregroundColor: Colors.white,
-              disabledBackgroundColor: isDark
-                  ? Colors.white12
-                  : Colors.black.withValues(alpha: 0.08),
-              disabledForegroundColor: isDark
-                  ? Colors.white38
-                  : Colors.black38,
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            onPressed: gateLesson == null
-                ? null
-                : () => context.push('/study/lesson/${gateLesson.id}'),
-            child: Text(
-              buttonLabel,
-              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSkillPill(IconData icon, String label, Color color) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 13, color: color),
-        const SizedBox(width: 4),
-        Text(
-          label,
-          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: color),
-        ),
-      ],
-    );
-  }
 }

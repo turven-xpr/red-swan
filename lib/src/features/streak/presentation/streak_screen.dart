@@ -95,67 +95,51 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(DS.s16, DS.s16, DS.s16, DS.s32),
           children: [
-            // Outer Ardeo-style soft container framing the streak & goal tiles
-            Container(
-              padding: const EdgeInsets.all(DS.s12),
-              decoration: BoxDecoration(
-                color: isDark
-                    ? const Color(0xFF191512)
-                    : Color.lerp(DS.surface(context), DS.primary, 0.05)!,
-                borderRadius: BorderRadius.circular(DS.rXl + 4),
-                border: Border.all(color: DS.border(context), width: 1),
-              ),
-              child: Column(
-                children: [
-                  // 1. ORANGE FIRE STREAK TILE
-                  _OrangeStreakTile(
-                    bgColor: streakTileBg,
-                    fgColor: onStreakTile,
-                    mutedColor: onStreakMuted,
-                    streak: streak,
-                    last7: last7,
-                    today: today,
-                    activeLast7: activeLast7,
-                    lang: lang,
-                    onPreviewCelebration: kDebugMode
-                        ? () => showDailyStreakCelebration(
-                              context,
-                              streak: streak,
-                              wasThawed: streak.thawedIndices.isNotEmpty,
-                            )
-                        : null,
-                  ),
+            // 1. ORANGE FIRE STREAK TILE
+            _OrangeStreakTile(
+              bgColor: streakTileBg,
+              fgColor: onStreakTile,
+              mutedColor: onStreakMuted,
+              streak: streak,
+              last7: last7,
+              today: today,
+              activeLast7: activeLast7,
+              lang: lang,
+              onPreviewCelebration: kDebugMode
+                  ? () => showDailyStreakCelebration(
+                        context,
+                        streak: streak,
+                        wasThawed: streak.thawedIndices.isNotEmpty,
+                      )
+                  : null,
+            ),
 
-                  const SizedBox(height: DS.s12),
+            const SizedBox(height: DS.s12),
 
-                  // 2. DEEP CHARCOAL WEEKLY GOAL TILE (editable in place)
-                  _WeeklyGoalTile(
-                    bgColor: goalTileBg,
-                    fgColor: onGoalTile,
-                    mutedColor: onGoalMuted,
-                    goalDays: _weeklyGoalDays,
-                    activeLast7: activeLast7,
-                    pct: goalPct,
-                    remainingDays: remainingDays,
-                    totalDays: streak.totalBricks,
-                    editing: _editingGoal,
-                    onToggleEdit: () =>
-                        setState(() => _editingGoal = !_editingGoal),
-                    onGoalChange: _setGoal,
-                  ),
+            // 2. DEEP CHARCOAL WEEKLY GOAL TILE (editable in place)
+            _WeeklyGoalTile(
+              bgColor: goalTileBg,
+              fgColor: onGoalTile,
+              mutedColor: onGoalMuted,
+              goalDays: _weeklyGoalDays,
+              activeLast7: activeLast7,
+              pct: goalPct,
+              remainingDays: remainingDays,
+              totalDays: streak.totalBricks,
+              editing: _editingGoal,
+              onToggleEdit: () => setState(() => _editingGoal = !_editingGoal),
+              onGoalChange: _setGoal,
+            ),
 
-                  const SizedBox(height: DS.s12),
+            const SizedBox(height: DS.s12),
 
-                  // 3. INTERACTIVE MULTI-WEEK HEATMAP CARD
-                  _HeatmapCard(
-                    streak: streak,
-                    today: today,
-                    selectedDate: _selectedDate,
-                    onSelectDate: (d) => setState(() => _selectedDate = d),
-                    lang: lang,
-                  ),
-                ],
-              ),
+            // 3. INTERACTIVE MULTI-WEEK HEATMAP CARD
+            _HeatmapCard(
+              streak: streak,
+              today: today,
+              selectedDate: _selectedDate,
+              onSelectDate: (d) => setState(() => _selectedDate = d),
+              lang: lang,
             ),
 
             if (streak.isFrozen) ...[
