@@ -6,7 +6,6 @@ import '../../../../core/i18n/strings.dart';
 import '../../../../core/i18n/translations.dart';
 import '../../../../core/theme/design_system.dart';
 import '../../data/streak_provider.dart';
-import '../../data/streak_tiers.dart';
 
 /// Friendly, dismissible daily popup shown on the first app open of the day
 /// when today's brick has not been laid yet.
@@ -28,10 +27,6 @@ class _DailyStreakPromptDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isFrozen = streak.isFrozen;
-    final assetPath =
-        isFrozen ? BrickTier.coldAssetPath : streak.currentTier.assetPath;
-
     void goAndClose(String route) {
       Navigator.of(context).pop();
       context.go(route);
@@ -54,25 +49,26 @@ class _DailyStreakPromptDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 84,
-              height: 56,
+              width: 68,
+              height: 68,
               decoration: BoxDecoration(
-                color: DS.surfaceMuted(context),
-                borderRadius: BorderRadius.circular(DS.rLg),
-                border: Border.all(color: DS.border(context), width: 1),
+                color: DS.primary.withValues(alpha: 0.12),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: DS.primary.withValues(alpha: 0.28),
+                  width: 1.5,
+                ),
               ),
               alignment: Alignment.center,
-              child: Image.asset(
-                assetPath,
-                width: 60,
-                height: 34,
-                fit: BoxFit.contain,
-                filterQuality: FilterQuality.medium,
+              child: const Icon(
+                Icons.local_fire_department_rounded,
+                size: 38,
+                color: DS.primary,
               ),
             ),
             const SizedBox(height: DS.s16),
             Text(
-              t(context, Str.streakDailyPromptTitle),
+              'Keep your streak alive!',
               textAlign: TextAlign.center,
               style: DS.heading(context).copyWith(fontSize: 20),
             ),

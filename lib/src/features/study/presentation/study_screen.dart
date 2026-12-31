@@ -544,7 +544,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final contentInit = ref.watch(contentInitProvider);
 
     return Scaffold(
-      backgroundColor: DS.background(context),
+      backgroundColor: isDark ? const Color(0xFF212124) : const Color(0xFFF5F5F5),
       body: SafeArea(
         child: contentInit.when(
           loading: () => const Center(

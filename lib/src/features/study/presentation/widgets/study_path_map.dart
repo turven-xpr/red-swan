@@ -115,8 +115,15 @@ class _StudyPathMapState extends State<StudyPathMap>
     final stations = widget.stations;
     if (stations.isEmpty) return const SizedBox.shrink();
 
+    final mapBg = isDark ? const Color(0xFF212124) : const Color(0xFFF5F5F5);
+    final waterColor =
+        isDark ? const Color(0xFF1F2F3D) : const Color(0xFFD9ECFA);
+    final parkColor =
+        isDark ? const Color(0xFF1F3024) : const Color(0xFFDDF0E0);
+    final streetColor = isDark ? const Color(0xFF2C2C30) : Colors.white;
+
     return ColoredBox(
-      color: DS.background(context),
+      color: mapBg,
       child: LayoutBuilder(
         builder: (context, constraints) {
           final width = constraints.maxWidth.isFinite
@@ -130,6 +137,18 @@ class _StudyPathMapState extends State<StudyPathMap>
             child: Stack(
               clipBehavior: Clip.none,
               children: [
+                // 0. Stylized Germany map background
+                Positioned.fill(
+                  child: CustomPaint(
+                    painter: _MapBackgroundPainter(
+                      waterColor: waterColor,
+                      parkColor: parkColor,
+                      streetColor: streetColor,
+                      isDark: isDark,
+                    ),
+                  ),
+                ),
+
                 // 1. Serpentine route (pending + progress highlight)
                 Positioned.fill(
                   child: CustomPaint(
@@ -1100,6 +1119,351 @@ class _LocationPinPainter extends CustomPainter {
   bool shouldRepaint(covariant _LocationPinPainter oldDelegate) {
     return oldDelegate.fillColor != fillColor ||
         oldDelegate.borderColor != borderColor;
+  }
+}
+
+class _MapBackgroundPainter extends CustomPainter {
+  _MapBackgroundPainter({
+    required this.waterColor,
+    required this.parkColor,
+    required this.streetColor,
+    required this.isDark,
+  });
+
+  final Color waterColor;
+  final Color parkColor;
+  final Color streetColor;
+  final bool isDark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final waterPaint = Paint()
+      ..color = waterColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 22
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    final lakePaint = Paint()..color = waterColor;
+    final parkPaint = Paint()..color = parkColor;
+    final deepGreen = isDark
+        ? const Color(0xFF28422F)
+        : const Color(0xFFBBDDC0);
+    final treePaint = Paint()..color = deepGreen;
+    final trunkPaint = Paint()
+      ..color = isDark
+          ? const Color(0xFF4A3D33)
+          : const Color(0xFFB09B8A);
+    final mountainFill = Paint()
+      ..color = isDark
+          ? const Color(0xFF31353D)
+          : const Color(0xFFD9DEE5);
+    final snowCap = Paint()
+      ..color = isDark
+          ? const Color(0xFF4D5460)
+          : Colors.white.withValues(alpha: 0.90);
+    final landmarkFill = Paint()
+      ..color = isDark
+          ? const Color(0xFF383A42)
+          : const Color(0xFFD3CFC9);
+    final landmarkAccent = Paint()
+      ..color = isDark
+          ? const Color(0xFF4B4E58)
+          : const Color(0xFFBEB8B0);
+
+    // Subtle street grid beneath features
+    final streetMinor = Paint()
+      ..color = streetColor
+      ..strokeWidth = 3.5
+      ..strokeCap = StrokeCap.round;
+    final streetMajor = Paint()
+      ..color = streetColor
+      ..strokeWidth = 6.5
+      ..strokeCap = StrokeCap.round;
+
+    var colIdx = 0;
+    for (double x = 36; x <= w - 28; x += 68) {
+      canvas.drawLine(
+        Offset(x, -10),
+        Offset(x, h + 10),
+        colIdx == 0 || colIdx == 4 ? streetMinor : streetMajor,
+      );
+      colIdx++;
+    }
+    for (double y = 44; y < h; y += 74) {
+      canvas.drawLine(
+        Offset(-10, y),
+        Offset(w + 10, y),
+        streetMinor..strokeWidth = 5,
+      );
+    }
+
+    const double band = 820.0;
+    int bandIndex = 0;
+    for (double y = 0; y < h; y += band) {
+      // Rivers (Rhine / Danube curves)
+      final riverA = Path()
+        ..moveTo(-24, y + 105)
+        ..cubicTo(w * 0.22, y + 60, w * 0.34, y + 185, w * 0.58, y + 165)
+        ..cubicTo(w * 0.80, y + 145, w * 0.90, y + 80, w + 24, y + 55);
+      canvas.drawPath(riverA, waterPaint);
+
+      final riverB = Path()
+        ..moveTo(w + 20, y + 520)
+        ..cubicTo(w * 0.72, y + 495, w * 0.62, y + 600, w * 0.36, y + 575)
+        ..cubicTo(w * 0.16, y + 555, w * 0.08, y + 625, -20, y + 645);
+      canvas.drawPath(riverB, waterPaint..strokeWidth = 17);
+      waterPaint.strokeWidth = 22;
+
+      // Soft lakes
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(w * 0.18, y + 365), width: 76, height: 42),
+        lakePaint,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(w * 0.82, y + 715), width: 64, height: 34),
+        lakePaint,
+      );
+
+      // Green parks & Schwarzwald forests
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(-14, y + 185, 108, 130),
+          const Radius.circular(22),
+        ),
+        parkPaint,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(w - 110, y + 295, 124, 152),
+          const Radius.circular(24),
+        ),
+        parkPaint,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(w * 0.24, y + 650, 120, 96),
+          const Radius.circular(20),
+        ),
+        parkPaint,
+      );
+
+      _drawPine(canvas, Offset(24, y + 218), 1.0, treePaint, trunkPaint);
+      _drawPine(canvas, Offset(48, y + 236), 0.82, treePaint, trunkPaint);
+      _drawPine(canvas, Offset(16, y + 275), 0.90, treePaint, trunkPaint);
+      _drawPine(canvas, Offset(w - 28, y + 332), 0.95, treePaint, trunkPaint);
+      _drawPine(canvas, Offset(w - 56, y + 356), 0.78, treePaint, trunkPaint);
+      _drawPine(canvas, Offset(w - 24, y + 402), 1.05, treePaint, trunkPaint);
+      _drawPine(canvas, Offset(w * 0.31, y + 692), 0.85, treePaint, trunkPaint);
+      _drawPine(canvas, Offset(w * 0.38, y + 712), 0.75, treePaint, trunkPaint);
+
+      // Bavarian Alps mountain ranges
+      _drawMountainRange(
+        canvas,
+        Offset(w * 0.14, y + 498),
+        mountainFill,
+        snowCap,
+      );
+      _drawMountainRange(
+        canvas,
+        Offset(w * 0.80, y + 210),
+        mountainFill,
+        snowCap,
+      );
+
+      // Famous German landmarks
+      final landmarkSlot = bandIndex % 4;
+      if (landmarkSlot == 0) {
+        _drawBrandenburgGate(canvas, Offset(w * 0.80, y + 92), landmarkFill, landmarkAccent);
+        _drawTvTower(canvas, Offset(w * 0.16, y + 124), landmarkFill, landmarkAccent);
+      } else if (landmarkSlot == 1) {
+        _drawCastle(canvas, Offset(w * 0.22, y + 112), landmarkFill, landmarkAccent);
+        _drawCologneCathedral(canvas, Offset(w * 0.80, y + 110), landmarkFill, landmarkAccent);
+      } else if (landmarkSlot == 2) {
+        _drawCologneCathedral(canvas, Offset(w * 0.18, y + 114), landmarkFill, landmarkAccent);
+        _drawHalfTimberedHouse(canvas, Offset(w * 0.80, y + 108), landmarkFill, landmarkAccent);
+      } else {
+        _drawBrandenburgGate(canvas, Offset(w * 0.20, y + 98), landmarkFill, landmarkAccent);
+        _drawCastle(canvas, Offset(w * 0.80, y + 114), landmarkFill, landmarkAccent);
+      }
+
+      if (bandIndex.isEven) {
+        _drawHalfTimberedHouse(canvas, Offset(w * 0.84, y + 575), landmarkFill, landmarkAccent);
+      } else {
+        _drawTvTower(canvas, Offset(w * 0.83, y + 580), landmarkFill, landmarkAccent);
+      }
+
+      bandIndex++;
+    }
+  }
+
+  void _drawPine(Canvas canvas, Offset base, double scale, Paint foliage, Paint trunk) {
+    final w = 16.0 * scale;
+    final h = 14.0 * scale;
+    canvas.drawRect(
+      Rect.fromCenter(center: Offset(base.dx, base.dy + 3 * scale), width: 3 * scale, height: 6 * scale),
+      trunk,
+    );
+    for (var i = 0; i < 2; i++) {
+      final dy = -i * 7.5 * scale;
+      final tw = w * (1 - i * 0.22);
+      final p = Path()
+        ..moveTo(base.dx, base.dy - h + dy)
+        ..lineTo(base.dx - tw / 2, base.dy + dy)
+        ..lineTo(base.dx + tw / 2, base.dy + dy)
+        ..close();
+      canvas.drawPath(p, foliage);
+    }
+  }
+
+  void _drawMountainRange(Canvas canvas, Offset center, Paint fill, Paint snow) {
+    final peaks = [
+      (dx: -26.0, dy: 8.0, w: 38.0, h: 32.0),
+      (dx: 0.0, dy: 0.0, w: 50.0, h: 44.0),
+      (dx: 28.0, dy: 10.0, w: 34.0, h: 28.0),
+    ];
+    for (final pk in peaks) {
+      final bx = center.dx + pk.dx;
+      final by = center.dy + pk.dy;
+      canvas.drawPath(
+        Path()
+          ..moveTo(bx, by - pk.h)
+          ..lineTo(bx - pk.w / 2, by)
+          ..lineTo(bx + pk.w / 2, by)
+          ..close(),
+        fill,
+      );
+      final capH = pk.h * 0.34;
+      final capW = pk.w * 0.34;
+      canvas.drawPath(
+        Path()
+          ..moveTo(bx, by - pk.h)
+          ..lineTo(bx - capW / 2, by - pk.h + capH)
+          ..lineTo(bx, by - pk.h + capH * 0.8)
+          ..lineTo(bx + capW / 2, by - pk.h + capH)
+          ..close(),
+        snow,
+      );
+    }
+  }
+
+  void _drawBrandenburgGate(Canvas canvas, Offset center, Paint fill, Paint accent) {
+    final x = center.dx;
+    final y = center.dy;
+    canvas.drawRect(Rect.fromCenter(center: Offset(x, y + 16), width: 48, height: 4), accent);
+    canvas.drawRect(Rect.fromCenter(center: Offset(x, y - 4), width: 44, height: 7), fill);
+    canvas.drawRect(Rect.fromCenter(center: Offset(x, y - 10), width: 22, height: 4), accent);
+    canvas.drawCircle(Offset(x, y - 14), 3, accent);
+    for (var i = 0; i < 6; i++) {
+      canvas.drawRect(Rect.fromLTWH(x - 19.0 + i * 7.0, y - 1, 3, 15), fill);
+    }
+  }
+
+  void _drawCologneCathedral(Canvas canvas, Offset center, Paint fill, Paint accent) {
+    final x = center.dx;
+    final y = center.dy;
+    canvas.drawRect(Rect.fromCenter(center: Offset(x, y + 8), width: 32, height: 22), fill);
+    for (final dx in const [-11.0, 11.0]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(x + dx, y - 28)
+          ..lineTo(x + dx - 5.5, y - 2)
+          ..lineTo(x + dx + 5.5, y - 2)
+          ..close(),
+        accent,
+      );
+    }
+    canvas.drawRRect(
+      RRect.fromRectAndCorners(
+        Rect.fromCenter(center: Offset(x, y + 13), width: 8, height: 12),
+        topLeft: const Radius.circular(4),
+        topRight: const Radius.circular(4),
+      ),
+      accent,
+    );
+  }
+
+  void _drawCastle(Canvas canvas, Offset center, Paint fill, Paint accent) {
+    final x = center.dx;
+    final y = center.dy;
+    canvas.drawRect(Rect.fromCenter(center: Offset(x, y + 6), width: 38, height: 20), fill);
+    canvas.drawRect(Rect.fromLTWH(x - 16, y - 12, 8, 28), fill);
+    canvas.drawPath(
+      Path()
+        ..moveTo(x - 12, y - 26)
+        ..lineTo(x - 18, y - 12)
+        ..lineTo(x - 6, y - 12)
+        ..close(),
+      accent,
+    );
+    canvas.drawRect(Rect.fromLTWH(x + 8, y - 6, 8, 22), fill);
+    canvas.drawPath(
+      Path()
+        ..moveTo(x + 12, y - 18)
+        ..lineTo(x + 6, y - 6)
+        ..lineTo(x + 18, y - 6)
+        ..close(),
+      accent,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(x, y - 12)
+        ..lineTo(x - 9, y - 4)
+        ..lineTo(x + 9, y - 4)
+        ..close(),
+      accent,
+    );
+  }
+
+  void _drawTvTower(Canvas canvas, Offset center, Paint fill, Paint accent) {
+    final x = center.dx;
+    final y = center.dy;
+    canvas.drawPath(
+      Path()
+        ..moveTo(x - 2, y - 18)
+        ..lineTo(x + 2, y - 18)
+        ..lineTo(x + 5, y + 18)
+        ..lineTo(x - 5, y + 18)
+        ..close(),
+      fill,
+    );
+    canvas.drawCircle(Offset(x, y - 10), 8, accent);
+    canvas.drawLine(
+      Offset(x, y - 18),
+      Offset(x, y - 34),
+      Paint()
+        ..color = accent.color
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  void _drawHalfTimberedHouse(Canvas canvas, Offset center, Paint fill, Paint accent) {
+    final x = center.dx;
+    final y = center.dy;
+    canvas.drawRect(Rect.fromCenter(center: Offset(x, y + 8), width: 26, height: 18), fill);
+    canvas.drawPath(
+      Path()
+        ..moveTo(x, y - 14)
+        ..lineTo(x - 16, y - 1)
+        ..lineTo(x + 16, y - 1)
+        ..close(),
+      accent,
+    );
+    final beam = Paint()..color = accent.color..strokeWidth = 1.6;
+    canvas.drawLine(Offset(x - 12, y + 8), Offset(x + 12, y + 8), beam);
+    canvas.drawLine(Offset(x, y - 1), Offset(x, y + 17), beam);
+  }
+
+  @override
+  bool shouldRepaint(covariant _MapBackgroundPainter oldDelegate) {
+    return oldDelegate.waterColor != waterColor ||
+        oldDelegate.parkColor != parkColor ||
+        oldDelegate.streetColor != streetColor ||
+        oldDelegate.isDark != isDark;
   }
 }
 
