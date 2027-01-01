@@ -66,7 +66,7 @@ class ReaderBook {
       id: content.summary.id,
       level: content.summary.level,
       title: content.displayTitle,
-      author: 'Deutschy ${content.summary.level}',
+      author: 'Jervey ${content.summary.level}',
       pages: structuredPages
           .map((list) => list.map((s) => s.de).join('\n\n'))
           .toList(),

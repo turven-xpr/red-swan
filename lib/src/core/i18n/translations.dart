@@ -9,12 +9,12 @@ import 'strings.dart';
 typedef _Group = ({String de, String en, String es, String ar});
 
 const Map<String, _Group> _table = {
-    Str.appName: (de: 'Deutschy', en: 'Deutschy', es: 'Deutschy', ar: 'دويتش'),
+    Str.appName: (de: 'Jervey', en: 'Jervey', es: 'Jervey', ar: 'جيرفي'),
   Str.splashTagline: (
-    de: 'Deutschy wird vorbereitet …',
-    en: 'Deutschy is starting up …',
-    es: 'Iniciando Deutschy…',
-    ar: 'يتم تجهيز Deutschy …',
+    de: 'Jervey wird vorbereitet …',
+    en: 'Jervey is starting up …',
+    es: 'Iniciando Jervey…',
+    ar: 'يتم تجهيز Jervey …',
   ),
   Str.dashboardToday: (
     de: 'Heute',
@@ -329,19 +329,19 @@ const Map<String, _Group> _table = {
     ar: 'تسجيل الخروج',
   ),
   Str.settingsAbout: (
-    de: 'Über Deutschy',
-    en: 'About Deutschy',
-    es: 'Acerca de Deutschy',
-    ar: 'حول Deutschy',
+    de: 'Über Jervey',
+    en: 'About Jervey',
+    es: 'Acerca de Jervey',
+    ar: 'حول Jervey',
   ),
   Str.settingsAboutBody: (
     de:
-        'Deutschy hilft dir, Deutsch mit Spaced Repetition und KI-Coaching zu lernen — kostenlos, offline, ohne Werbe-Tracking.',
+        'Jervey hilft dir, Deutsch mit Spaced Repetition und KI-Coaching zu lernen — kostenlos, offline, ohne Werbe-Tracking.',
     en:
-        'Deutschy helps you learn German with spaced repetition and AI coaching — free, offline, no ad tracking.',
-    es: 'Deutschy es tu compañero inteligente para aprender alemán.',
+        'Jervey helps you learn German with spaced repetition and AI coaching — free, offline, no ad tracking.',
+    es: 'Jervey es tu compañero inteligente para aprender alemán.',
     ar:
-        'Deutschy يساعدك على تعلم الألمانية مع تكرار متباعد ومعلم ذكاء اصطناعي — مجانًا ودون اتصال وبدون تتبع إعلاني.',
+        'Jervey يساعدك على تعلم الألمانية مع تكرار متباعد ومعلم ذكاء اصطناعي — مجانًا ودون اتصال وبدون تتبع إعلاني.',
   ),
   Str.settingsVersion: (
     de: 'Version',

@@ -24,13 +24,13 @@ class DashboardScreen extends ConsumerWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(6),
             child: const Image(
-              image: AssetImage('assets/brand/logo.png'),
+              image: AssetImage('assets/brand/logo2.png'),
               fit: BoxFit.contain,
             ),
           ),
         ),
         titleSpacing: 12,
-        title: const Text('Deutschy'),
+        title: const Text('Jervey'),
         actions: [
           IconButton(
             icon: const Icon(Icons.account_circle_outlined),

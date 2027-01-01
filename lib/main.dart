@@ -42,7 +42,7 @@ Future<void> main() async {
 }
 
 /// Brand constant — referenced from error dialogs and notifications.
-const String appName = 'Deutschy';
+const String appName = 'Jervey';
 
 /// Global proportional UI scale factor (1.15 = +15% larger UI everywhere).
 const double kAppUiScale = 1.15;
@@ -95,7 +95,7 @@ class _DeutschyAppState extends ConsumerState<DeutschyApp> {
     final themeMode = themeModeOf(ref.watch(themePreferenceProvider));
     return MaterialApp.router(
       routerConfig: routerConfig,
-      title: 'Deutschy — Learn German',
+      title: 'Jervey — Learn German',
       locale: locale,
       supportedLocales: const [
         Locale('de'),

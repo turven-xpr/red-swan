@@ -52,7 +52,7 @@ class GermanFlagPainter extends CustomPainter {
 class DeutschyWordmarkPainter extends CustomPainter {
   DeutschyWordmarkPainter({required this.progress, this.color});
 
-  static const String _word = 'Deutschy';
+  static const String _word = 'Jervey';
 
   final double progress;
   final Color? color;

@@ -62,7 +62,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
       id: 'im-cafe',
       level: 'A1',
       title: 'Im Café',
-      author: 'Deutschy A1',
+      author: 'Jervey A1',
       color: Color(0xFFB45309),
       thickness: 44,
       fallbackPages: [
@@ -80,7 +80,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
       id: 'am-wochenende',
       level: 'A2',
       title: 'Am Wochenende',
-      author: 'Deutschy A2',
+      author: 'Jervey A2',
       color: Color(0xFF1D4E4F),
       thickness: 50,
       fallbackPages: [
@@ -95,7 +95,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
       id: 'bewerbungsgespraech',
       level: 'B1',
       title: 'Bewerbungsgespräch',
-      author: 'Deutschy B1',
+      author: 'Jervey B1',
       color: Color(0xFF4A2545),
       thickness: 54,
       fallbackPages: [
@@ -172,7 +172,7 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
           id: b.id,
           level: b.level,
           title: b.title,
-          author: 'Deutschy ${b.level}',
+          author: 'Jervey ${b.level}',
           color: _palette[i % _palette.length],
           thickness: 48.0 + (i % 3) * 4.0,
           r2Summary: b,

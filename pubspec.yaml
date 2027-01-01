@@ -57,7 +57,9 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/logo.png
+    - assets/brand/logo2.png
     - assets/brand/logo_nav.png
+    - assets/brand/logo.svg
     - assets/brand/google_logo.png
     - assets/brand/intro.png
     - assets/brand/brick.png

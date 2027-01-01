@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Deutschy</string>
+	<string>Jervey</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Deutschy</string>
+	<string>Jervey</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -24,9 +24,9 @@
 	<string>????</string>
 	<!-- Microphone + speech recognition are required for the speaking coach. -->
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Deutschy uses your microphone so you can practise speaking German.</string>
+	<string>Jervey uses your microphone so you can practise speaking German.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Deutschy converts your spoken German into text for instant AI feedback.</string>
+	<string>Jervey converts your spoken German into text for instant AI feedback.</string>
 	<!-- AdMob -->
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-3940256099942544~3347511713</string>

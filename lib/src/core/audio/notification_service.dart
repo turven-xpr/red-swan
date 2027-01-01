@@ -101,7 +101,7 @@ class NotificationService {
           channelDescription: 'Gentle reminder to complete today\'s reviews.',
           importance: Importance.high,
           priority: Priority.high,
-          ticker: 'Deutschy',
+          ticker: 'Jervey',
         ),
         iOS: DarwinNotificationDetails(
           presentAlert: true,

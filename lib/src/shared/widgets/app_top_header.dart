@@ -61,7 +61,7 @@ class AppTopHeader extends ConsumerWidget {
           ),
           const SizedBox(width: DS.s8),
           Text(
-            'CookeIT',
+            'Jervey',
             style: DS.subheading(context).copyWith(
               fontSize: 17,
               fontWeight: FontWeight.w700,

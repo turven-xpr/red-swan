@@ -78,7 +78,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(20),
                             child: const Image(
-                              image: AssetImage('assets/brand/logo.png'),
+                              image: AssetImage('assets/brand/logo_nav.png'),
                               fit: BoxFit.contain,
                             ),
                           ),
@@ -86,7 +86,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       const SizedBox(height: 20),
                       Text(
-                        'Deutschy',
+                        'Jervey',
                         textAlign: TextAlign.center,
                         style: theme.textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.bold,

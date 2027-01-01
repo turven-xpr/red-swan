@@ -73,7 +73,7 @@ class _SplashScreenState extends State<SplashScreen>
   // without context.
   return Semantics(
     container: true,
-    label: 'Deutschy lädt',
+    label: 'Jervey lädt',
     child: Scaffold(
       backgroundColor: theme.colorScheme.surface,
       body: SafeArea(
@@ -133,7 +133,7 @@ class _SplashScreenState extends State<SplashScreen>
               ),
               const SizedBox(height: 14),
               Text(
-                'Deutschy wird vorbereitet …',
+                'Jervey wird vorbereitet …',
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.6),

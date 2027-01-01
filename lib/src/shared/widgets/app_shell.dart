@@ -8,7 +8,6 @@ import '../../core/providers.dart';
 import '../../core/theme/design_system.dart';
 import '../../features/listening/data/listening_offline_store.dart';
 import '../../features/listening/data/listening_repository.dart';
-import '../../features/monetization/ad_widgets.dart';
 import '../../features/reading/data/reading_offline_store.dart';
 import '../../features/reading/data/reading_repository.dart';
 import '../../features/streak/data/streak_provider.dart';
@@ -237,45 +236,39 @@ class _AppShellState extends ConsumerState<AppShell> {
       child: Scaffold(
         backgroundColor: DS.background(context),
         body: widget.child,
-        bottomNavigationBar: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const AdsStrip(),
-            Container(
-              decoration: BoxDecoration(
-                color: DS.surface(context),
-                border: Border(
-                  top: BorderSide(
-                    color: DS.border(context),
-                    width: 1,
-                  ),
-                ),
-              ),
-              child: SafeArea(
-                top: false,
-                child: SizedBox(
-                  height: 64,
-                  child: Row(
-                    children: [
-                      for (var i = 0; i < _tabs.length; i++)
-                        Expanded(
-                          child: _NavItem(
-                            icon: _tabs[i].icon,
-                            label: _tabs[i].localizedLabel(locale.languageCode),
-                            selected: i == index,
-                            onTap: () {
-                              if (i != index) {
-                                context.go(_tabs[i].route);
-                              }
-                            },
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            color: DS.surface(context),
+            border: Border(
+              top: BorderSide(
+                color: DS.border(context),
+                width: 1,
               ),
             ),
-          ],
+          ),
+          child: SafeArea(
+            top: false,
+            child: SizedBox(
+              height: 64,
+              child: Row(
+                children: [
+                  for (var i = 0; i < _tabs.length; i++)
+                    Expanded(
+                      child: _NavItem(
+                        icon: _tabs[i].icon,
+                        label: _tabs[i].localizedLabel(locale.languageCode),
+                        selected: i == index,
+                        onTap: () {
+                          if (i != index) {
+                            context.go(_tabs[i].route);
+                          }
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );

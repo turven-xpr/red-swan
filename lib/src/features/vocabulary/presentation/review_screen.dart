@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers.dart';
 import '../../../data/local/app_database.dart';
-import '../../monetization/ad_service.dart';
 
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
@@ -156,11 +155,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       );
     }
     if (_index >= due.length) {
-          // Review complete — show interstitial ad at most once.
+          // Review complete — mark reviewed (ads disabled until monetization plan).
           if (!_adShown) {
             _adShown = true;
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              ref.read(adServiceProvider).showInterstitial();
               ref.read(streakProvider.notifier).markReviewed();
             });
           }
