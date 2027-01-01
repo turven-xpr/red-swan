@@ -4,11 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_flutter/lucide_flutter.dart';
 
 import '../../core/config/app_locale.dart';
-import '../../core/i18n/strings.dart';
-import '../../core/i18n/translations.dart';
+import '../../core/providers.dart';
 import '../../core/theme/design_system.dart';
+import '../../features/listening/data/listening_offline_store.dart';
 import '../../features/listening/data/listening_repository.dart';
 import '../../features/monetization/ad_widgets.dart';
+import '../../features/reading/data/reading_offline_store.dart';
 import '../../features/reading/data/reading_repository.dart';
 import '../../features/streak/data/streak_provider.dart';
 import '../../features/streak/presentation/widgets/daily_streak_celebration.dart';
@@ -75,11 +76,11 @@ class _AppShellState extends ConsumerState<AppShell> {
     });
   }
 
-  /// Automatically fetches and warms Listening tracks/titles and Reading
-  /// books/JSON/covers once on app open so switching tabs is instant and
-  /// never re-downloads resources.
+  /// Automatically fetches and persists Listening tracks/titles, Reading
+  /// books/JSON/covers, plus 50% of R2 audio, books, and lesson voices so they
+  /// remain available offline on the device.
   Future<void> _prefetchAppResources() async {
-    // 1. Listening catalog + track topic titles from caption JSONs
+    // 1. Listening catalog + track titles + first 50% offline audio & captions
     final listeningRepo = ref.read(listeningRepositoryProvider);
     if (listeningRepo.isConfigured) {
       Future<void>(() async {
@@ -103,13 +104,27 @@ class _AppShellState extends ConsumerState<AppShell> {
               ),
             );
           }
+
+          // Persist 50% of Listening tracks to phone storage for offline use.
+          final offlineCount = (tracks.length * 0.5).ceil();
+          final offlineNotifier = ref.read(listeningOfflineProvider.notifier);
+          for (var i = 0; i < offlineCount; i++) {
+            if (!mounted) return;
+            final track = tracks[i];
+            if (!ref
+                .read(listeningOfflineProvider)
+                .downloadedIds
+                .contains(track.id)) {
+              await offlineNotifier.downloadTrack(track);
+            }
+          }
         } catch (_) {
           // Non-fatal: the Listening tab handles retries if offline.
         }
       });
     }
 
-    // 2. Reading books catalog + JSON contents + cover images
+    // 2. Reading books catalog + JSON + covers + first 50% offline books & audio
     final readingRepo = ref.read(readingRepositoryProvider);
     if (readingRepo.isConfigured) {
       Future<void>(() async {
@@ -131,11 +146,34 @@ class _AppShellState extends ConsumerState<AppShell> {
               precacheImage(NetworkImage(cover), context).catchError((_) {});
             }
           }
+
+          // Persist 50% of Reading books (JSON, SRT, MP3) for offline use.
+          final offlineCount = (books.length * 0.5).ceil();
+          final offlineNotifier = ref.read(readingOfflineProvider.notifier);
+          for (var i = 0; i < offlineCount; i++) {
+            if (!mounted) return;
+            final book = books[i];
+            if (!ref
+                .read(readingOfflineProvider)
+                .downloadedIds
+                .contains(book.id)) {
+              await offlineNotifier.downloadBook(book);
+            }
+          }
         } catch (_) {
           // Non-fatal: the Reading tab handles retries if offline.
         }
       });
     }
+
+    // 3. Study lesson voices: pre-cache 50% of R2 MP3 clips on device storage.
+    Future<void>(() async {
+      try {
+        await ref.read(audioPlaybackServiceProvider).prewarmCdnAudio(ratio: 0.5);
+      } catch (_) {
+        // Non-fatal: device TTS fallback remains available offline.
+      }
+    });
   }
 
   int get _currentIndex {
@@ -157,8 +195,6 @@ class _AppShellState extends ConsumerState<AppShell> {
         .toString();
     final index = _currentIndex;
     final locale = ref.watch(appLocaleProvider);
-    final isArabic = locale.languageCode == 'ar';
-    final streak = ref.watch(streakProvider);
 
     ref.listen<StreakState>(streakProvider, (prev, next) {
       final wasPending = prev?.pendingDailyCelebration ?? false;
@@ -186,11 +222,6 @@ class _AppShellState extends ConsumerState<AppShell> {
       }
     });
 
-    final isMainTab = _tabs.any((t) => loc == t.route || loc == '${t.route}/');
-    final isListeningPlayerOpen = ref.watch(listeningPlayerOpenProvider);
-    final showTopHeader =
-        isMainTab && !(loc.startsWith('/listening') && isListeningPlayerOpen);
-
     return BackButtonListener(
       onBackButtonPressed: () async {
         if (Navigator.of(context).canPop()) {
@@ -205,131 +236,6 @@ class _AppShellState extends ConsumerState<AppShell> {
       },
       child: Scaffold(
         backgroundColor: DS.background(context),
-        appBar: showTopHeader
-            ? PreferredSize(
-                preferredSize: const Size.fromHeight(60),
-                child: SafeArea(
-                  bottom: false,
-                  child: Container(
-                    height: 60,
-                    padding: const EdgeInsets.symmetric(horizontal: DS.s16),
-                    decoration: BoxDecoration(
-                      color: DS.surface(context).withValues(alpha: 0.94),
-                      border: Border(
-                        bottom: BorderSide(
-                          color: DS.border(context),
-                          width: 1,
-                        ),
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        // Brand logo mark + wordmark (PillHeader style)
-                        Image.asset(
-                          'assets/brand/logo_nav.png',
-                          width: 30,
-                          height: 30,
-                          fit: BoxFit.contain,
-                          filterQuality: FilterQuality.medium,
-                        ),
-                        const SizedBox(width: DS.s8),
-                        Text(
-                          'CookeIT',
-                          style: DS.subheading(context).copyWith(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -0.4,
-                          ),
-                        ),
-
-                        const Spacer(),
-
-                        // Split streak counter pill (matches PillHeader star button)
-                        Tooltip(
-                          message: t(context, Str.streakActiveTooltip),
-                          child: Material(
-                            color: DS.surface(context),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(DS.rSm + 2),
-                              side: BorderSide(
-                                color: DS.border(context),
-                                width: 1,
-                              ),
-                            ),
-                            clipBehavior: Clip.antiAlias,
-                            child: InkWell(
-                              onTap: () => context.go('/streak'),
-                              child: SizedBox(
-                                height: 32,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          const Icon(
-                                            Icons.local_fire_department_rounded,
-                                            size: 14,
-                                            color: DS.primary,
-                                          ),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            isArabic
-                                                ? 'السلسلة'
-                                                : (locale.languageCode == 'de'
-                                                    ? 'Serie'
-                                                    : (locale.languageCode ==
-                                                            'es'
-                                                        ? 'Racha'
-                                                        : 'Streak')),
-                                            style: DS.caption(
-                                              context,
-                                              color: DS.textPrimary(context),
-                                            ).copyWith(
-                                              fontSize: 12.5,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    Container(
-                                      width: 1,
-                                      height: double.infinity,
-                                      color: DS.border(context),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 9,
-                                      ),
-                                      child: Text(
-                                        '${streak.currentStreak}',
-                                        style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w600,
-                                          color: DS.textSecondary(context),
-                                          fontFeatures: const [
-                                            FontFeature.tabularFigures(),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              )
-            : null,
         body: widget.child,
         bottomNavigationBar: Column(
           mainAxisSize: MainAxisSize.min,

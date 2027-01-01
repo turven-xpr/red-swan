@@ -19,6 +19,7 @@ class ContentRepository {
       'assets/deutschy_content.json',
       'assets/curriculum/level_a2.json',
       'assets/curriculum/level_b1.json',
+      'assets/curriculum/level_b2.json',
     ],
   }) : _assetPaths = assetPaths;
 

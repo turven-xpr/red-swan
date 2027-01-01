@@ -11,6 +11,7 @@ import '../../../core/i18n/translations.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/design_system.dart';
+import '../../../shared/widgets/app_top_header.dart';
 import '../../../shared/widgets/offline_state_view.dart';
 import '../../streak/data/streak_provider.dart';
 import '../data/listening_offline_store.dart';
@@ -512,137 +513,163 @@ class _ListeningSessionsScreenState
     final inPlayerMode = _selectedR2Track != null;
     final showLibrary = repo.isConfigured && !inPlayerMode;
 
+    final headerBar = Container(
+      padding: inPlayerMode
+          ? const EdgeInsets.fromLTRB(DS.s8, DS.s8, DS.s8, DS.s8)
+          : const EdgeInsets.fromLTRB(DS.s16, DS.s8, DS.s12, DS.s8),
+      decoration: inPlayerMode
+          ? BoxDecoration(
+              color: DS.surface(context),
+              border: Border(
+                bottom: BorderSide(
+                  color: DS.border(context),
+                  width: 1,
+                ),
+              ),
+            )
+          : null,
+      child: Row(
+        children: [
+          if (inPlayerMode)
+            IconButton(
+              tooltip: 'Back to Audio Library',
+              icon: Icon(
+                LucideIcons.arrowLeft,
+                size: 20,
+                color: DS.textPrimary(context),
+              ),
+              onPressed: _closeR2Track,
+            ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  inPlayerMode
+                      ? (_r2TitleOverride ?? _selectedR2Track!.title)
+                      : t(context, Str.listeningSessions),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: inPlayerMode
+                      ? DS.subheading(context).copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                        )
+                      : DS.heading(context),
+                ),
+                if (!inPlayerMode) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    t(context, Str.listeningSubtitle),
+                    style: DS.caption(context),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (showLibrary)
+            IconButton(
+              tooltip: 'Refresh R2 library',
+              icon: Icon(
+                LucideIcons.refreshCw,
+                size: 18,
+                color: DS.textSecondary(context),
+              ),
+              onPressed: () => ref.invalidate(listeningTracksProvider),
+            ),
+          if (!showLibrary)
+            IconButton(
+              tooltip: t(context, Str.toggleTranslations),
+              icon: Icon(
+                _showTranslation
+                    ? LucideIcons.captions
+                    : LucideIcons.captionsOff,
+                size: 20,
+                color: _showTranslation
+                    ? DS.primary
+                    : DS.textSecondary(context),
+              ),
+              onPressed: () =>
+                  setState(() => _showTranslation = !_showTranslation),
+            ),
+        ],
+      ),
+    );
+
     return Scaffold(
       backgroundColor: DS.background(context),
       body: SafeArea(
-        child: Column(
-          children: [
-            // Screen Header Bar (solid white/surface bar in player mode)
-            Container(
-              padding: inPlayerMode
-                  ? const EdgeInsets.fromLTRB(DS.s8, DS.s8, DS.s8, DS.s8)
-                  : const EdgeInsets.fromLTRB(DS.s16, DS.s12, DS.s12, DS.s8),
-              decoration: inPlayerMode
-                  ? BoxDecoration(
-                      color: DS.surface(context),
-                      border: Border(
-                        bottom: BorderSide(
-                          color: DS.border(context),
-                          width: 1,
-                        ),
-                      ),
-                    )
-                  : null,
-              child: Row(
-                children: [
-                  if (inPlayerMode)
-                    IconButton(
-                      tooltip: 'Back to Audio Library',
-                      icon: Icon(
-                        LucideIcons.arrowLeft,
-                        size: 20,
-                        color: DS.textPrimary(context),
-                      ),
-                      onPressed: _closeR2Track,
-                    ),
-                  Expanded(
+        child: showLibrary
+            ? NestedScrollView(
+                headerSliverBuilder: (context, _) => [
+                  SliverToBoxAdapter(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          inPlayerMode
-                              ? (_r2TitleOverride ?? _selectedR2Track!.title)
-                              : t(context, Str.listeningSessions),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: inPlayerMode
-                              ? DS.subheading(context).copyWith(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w700,
-                                )
-                              : DS.heading(context),
-                        ),
-                        if (!inPlayerMode) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            t(context, Str.listeningSubtitle),
-                            style: DS.caption(context),
+                        AppTopHeader(backgroundColor: DS.background(context)),
+                        headerBar,
+                        if (_r2Error != null)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                            child: Text(
+                              _r2Error!,
+                              style: const TextStyle(
+                                color: Colors.red,
+                                fontSize: 12,
+                              ),
+                            ),
                           ),
-                        ],
                       ],
                     ),
                   ),
-                  if (showLibrary)
-                    IconButton(
-                      tooltip: 'Refresh R2 library',
-                      icon: Icon(
-                        LucideIcons.refreshCw,
-                        size: 18,
-                        color: DS.textSecondary(context),
+                ],
+                body: _buildR2LibraryView(tracksAsync!, isDark, isArabic),
+              )
+            : Column(
+                children: [
+                  if (!inPlayerMode)
+                    AppTopHeader(backgroundColor: DS.background(context)),
+                  headerBar,
+                  if (_r2Error != null)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                      child: Text(
+                        _r2Error!,
+                        style: const TextStyle(color: Colors.red, fontSize: 12),
                       ),
-                      onPressed: () => ref.invalidate(listeningTracksProvider),
                     ),
-                  if (!showLibrary)
-                    IconButton(
-                      tooltip: t(context, Str.toggleTranslations),
-                      icon: Icon(
-                        _showTranslation
-                            ? LucideIcons.captions
-                            : LucideIcons.captionsOff,
-                        size: 20,
-                        color: _showTranslation
-                            ? DS.primary
-                            : DS.textSecondary(context),
+                  if (inPlayerMode) ...[
+                    Expanded(
+                      child: _buildR2CaptionsList(
+                        isDark,
+                        locale.languageCode,
+                        _activeR2CaptionIndex(),
                       ),
-                      onPressed: () =>
-                          setState(() => _showTranslation = !_showTranslation),
                     ),
+                    _buildBottomPlayerBar(
+                      context,
+                      isDark: isDark,
+                      isArabic: isArabic,
+                      useR2: true,
+                      r2Tracks: r2Tracks,
+                      activeCaptionText: _getActiveR2Text(),
+                    ),
+                  ] else ...[
+                    _buildFallbackDurationSelector(isDark),
+                    Expanded(
+                      child: _buildFallbackList(isDark, locale.languageCode),
+                    ),
+                    _buildBottomPlayerBar(
+                      context,
+                      isDark: isDark,
+                      isArabic: isArabic,
+                      useR2: false,
+                      r2Tracks: r2Tracks,
+                      activeCaptionText: _playlist[_currentTrackIndex].de,
+                    ),
+                  ],
                 ],
               ),
-            ),
-
-            if (_r2Error != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-                child: Text(
-                  _r2Error!,
-                  style: const TextStyle(color: Colors.red, fontSize: 12),
-                ),
-              ),
-
-            // Main Body: R2 Audio Library OR R2 Player Captions OR Fallback TTS
-            if (showLibrary)
-              Expanded(child: _buildR2LibraryView(tracksAsync!, isDark, isArabic))
-            else if (inPlayerMode) ...[
-              Expanded(
-                child: _buildR2CaptionsList(
-                  isDark,
-                  locale.languageCode,
-                  _activeR2CaptionIndex(),
-                ),
-              ),
-              _buildBottomPlayerBar(
-                context,
-                isDark: isDark,
-                isArabic: isArabic,
-                useR2: true,
-                r2Tracks: r2Tracks,
-                activeCaptionText: _getActiveR2Text(),
-              ),
-            ] else ...[
-              _buildFallbackDurationSelector(isDark),
-              Expanded(child: _buildFallbackList(isDark, locale.languageCode)),
-              _buildBottomPlayerBar(
-                context,
-                isDark: isDark,
-                isArabic: isArabic,
-                useR2: false,
-                r2Tracks: r2Tracks,
-                activeCaptionText: _playlist[_currentTrackIndex].de,
-              ),
-            ],
-          ],
-        ),
       ),
     );
   }

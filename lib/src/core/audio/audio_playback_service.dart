@@ -3,10 +3,13 @@ import 'dart:convert';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:crypto/crypto.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:rxdart/rxdart.dart';
 
+import 'lesson_audio_cache_stub.dart'
+    if (dart.library.io) 'lesson_audio_cache_io.dart' as audio_cache;
 import 'tts_service.dart';
 export 'tts_service.dart' show TtsState;
 
@@ -360,11 +363,30 @@ class AudioPlaybackService {
           _activeSource = _ActivePlaybackSource.none;
         }
       } else if (_cdnBaseUrl.isNotEmpty) {
+        final localPath = await audio_cache.getCachedClipPath(cleanPath);
+        if (opId != _currentOperationId) return;
+
+        if (localPath != null) {
+          try {
+            _activeSource = _ActivePlaybackSource.audioClip;
+            _state.add(TtsState.playing);
+            await _audioPlayer.setPlaybackRate(_toAudioPlayerRate(_speechRate));
+            await _audioPlayer.play(DeviceFileSource(localPath));
+            return;
+          } catch (e) {
+            debugPrint(
+                '[AudioPlaybackService] cached file failed for $cleanPath ($e), trying CDN');
+            _activeSource = _ActivePlaybackSource.none;
+          }
+        }
+
         try {
           _activeSource = _ActivePlaybackSource.audioClip;
           _state.add(TtsState.playing);
           await _audioPlayer.setPlaybackRate(_toAudioPlayerRate(_speechRate));
           await _audioPlayer.play(UrlSource('$_cdnBaseUrl/$cleanPath'));
+          // Persist clip to disk in background for future offline playback.
+          unawaited(_downloadClipToCache(cleanPath));
           return;
         } catch (e) {
           debugPrint(
@@ -385,6 +407,70 @@ class AudioPlaybackService {
       if (_state.value != TtsState.idle) {
         _state.add(TtsState.idle);
       }
+    }
+  }
+
+  final Dio _cacheDio = Dio(
+    BaseOptions(
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 20),
+    ),
+  );
+  bool _prewarmingCdn = false;
+
+  Future<bool> _downloadClipToCache(String cleanPath) async {
+    if (kIsWeb || _cdnBaseUrl.isEmpty) return false;
+    try {
+      final existing = await audio_cache.getCachedClipPath(cleanPath);
+      if (existing != null) return true;
+      final res = await _cacheDio.get<List<int>>(
+        '$_cdnBaseUrl/$cleanPath',
+        options: Options(responseType: ResponseType.bytes),
+      );
+      final bytes = res.data;
+      if (bytes != null && bytes.isNotEmpty) {
+        await audio_cache.saveCachedClip(cleanPath, bytes);
+        return true;
+      }
+    } catch (_) {
+      // Non-fatal: fallback to TTS remains available offline.
+    }
+    return false;
+  }
+
+  /// Downloads [ratio] (default 50%) of manifest lesson clips from R2 into
+  /// persistent local storage so lessons work offline automatically.
+  Future<void> prewarmCdnAudio({double ratio = 0.5}) async {
+    if (kIsWeb || _cdnBaseUrl.isEmpty || _prewarmingCdn) return;
+    _prewarmingCdn = true;
+    try {
+      if (!_manifestLoaded) {
+        await _loadManifest();
+      }
+      final clips = _manifest['clips'];
+      if (clips is! Map || clips.isEmpty) return;
+
+      final paths = <String>{};
+      for (final val in clips.values) {
+        final raw = _extractFilePath(val);
+        if (raw != null && raw.isNotEmpty) {
+          paths.add(_sanitizeAssetPath(raw));
+        }
+      }
+      if (paths.isEmpty) return;
+
+      final list = paths.toList();
+      final targetCount = (list.length * ratio.clamp(0.0, 1.0)).ceil();
+      final subset = list.take(targetCount).toList();
+
+      const batchSize = 4;
+      for (var i = 0; i < subset.length; i += batchSize) {
+        final end = (i + batchSize).clamp(0, subset.length);
+        final batch = subset.sublist(i, end);
+        await Future.wait(batch.map(_downloadClipToCache));
+      }
+    } finally {
+      _prewarmingCdn = false;
     }
   }
 

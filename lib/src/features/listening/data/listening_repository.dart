@@ -1,9 +1,14 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/config/app_config.dart';
+
+const _kTracksCacheKey = 'listening_tracks_cache_v1';
+const _kCaptionRawPrefix = 'listening_caption_raw_v1_';
 
 /// A 1-minute listening track discovered from the Cloudflare R2 Worker.
 class ListeningTrack {
@@ -136,27 +141,78 @@ class ListeningRepository {
   Future<List<ListeningTrack>> fetchTracks() async {
     if (_baseUrl.isEmpty) return const [];
 
-    final response = await _dio.get<dynamic>('$_baseUrl/tracks');
-    final data = _decodeBody(response.data);
+    try {
+      final response = await _dio.get<dynamic>('$_baseUrl/tracks');
+      final data = _decodeBody(response.data);
 
-    final rawList = data is Map ? data['tracks'] : data;
-    if (rawList is! List) return const [];
+      final rawList = data is Map ? data['tracks'] : data;
+      if (rawList is! List) return const [];
 
-    return rawList
-        .whereType<Map>()
-        .map((e) => ListeningTrack.fromJson(Map<String, dynamic>.from(e)))
-        .where((t) =>
-            t.audioUrl.isNotEmpty && !t.id.toLowerCase().startsWith('books/'))
-        .toList();
+      final tracks = rawList
+          .whereType<Map>()
+          .map((e) => ListeningTrack.fromJson(Map<String, dynamic>.from(e)))
+          .where((t) =>
+              t.audioUrl.isNotEmpty &&
+              !t.id.toLowerCase().startsWith('books/'))
+          .toList();
+
+      if (tracks.isNotEmpty) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(_kTracksCacheKey, jsonEncode(rawList));
+      }
+      return tracks;
+    } catch (_) {
+      final cached = await _readCachedTracks();
+      if (cached.isNotEmpty) return cached;
+      rethrow;
+    }
+  }
+
+  Future<List<ListeningTrack>> _readCachedTracks() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_kTracksCacheKey);
+      if (raw == null || raw.isEmpty) return const [];
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return const [];
+      return decoded
+          .whereType<Map>()
+          .map((e) => ListeningTrack.fromJson(Map<String, dynamic>.from(e)))
+          .where((t) =>
+              t.audioUrl.isNotEmpty &&
+              !t.id.toLowerCase().startsWith('books/'))
+          .toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  String _captionCacheKey(String captionsUrl) {
+    final hash = sha1.convert(utf8.encode(captionsUrl)).toString();
+    return '$_kCaptionRawPrefix$hash';
   }
 
   Future<ListeningCaptionsPayload> fetchCaptions(String captionsUrl) async {
-    final response = await _dio.get<dynamic>(
-      captionsUrl,
-      options: Options(responseType: ResponseType.plain),
-    );
-    final rawText = response.data?.toString() ?? '';
-    return parseCaptionsRaw(rawText);
+    final cacheKey = _captionCacheKey(captionsUrl);
+    try {
+      final response = await _dio.get<dynamic>(
+        captionsUrl,
+        options: Options(responseType: ResponseType.plain),
+      );
+      final rawText = response.data?.toString() ?? '';
+      if (rawText.trim().isNotEmpty) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(cacheKey, rawText);
+      }
+      return parseCaptionsRaw(rawText);
+    } catch (_) {
+      final prefs = await SharedPreferences.getInstance();
+      final cached = prefs.getString(cacheKey);
+      if (cached != null && cached.trim().isNotEmpty) {
+        return parseCaptionsRaw(cached);
+      }
+      rethrow;
+    }
   }
 
   /// Parses raw JSON, VTT/SRT, or plain-text captions (used for both network

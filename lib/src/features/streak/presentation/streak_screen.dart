@@ -10,6 +10,7 @@ import '../../../core/config/app_locale.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../../../core/theme/design_system.dart';
+import '../../../shared/widgets/app_top_header.dart';
 import '../data/streak_provider.dart';
 import 'widgets/daily_streak_celebration.dart';
 
@@ -93,8 +94,14 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
       backgroundColor: DS.background(context),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(DS.s16, DS.s16, DS.s16, DS.s32),
+          padding: const EdgeInsets.only(bottom: DS.s32),
           children: [
+            AppTopHeader(backgroundColor: DS.background(context)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(DS.s16, DS.s8, DS.s16, 0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
             // 1. ORANGE FIRE STREAK TILE
             _OrangeStreakTile(
               bgColor: streakTileBg,
@@ -174,6 +181,9 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
                 ),
               ),
             ],
+                ],
+              ),
+            ),
           ],
         ),
       ),

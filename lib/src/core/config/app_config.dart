@@ -34,7 +34,7 @@ const int kAiProxyTimeoutSeconds = int.fromEnvironment(
 /// instead of bloating the app binary. Leave empty to use bundled assets only.
 const String kAudioCdnBaseUrl = String.fromEnvironment(
   'AUDIO_CDN_BASE_URL',
-  defaultValue: '',
+  defaultValue: 'https://german-r2-audio.nyutraalex.workers.dev/file',
 );
 
 /// Base URL of the Cloudflare Worker that lists & streams 1-minute listening

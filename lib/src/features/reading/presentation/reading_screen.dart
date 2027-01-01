@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_top_header.dart';
 import '../../../shared/widgets/offline_state_view.dart';
 import '../data/reading_offline_store.dart';
 import '../data/reading_repository.dart';
@@ -342,8 +343,12 @@ class _ReadingScreenState extends ConsumerState<ReadingScreen> {
               controller: _scrollController,
               padding: const EdgeInsets.only(bottom: 24),
               children: [
+                AppTopHeader(
+                  backgroundColor:
+                      isDark ? AppColors.surfaceDark : Colors.white,
+                ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 12, 12, 4),
+                  padding: const EdgeInsets.fromLTRB(18, 8, 12, 4),
                   child: Row(
                     children: [
                       Expanded(

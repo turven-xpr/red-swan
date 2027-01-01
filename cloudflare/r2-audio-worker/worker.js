@@ -77,7 +77,8 @@ async function handleListTracks(request, url, env) {
 
   const tracks = [];
   for (const obj of objects) {
-    if (obj.key.toLowerCase().startsWith('books/')) continue;
+    const lowerKey = obj.key.toLowerCase();
+    if (lowerKey.startsWith('books/') || lowerKey.startsWith('audio/')) continue;
     if (!/\.(mp3|m4a|ogg|wav)$/i.test(obj.key)) continue;
 
     const baseKey = obj.key.replace(/\.[^.]+$/, '');

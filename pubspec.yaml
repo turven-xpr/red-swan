@@ -73,9 +73,7 @@ flutter:
     - assets/deutschy_content.json
     - assets/curriculum/level_a2.json
     - assets/curriculum/level_b1.json
-    - assets/audio/
+    - assets/curriculum/level_b2.json
     - assets/audio/manifest.json
-    - assets/audio/f1/
-    - assets/audio/m1/
-    - assets/audio/f2/
-    - assets/audio/m2/
+    # Lesson MP3s are streamed from Cloudflare R2 to keep the app < 50 MB.
+    # Local MP3s remain on disk under assets/audio/{f1,m1}/ for sync/upload.

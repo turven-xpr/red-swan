@@ -8,6 +8,7 @@ import '../../../core/i18n/translations.dart';
 import '../../../core/theme/app_theme.dart';
 import 'package:lucide_flutter/lucide_flutter.dart';
 import '../../../core/theme/design_system.dart';
+import '../../../shared/widgets/app_top_header.dart';
 import 'widgets/study_path_map.dart';
 import '../data/content_repository.dart';
 import '../data/lesson_progress_provider.dart';
@@ -516,6 +517,78 @@ const List<_SyllabusLevelDef> _syllabusLevels = [
         titleEs: 'Ciencia e investigación',
         icon: Icons.biotech_rounded,
       ),
+      _SyllabusUnitDef(
+        unitNumber: 37,
+        level: 'B2',
+        titleDe: 'Politik, Demokratie & Gesellschaft',
+        titleEn: 'Politics, Democracy & Society',
+        titleAr: 'السياسة والديمقراطية والمجتمع',
+        titleEs: 'Política, democracia y sociedad',
+        icon: Icons.gavel_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 38,
+        level: 'B2',
+        titleDe: 'Umwelt, Energie & Klimapolitik',
+        titleEn: 'Environment, Energy & Climate Policy',
+        titleAr: 'البيئة والطاقة وسياسة المناخ',
+        titleEs: 'Medio ambiente, energía y clima',
+        icon: Icons.eco_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 39,
+        level: 'B2',
+        titleDe: 'Recht, Justiz & Bürgerrechte',
+        titleEn: 'Law, Justice & Civil Rights',
+        titleAr: 'القانون والقضاء وحقوق المواطن',
+        titleEs: 'Derecho, justicia y derechos civiles',
+        icon: Icons.balance_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 40,
+        level: 'B2',
+        titleDe: 'Digitalisierung, KI & Datenschutz',
+        titleEn: 'Digitalization, AI & Data Protection',
+        titleAr: 'التحوّل الرقمي والذكاء الاصطناعي وحماية البيانات',
+        titleEs: 'Digitalización, IA y protección de datos',
+        icon: Icons.memory_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 41,
+        level: 'B2',
+        titleDe: 'Medizin, Psychologie & Public Health',
+        titleEn: 'Medicine, Psychology & Public Health',
+        titleAr: 'الطب وعلم النفس والصحة العامة',
+        titleEs: 'Medicina, psicología y salud pública',
+        icon: Icons.medical_services_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 42,
+        level: 'B2',
+        titleDe: 'Kultur, Medien & Journalismus',
+        titleEn: 'Culture, Media & Journalism',
+        titleAr: 'الثقافة والإعلام والصحافة',
+        titleEs: 'Cultura, medios y periodismo',
+        icon: Icons.newspaper_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 43,
+        level: 'B2',
+        titleDe: 'Karriere, Führung & Arbeitsrecht',
+        titleEn: 'Career, Leadership & Labor Law',
+        titleAr: 'المسيرة المهنية والقيادة وقانون العمل',
+        titleEs: 'Carrera, liderazgo y derecho laboral',
+        icon: Icons.business_center_rounded,
+      ),
+      _SyllabusUnitDef(
+        unitNumber: 44,
+        level: 'B2',
+        titleDe: 'Goethe-Zertifikat B2 Prüfung',
+        titleEn: 'Goethe B2 Exam Preparation',
+        titleAr: 'التحضير لامتحان Goethe B2',
+        titleEs: 'Preparación al examen Goethe B2',
+        icon: Icons.workspace_premium_rounded,
+      ),
     ],
   ),
 ];
@@ -544,7 +617,7 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     final contentInit = ref.watch(contentInitProvider);
 
     return Scaffold(
-      backgroundColor: isDark ? const Color(0xFF212124) : const Color(0xFFF5F5F5),
+      backgroundColor: isDark ? const Color(0xFF141313) : Colors.white,
       body: SafeArea(
         child: contentInit.when(
           loading: () => const Center(
@@ -711,11 +784,18 @@ class _StudyScreenState extends ConsumerState<StudyScreen> {
     return SingleChildScrollView(
       controller: _scrollController,
       padding: const EdgeInsets.only(bottom: 24),
-      child: StudyPathMap(
-        levelKey: 'all-levels',
-        stations: stations,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AppTopHeader(
+            backgroundColor: isDark ? const Color(0xFF141313) : Colors.white,
+          ),
+          StudyPathMap(
+            levelKey: 'all-levels',
+            stations: stations,
+          ),
+        ],
       ),
     );
   }
-
 }

@@ -44,6 +44,9 @@ Future<void> main() async {
 /// Brand constant — referenced from error dialogs and notifications.
 const String appName = 'Deutschy';
 
+/// Global proportional UI scale factor (1.15 = +15% larger UI everywhere).
+const double kAppUiScale = 1.15;
+
 /// Root widget.
 ///
 /// Behaviour:
@@ -110,7 +113,7 @@ class _DeutschyAppState extends ConsumerState<DeutschyApp> {
       darkTheme: AppTheme.dark(),
       scrollBehavior: const AppScrollBehavior(),
       builder: (context, child) {
-        return AnimatedSwitcher(
+        final content = AnimatedSwitcher(
           duration: const Duration(milliseconds: 600),
           switchInCurve: Curves.easeInOutCubic,
           switchOutCurve: Curves.easeInOutCubic,
@@ -138,6 +141,44 @@ class _DeutschyAppState extends ConsumerState<DeutschyApp> {
                   key: const ValueKey('content'),
                   child: child!,
                 ),
+        );
+
+        final mq = MediaQuery.maybeOf(context);
+        if (mq == null ||
+            mq.size.width <= 0 ||
+            mq.size.height <= 0 ||
+            kAppUiScale == 1.0) {
+          return content;
+        }
+
+        // Scale the entire app UI proportionally by kAppUiScale (+15%) while
+        // keeping exact edge-to-edge layout, safe areas, keyboard insets, and
+        // hit-test alignment intact.
+        final scaledSize = Size(
+          mq.size.width / kAppUiScale,
+          mq.size.height / kAppUiScale,
+        );
+        return Transform.scale(
+          scale: kAppUiScale,
+          alignment: Alignment.topLeft,
+          child: OverflowBox(
+            alignment: Alignment.topLeft,
+            minWidth: scaledSize.width,
+            maxWidth: scaledSize.width,
+            minHeight: scaledSize.height,
+            maxHeight: scaledSize.height,
+            child: MediaQuery(
+              data: mq.copyWith(
+                size: scaledSize,
+                padding: mq.padding / kAppUiScale,
+                viewInsets: mq.viewInsets / kAppUiScale,
+                viewPadding: mq.viewPadding / kAppUiScale,
+                systemGestureInsets: mq.systemGestureInsets / kAppUiScale,
+                devicePixelRatio: mq.devicePixelRatio * kAppUiScale,
+              ),
+              child: content,
+            ),
+          ),
         );
       },
     );

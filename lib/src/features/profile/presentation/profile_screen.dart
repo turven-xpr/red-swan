@@ -6,6 +6,7 @@ import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../../../core/providers.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_top_header.dart';
 
 /// Profile Page (placeholder for streak, XP, stats, and achievements)
 class ProfileScreen extends ConsumerWidget {
@@ -23,12 +24,19 @@ class ProfileScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.surfaceDark : Colors.white,
-      body: Center(
+      body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          padding: const EdgeInsets.only(bottom: 32),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              AppTopHeader(
+                backgroundColor: isDark ? AppColors.surfaceDark : Colors.white,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
               Container(
                 width: 84,
                 height: 84,
@@ -106,6 +114,9 @@ class ProfileScreen extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(14),
                   ),
                 ),
+              ),
+            ],
+          ),
               ),
             ],
           ),

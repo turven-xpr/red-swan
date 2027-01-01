@@ -1,9 +1,15 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/config/app_config.dart';
+
+const _kBooksCacheKey = 'reading_books_cache_v1';
+const _kBookRawPrefix = 'reading_book_raw_v1_';
+const _kBookSrtPrefix = 'reading_book_srt_v1_';
 
 /// Metadata for a book discovered inside the Cloudflare R2 `books/` prefix.
 class R2BookSummary {
@@ -259,11 +265,16 @@ class ReadingRepository {
           : response.data;
       final rawList = data is Map ? data['books'] : data;
       if (rawList is List) {
-        return rawList
+        final books = rawList
             .whereType<Map>()
             .map((e) => R2BookSummary.fromJson(Map<String, dynamic>.from(e)))
             .where((b) => b.jsonUrl.isNotEmpty)
             .toList();
+        if (books.isNotEmpty) {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setString(_kBooksCacheKey, jsonEncode(rawList));
+        }
+        return books;
       }
     } on DioException catch (e) {
       // Fallback when the deployed Worker doesn't have `/books` yet:
@@ -271,10 +282,33 @@ class ReadingRepository {
       if (e.response?.statusCode == 404) {
         return _fetchBooksViaTracksFallback();
       }
+      final cached = await _readCachedBooks();
+      if (cached.isNotEmpty) return cached;
+      rethrow;
+    } catch (_) {
+      final cached = await _readCachedBooks();
+      if (cached.isNotEmpty) return cached;
       rethrow;
     }
 
     return const [];
+  }
+
+  Future<List<R2BookSummary>> _readCachedBooks() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_kBooksCacheKey);
+      if (raw == null || raw.isEmpty) return const [];
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return const [];
+      return decoded
+          .whereType<Map>()
+          .map((e) => R2BookSummary.fromJson(Map<String, dynamic>.from(e)))
+          .where((b) => b.jsonUrl.isNotEmpty)
+          .toList();
+    } catch (_) {
+      return const [];
+    }
   }
 
   Future<List<R2BookSummary>> _fetchBooksViaTracksFallback() async {
@@ -319,24 +353,51 @@ class ReadingRepository {
   }
 
   Future<R2BookContent> fetchBookContent(R2BookSummary summary) async {
-    final jsonFuture = _dio.get<String>(
-      summary.jsonUrl,
-      options: Options(responseType: ResponseType.plain),
-    );
-    final srtFuture = summary.srtUrl != null
-        ? _dio
-            .get<String>(
-              summary.srtUrl!,
-              options: Options(responseType: ResponseType.plain),
-            )
-            .catchError((_) => Response<String>(
-                  requestOptions: RequestOptions(path: summary.srtUrl!),
-                  data: '',
-                ))
-        : null;
+    final hash = sha1.convert(utf8.encode(summary.id)).toString();
+    final jsonCacheKey = '$_kBookRawPrefix$hash';
+    final srtCacheKey = '$_kBookSrtPrefix$hash';
+    final prefs = await SharedPreferences.getInstance();
 
-    final jsonRes = await jsonFuture;
-    final rawJson = jsonRes.data ?? '[]';
+    String rawJson;
+    String rawSrt = '';
+    try {
+      final jsonFuture = _dio.get<String>(
+        summary.jsonUrl,
+        options: Options(responseType: ResponseType.plain),
+      );
+      final srtFuture = summary.srtUrl != null
+          ? _dio
+              .get<String>(
+                summary.srtUrl!,
+                options: Options(responseType: ResponseType.plain),
+              )
+              .catchError((_) => Response<String>(
+                    requestOptions: RequestOptions(path: summary.srtUrl!),
+                    data: '',
+                  ))
+          : null;
+
+      final jsonRes = await jsonFuture;
+      rawJson = jsonRes.data ?? '[]';
+      if (rawJson.trim().isNotEmpty) {
+        await prefs.setString(jsonCacheKey, rawJson);
+      }
+      if (srtFuture != null) {
+        final srtRes = await srtFuture;
+        rawSrt = srtRes.data ?? '';
+        if (rawSrt.trim().isNotEmpty) {
+          await prefs.setString(srtCacheKey, rawSrt);
+        }
+      }
+    } catch (_) {
+      final cachedJson = prefs.getString(jsonCacheKey);
+      if (cachedJson == null || cachedJson.trim().isEmpty) {
+        rethrow;
+      }
+      rawJson = cachedJson;
+      rawSrt = prefs.getString(srtCacheKey) ?? '';
+    }
+
     final decoded = jsonDecode(rawJson);
 
     final rawList = decoded is List
@@ -358,12 +419,8 @@ class ReadingRepository {
     final pageNumbers = grouped.keys.toList()..sort();
 
     List<SrtCue> srtCues = const [];
-    if (srtFuture != null) {
-      final srtRes = await srtFuture;
-      final rawSrt = srtRes.data ?? '';
-      if (rawSrt.trim().isNotEmpty) {
-        srtCues = _parseSrtOrVtt(rawSrt);
-      }
+    if (rawSrt.trim().isNotEmpty) {
+      srtCues = _parseSrtOrVtt(rawSrt);
     }
 
     return R2BookContent(
