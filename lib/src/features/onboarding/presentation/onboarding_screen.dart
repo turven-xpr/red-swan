@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/config/app_locale.dart';
 import '../../../core/config/onboarding_pref.dart';
@@ -62,15 +63,24 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           dailyGoalMinutes: _selectedGoalMinutes,
         );
 
-    // 2. Sync to Supabase cloud profile
+    // 2. Sync to Supabase cloud profile if already signed in
     try {
-      await ref.read(authServiceProvider).syncProfile(
-            nativeLanguage: _selectedLanguage,
-            reason: reason.name,
-            targetLevel: level.name.toUpperCase(),
-            dailyGoalMinutes: _selectedGoalMinutes,
-          );
+      if (ref.read(currentUserProvider).value != null) {
+        await ref.read(authServiceProvider).syncProfile(
+              nativeLanguage: _selectedLanguage,
+              reason: reason.name,
+              targetLevel: level.name.toUpperCase(),
+              dailyGoalMinutes: _selectedGoalMinutes,
+            );
+      }
     } catch (_) {}
+
+    if (!mounted) return;
+    if (ref.read(currentUserProvider).value == null) {
+      context.go('/auth/login');
+    } else {
+      context.go('/');
+    }
   }
 
   @override

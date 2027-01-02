@@ -113,13 +113,13 @@ class _StudyPathMapState extends State<StudyPathMap>
   late final AnimationController _pulseController;
   final GlobalKey _nextStationKey = GlobalKey();
 
-  static const double _rowSpacing = 112.0;
+  static const double _rowSpacing = 98.0;
   static const double _unitHeaderHeight = 58.0;
   static const double _levelBriefHeight = 82.0;
   static const double _unitGap = 36.0;
   static const double _topPad = 64.0;
   static const double _bottomPad = 112.0;
-  static const double _pillHeight = 62.0;
+  static const double _pillHeight = 53.0;
 
   static const Color _orangeStart = Color(0xFFFF9F43);
   static const Color _orangeEnd = Color(0xFFFF6B2B);
@@ -164,7 +164,7 @@ class _StudyPathMapState extends State<StudyPathMap>
         final width = constraints.maxWidth;
         final leftX = (width * 0.34).clamp(112.0, width * 0.42);
         final rightX = (width * 0.66).clamp(width * 0.58, width - 112.0);
-        final maxPillWidth = (width * 0.68).clamp(210.0, 272.0);
+        final maxPillWidth = (width * 0.58).clamp(178.0, 232.0);
 
         final placedLessons = <_PlacedLesson>[];
         final placedHeaders = <_PlacedHeader>[];
@@ -662,19 +662,19 @@ class _WayfareStationPill extends StatelessWidget {
           borderRadius: BorderRadius.circular(999),
           child: Container(
             constraints: BoxConstraints(
-              minWidth: 168,
+              minWidth: 143,
               maxWidth: maxWidth,
               minHeight: height,
             ),
-            padding: const EdgeInsets.fromLTRB(6, 6, 18, 6),
+            padding: const EdgeInsets.fromLTRB(5, 5, 15, 5),
             decoration: pillDecoration,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Circular Number / Check / Lock badge
                 Container(
-                  width: 44,
-                  height: 44,
+                  width: 37,
+                  height: 37,
                   decoration: node.isCompleted
                       ? const BoxDecoration(
                           color: Color(0xFF16A34A),
@@ -685,25 +685,25 @@ class _WayfareStationPill extends StatelessWidget {
                   child: node.isCompleted
                       ? const Icon(
                           LucideIcons.check,
-                          size: 20,
+                          size: 17,
                           color: Colors.white,
                         )
                       : node.isLocked
                           ? Icon(
                               LucideIcons.lock,
-                              size: 16,
+                              size: 14,
                               color: badgeTextColor,
                             )
                           : Text(
                               stepText,
                               style: TextStyle(
-                                fontSize: 13.5,
+                                fontSize: 11.5,
                                 fontWeight: FontWeight.w800,
                                 color: badgeTextColor,
                               ),
                             ),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 8.5),
                 Flexible(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -715,7 +715,7 @@ class _WayfareStationPill extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13.5,
+                          fontSize: 11.5,
                           fontWeight: FontWeight.w700,
                           color: titleColor,
                           height: 1.15,
@@ -727,7 +727,7 @@ class _WayfareStationPill extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 9.5,
                           fontWeight: FontWeight.w600,
                           color: subtitleColor,
                           height: 1.15,

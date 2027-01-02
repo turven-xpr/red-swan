@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
+import '../../../core/config/onboarding_pref.dart';
 import '../../../core/providers.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
 import '../application/auth_service.dart';
 import '../../../core/widgets/animations/premium_animations.dart';
 
-/// The first thing every user sees.  Three affordances:
-/// Mit Google anmelden, Mit Apple anmelden — third option "Ohne Konto"
-/// is shown once we wire anonymous Firebase sign-in.
+/// Post-onboarding sign-up / sign-in screen to save learner progress.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -21,8 +19,6 @@ class LoginScreen extends ConsumerStatefulWidget {
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _busyGoogle = false;
-  bool _busyApple = false;
-  bool _busyAnon = false;
   String? _error;
 
   Future<void> _signIn(Future<AuthUser?> Function() fn, void Function(bool) busy) async {
@@ -36,13 +32,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (user == null) {
         setState(() => _error = 'Sign in was canceled.');
       } else {
+        // Persist onboarding choices to the user's cloud profile.
+        try {
+          final onboarding = ref.read(onboardingPrefsProvider);
+          await ref.read(authServiceProvider).syncProfile(
+                nativeLanguage: onboarding.nativeLanguage,
+                reason: onboarding.reason.name,
+                targetLevel:
+                    (onboarding.startLevel ?? StartLevel.a0).name.toUpperCase(),
+                dailyGoalMinutes: onboarding.dailyGoalMinutes,
+              );
+        } catch (_) {}
+        if (!mounted) return;
         ref.invalidate(currentUserProvider);
-        context.go('/home');
+        context.go('/');
       }
     } catch (e) {
       setState(() => _error = e.toString());
     } finally {
-      busy(false);
+      if (mounted) busy(false);
     }
   }
 
@@ -92,12 +100,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 6),
                       Text(
-                        t(context, Str.loginTagline),
+                        'Sign up with Google to save your learning progress.',
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                          color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
                         ),
                       ),
                     ],
@@ -133,53 +141,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   ),
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      // Second-tier: with the official Apple-supplied button
-                      // (`sign_in_with_apple` package) so the visual matches
-                      // Apple HIG and the user gets the proper branded glyph.
-                      SizedBox(
-                        height: 52,
-                        child: _busyApple
-                            ? const Center(
-                                child: SizedBox(
-                                    width: 24,
-                                    height: 24,
-                                    child:
-                                        CircularProgressIndicator(strokeWidth: 2.4)),
-                              )
-                            : SignInWithAppleButton(
-                                onPressed: () => _signIn(
-                                  () => ref.read(authServiceProvider).signInWithApple(),
-                                  (b) => setState(() => _busyApple = b),
-                                ),
-                                text: t(context, Str.loginWithApple),
-                                style: SignInWithAppleButtonStyle.black,
-                              ),
-                      ),
                       const SizedBox(height: 14),
-                      // Third option: anonymous sign-in (no personal data
-                      // collected until the user explicitly creates an account).
-                      // Apple App Store review *requires* this fallback when
-                      // another social provider is offered.
-                      TextButton.icon(
-                        onPressed: _busyAnon || _busyGoogle || _busyApple
-                            ? null
-                            : () => _signIn(
-                                  () => ref
-                                      .read(authServiceProvider)
-                                      .signInAnonymously(),
-                                  (b) => setState(() => _busyAnon = b),
-                                ),
-                        icon: _busyAnon
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2.4),
-                              )
-                            : const Icon(Icons.person_outline),
-                        label: Text(t(context, Str.loginGuest)),
-                      ),
-                      const SizedBox(height: 12),
                       Text(
                         t(context, Str.loginAccept),
                         textAlign: TextAlign.center,

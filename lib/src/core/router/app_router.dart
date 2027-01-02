@@ -36,6 +36,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: '/',
     debugLogDiagnostics: false,
     redirect: (context, state) {
+      final onboarding = ref.read(onboardingPrefsProvider);
+      final isOnboardingRoute = state.matchedLocation.startsWith('/onboarding');
+      if (!onboarding.shown) {
+        return isOnboardingRoute ? null : '/onboarding';
+      }
+
       final authAsync = ref.read(currentUserProvider);
       if (authAsync.isLoading) return null;
       final user = authAsync.value;
@@ -45,14 +51,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         return isAuthRoute ? null : '/auth/login';
       }
 
-      if (isAuthRoute) return '/';
-
-      final onboarding = ref.read(onboardingPrefsProvider);
-      final isOnboardingRoute = state.matchedLocation.startsWith('/onboarding');
-      if (!onboarding.shown) {
-        return isOnboardingRoute ? null : '/onboarding';
-      }
-      if (isOnboardingRoute) return '/';
+      if (isAuthRoute || isOnboardingRoute) return '/';
 
       return null;
     },
