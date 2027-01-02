@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/config/supabase_config.dart';
 import 'streak_tiers.dart';
 
 /// Which daily activity earned today's brick in the learning wall.
@@ -169,6 +171,59 @@ class StreakNotifier extends Notifier<StreakState> {
     } catch (_) {
       // Keep default empty state when storage is unavailable.
     }
+    await syncFromCloud();
+  }
+
+  /// Syncs streak summary (`current_streak`, `longest_streak`, `last_activity_date`)
+  /// with Supabase `public.profiles`.
+  Future<void> syncFromCloud() async {
+    if (!SupabaseConfig.isConfigured) return;
+    final su = SupabaseConfig.client.auth.currentUser;
+    if (su == null) return;
+    try {
+      final row = await SupabaseConfig.client
+          .from('profiles')
+          .select('current_streak, longest_streak, last_activity_date')
+          .eq('id', su.id)
+          .maybeSingle();
+      if (row == null) return;
+
+      final cloudCurrent = (row['current_streak'] as num?)?.toInt() ?? 0;
+      final cloudBest = (row['longest_streak'] as num?)?.toInt() ?? 0;
+      final cloudLast = row['last_activity_date']?.toString();
+
+      final nextDates = <String>{...state.activeDateKeys};
+      if (cloudLast != null && cloudLast.isNotEmpty) {
+        nextDates.add(cloudLast);
+      }
+      final mergedCurrent =
+          cloudCurrent > state.currentStreak ? cloudCurrent : state.currentStreak;
+      final mergedBest =
+          cloudBest > state.bestStreak ? cloudBest : state.bestStreak;
+
+      if (mergedCurrent != state.currentStreak ||
+          mergedBest != state.bestStreak ||
+          nextDates.length != state.activeDateKeys.length) {
+        state = StreakState(
+          currentStreak: mergedCurrent,
+          bestStreak: mergedBest,
+          activeDateKeys: nextDates,
+          dateSources: state.dateSources,
+          celebratedTierIds: state.celebratedTierIds,
+          thawedIndices: state.thawedIndices,
+          isFrozen: state.isFrozen,
+          pendingCelebrationTier: state.pendingCelebrationTier,
+          pendingDailyCelebration: state.pendingDailyCelebration,
+          pendingWasThawed: state.pendingWasThawed,
+          shouldShowDailyPrompt: state.shouldShowDailyPrompt,
+        );
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setStringList(_kActiveDates, nextDates.toList()..sort());
+        await prefs.setInt(_kBestStreak, mergedBest);
+      }
+    } catch (_) {
+      // Non-fatal offline fallback.
+    }
   }
 
   /// Places today's brick earned from [source]. Returns `true` if this call
@@ -232,6 +287,21 @@ class StreakNotifier extends Notifier<StreakState> {
         );
       } catch (_) {
         // In-memory state still reflects today's brick.
+      }
+
+      if (SupabaseConfig.isConfigured) {
+        final su = SupabaseConfig.client.auth.currentUser;
+        if (su != null) {
+          unawaited(
+            SupabaseConfig.client.from('profiles').upsert({
+              'id': su.id,
+              'current_streak': current,
+              'longest_streak': best,
+              'last_activity_date': todayKey,
+              'updated_at': DateTime.now().toIso8601String(),
+            }).then((_) {}, onError: (_) {}),
+          );
+        }
       }
     }
 

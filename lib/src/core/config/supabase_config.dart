@@ -9,9 +9,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class SupabaseConfig {
   SupabaseConfig._();
 
-  static const String defaultUrl = 'https://aesrkewhcmvusitdlznr.supabase.co';
+  static const String defaultUrl = 'https://tscjhamwrsfylokmjoas.supabase.co';
   static const String defaultAnonKey =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFlc3JrZXdoY212dXNpdGRsem5yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzNDE0NDYsImV4cCI6MjEwOTkxNzQ0Nn0.ziZg_U2osR--gFEgqHJqJpwetq7dT-cmdwQoOmcD5D8';
+      'sb_publishable_XoJb_JxGbxLBqUntnvgJDA_J1sPgfV4';
 
   static const String url = String.fromEnvironment(
     'SUPABASE_URL',

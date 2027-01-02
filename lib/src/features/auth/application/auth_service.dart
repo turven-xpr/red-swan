@@ -114,25 +114,17 @@ class AuthService {
       final client = SupabaseConfig.client;
       var currentSupabaseUser = client.auth.currentUser;
 
-      // Keep unauthenticated visitors purely local so casual installs and web
-      // sessions do not flood Supabase auth.users / MAU quotas. Cloud auth is
-      // created only when the user explicitly signs in or taps guest cloud mode.
+      // Require real Supabase session when Supabase is configured; do not
+      // mask unauthenticated users behind a synthetic local guest account.
       if (currentSupabaseUser == null) {
-        if (_cachedUser == null) {
-          _cachedUser = AuthUser(
-            uid: 'guest_${DateTime.now().millisecondsSinceEpoch % 100000}',
-            displayName: 'Deutschy Learner',
-            email: null,
-            photoUrl: null,
-            provider: AuthProvider.local,
-          );
+        _cachedUser = null;
+        await _clearPersisted();
+        _dispatch(null);
+      } else {
+        _cachedUser = _userFromSupabase(currentSupabaseUser);
+        if (_cachedUser != null) {
           await _persist(_cachedUser!);
         }
-        _dispatch(_cachedUser);
-      }
-
-      if (currentSupabaseUser != null) {
-        _cachedUser = _userFromSupabase(currentSupabaseUser);
         _dispatch(_cachedUser);
       }
 
@@ -259,6 +251,12 @@ class AuthService {
 
     // ── Mobile: use native Google Sign-In + ID token ──
     try {
+      try {
+        await _googleSignIn.initialize(serverClientId: kGoogleServerClientId);
+      } catch (_) {
+        // Already initialized or handled by initial boot.
+      }
+
       GoogleSignInAccount? account;
       try {
         account = await _googleSignIn.attemptLightweightAuthentication();
@@ -442,6 +440,9 @@ class AuthService {
     try {
       final updates = <String, dynamic>{
         'id': user.uid,
+        if (user.displayName != null) 'display_name': user.displayName,
+        if (user.email != null) 'email': user.email,
+        if (user.photoUrl != null) 'avatar_url': user.photoUrl,
         'updated_at': DateTime.now().toIso8601String(),
       };
       if (nativeLanguage != null) updates['native_language'] = nativeLanguage;
@@ -456,6 +457,24 @@ class AuthService {
       debugPrint('[AuthService] Profile synced to Supabase successfully: $updates');
     } catch (e) {
       debugPrint('[AuthService] Cloud profile sync error: $e');
+    }
+  }
+
+  /// Fetches the authenticated user's cloud profile row from `public.profiles`.
+  Future<Map<String, dynamic>?> fetchProfile() async {
+    if (!SupabaseConfig.isConfigured) return null;
+    final su = SupabaseConfig.client.auth.currentUser;
+    if (su == null) return null;
+    try {
+      final row = await SupabaseConfig.client
+          .from('profiles')
+          .select()
+          .eq('id', su.id)
+          .maybeSingle();
+      return row;
+    } catch (e) {
+      debugPrint('[AuthService] fetchProfile error: $e');
+      return null;
     }
   }
 

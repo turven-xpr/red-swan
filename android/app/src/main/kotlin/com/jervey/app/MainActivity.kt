@@ -1,4 +1,4 @@
-package com.deutschy.app
+package com.jervey.app
 
 import io.flutter.embedding.android.FlutterActivity
 

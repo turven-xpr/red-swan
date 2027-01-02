@@ -6,6 +6,8 @@ import '../../../core/config/onboarding_pref.dart';
 import '../../../core/providers.dart';
 import '../../../core/i18n/strings.dart';
 import '../../../core/i18n/translations.dart';
+import '../../streak/data/streak_provider.dart';
+import '../../study/data/lesson_progress_provider.dart';
 import '../application/auth_service.dart';
 import '../../../core/widgets/animations/premium_animations.dart';
 
@@ -32,16 +34,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (user == null) {
         setState(() => _error = 'Sign in was canceled.');
       } else {
-        // Persist onboarding choices to the user's cloud profile.
+        // Persist onboarding choices to cloud and pull any existing progress.
         try {
+          final auth = ref.read(authServiceProvider);
           final onboarding = ref.read(onboardingPrefsProvider);
-          await ref.read(authServiceProvider).syncProfile(
-                nativeLanguage: onboarding.nativeLanguage,
-                reason: onboarding.reason.name,
-                targetLevel:
-                    (onboarding.startLevel ?? StartLevel.a0).name.toUpperCase(),
-                dailyGoalMinutes: onboarding.dailyGoalMinutes,
-              );
+          await auth.syncProfile(
+            nativeLanguage: onboarding.nativeLanguage,
+            reason: onboarding.reason.name,
+            targetLevel: (onboarding.startLevel ?? StartLevel.a0)
+                .name
+                .toUpperCase(),
+            dailyGoalMinutes: onboarding.dailyGoalMinutes,
+          );
+          await ref.read(lessonProgressProvider.notifier).syncFromCloud();
+          await ref.read(streakProvider.notifier).syncFromCloud();
         } catch (_) {}
         if (!mounted) return;
         ref.invalidate(currentUserProvider);

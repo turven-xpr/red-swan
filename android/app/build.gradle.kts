@@ -18,7 +18,7 @@ val hasReleaseKeystore = keystoreProperties.containsKey("storeFile") &&
     !keystoreProperties.getProperty("storeFile").isNullOrBlank()
 
 android {
-    namespace = "com.deutschy.app"
+    namespace = "com.jervey.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -34,7 +34,7 @@ android {
 
     defaultConfig {
         // The unique identifier for Deutschy on the Play Store.
-        applicationId = "com.deutschy.app"
+        applicationId = "com.jervey.app"
         // Firebase Auth requires minSdk 21+.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
