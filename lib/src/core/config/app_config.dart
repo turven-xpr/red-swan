@@ -77,7 +77,7 @@ const String kSupportEmail = 'support@deutschy.app';
 const String kGoogleServerClientId = String.fromEnvironment(
   'GOOGLE_SERVER_CLIENT_ID',
   defaultValue:
-      '505271618560-iqgcg7i9da248paae4u485hge0fna7kp.apps.googleusercontent.com',
+      '505271618560-v0ah8b7tmrpac5kenb5jvrp3kpra72cl.apps.googleusercontent.com',
 );
 
 /// App version (kept in Dart so we can show it in the Profile screen
